@@ -49,7 +49,7 @@ h2{margin:0 0 10px;font-size:20px;line-height:1.2}
     <div class="pd" id="lpd"></div>
     <h1>Quản trị lớp cô Hằng</h1>
     <div class="muted">Đăng nhập để xem kết quả học viên</div>
-    <input id="em" type="email" autocomplete="username" placeholder="Email quản trị" required aria-label="Email">
+    <input id="em" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="Tên đăng nhập hoặc email" required aria-label="Tên đăng nhập">
     <input id="pw" type="password" autocomplete="current-password" placeholder="Mật khẩu" required aria-label="Mật khẩu">
     <button class="btn" style="justify-content:center">Đăng nhập</button>
     <div id="lerr" role="alert"></div>
@@ -230,7 +230,7 @@ $('#bref').onclick=load;
 $('#bout').onclick=()=>{try{sessionStorage.removeItem('htAdmin')}catch(e){}TOK=null;showLogin('')};
 $('#csv1').onclick=()=>csv([['Tên','Hoàn thành %','Màn đã qua','Tổng điểm','Đúng %','Lượt chơi','Thiết bị','Hệ điều hành','Trình duyệt','Bắt đầu','Gần nhất'],...P.map(p=>[p.name,p.pct,p.won,p.total,p.acc??'',p.plays,p.device,p.os,p.browser,p.first&&fmt(p.first),p.last&&fmt(p.last)])],'hoc-vien.csv');
 $('#csv2').onclick=()=>csv([['Thời gian','Tên','Màn','Kết quả','Điểm','Đúng','Tổng câu','Sao','Thời lượng (giây)'],...D.plays.map(x=>[fmt(x.created_at),x.name,x.level,STN[x.status]||x.status,x.score,x.correct,x.total,x.stars,x.duration_sec])],'luot-choi.csv');
-$('#lf').onsubmit=async e=>{e.preventDefault();$('#lerr').textContent='';try{await auth({email:$('#em').value.trim(),password:$('#pw').value},'password');showApp()}catch(x){$('#lerr').textContent=/Invalid/i.test(x.message)?'Sai email hoặc mật khẩu':x.message}};
+$('#lf').onsubmit=async e=>{e.preventDefault();$('#lerr').textContent='';try{const u=$('#em').value.trim().toLowerCase();await auth({email:u.includes('@')?u:u+'@lopcohang.app',password:$('#pw').value},'password');showApp()}catch(x){$('#lerr').textContent=/Invalid/i.test(x.message)?'Sai email hoặc mật khẩu':x.message}};
 function showLogin(msg){$('#app').hidden=true;$('#login').hidden=false;$('#lerr').textContent=msg||'';$('#em').focus()}
 let timer;function showApp(){$('#login').hidden=true;$('#app').hidden=false;$('#demo').hidden=!DEMO;load();clearInterval(timer);timer=setInterval(load,60000)}
 DEMO||TOK?showApp():showLogin('');
