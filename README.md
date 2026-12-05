@@ -1,4 +1,4 @@
-# Học tiếng Trung
+# Học Tiếng Trung cùng cô Hằng
 
-Game quiz tiếng Trung HSK1 cho lớp cô Hằng.
+Game quiz tiếng Trung HSK1.
 5 màn chơi, 7 dạng câu hỏi, gấu trúc hoạt hình phản ứng theo từng câu trả lời.
