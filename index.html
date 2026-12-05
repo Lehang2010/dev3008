@@ -408,7 +408,7 @@ async function grab(url,size,onp){try{const r=await fetch(url);if(!r.ok||!r.body
 (async()=>{
  /* images are small: fetch fully. The video streams: wait only until it can start playing, capped at 3.5 s */
  const tot=FILES.reduce((a,f)=>a+f[2],0),got=FILES.map(()=>0);let vp=0;
- const upd=()=>{const p=Math.round((got.reduce((a,b)=>a+b,0)/tot)*45+vp*55);$('#lbar').style.width=p+'%';$('#ltxt').textContent=`加载中… Đang tải ${p}%`};
+ const upd=()=>{const p=Math.round((got.reduce((a,b)=>a+b,0)/tot)*45+vp*55);$('#lbar').style.width=p+'%';$('#ltxt').textContent=`加载中… Đang tải ${Math.min(p,99)}%`};
  const t0=Date.now(),v=$('#vid');
  v.addEventListener('playing',()=>{vidOK=true;if(!$('#stage').dataset.n)$('#stage').classList.remove('img')},{once:true});
  v.src='assets/bg.mp4';v.load();
@@ -417,7 +417,7 @@ async function grab(url,size,onp){try{const r=await fetch(url);if(!r.ok||!r.body
  await Promise.all([vidReady,...FILES.map((f,i)=>grab(f[1],f[2],b=>{got[i]=b;upd()}).then(u=>URL_[f[0]]=u)),Promise.race([document.fonts.ready,new Promise(r=>setTimeout(r,1500))]).catch(()=>{})]);
  v.play().catch(()=>{});
  await new Promise(r=>setTimeout(r,Math.max(0,900-(Date.now()-t0))));
- $('#lbar').style.width='100%';$('#ltxt').textContent='准备好了！Sẵn sàng rồi!';$('#go1').style.display='inline-flex';$('#go1').focus();
+ $('#load .bar').style.display='none';$('#go1').style.display='inline-flex';$('#go1').focus();
 })();
 $('#go1').onclick=()=>{ac();SFX.pop();clearInterval(tipT);say('你好！',.9);goWho()};
 const NM=()=>esc(S.name||'bạn');
