@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Trung Quân ido</title>
+<title>Học tiếng Trung</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Noto+Sans+SC:wght@500;700&family=ZCOOL+KuaiLe&display=swap" rel="stylesheet">
@@ -102,7 +102,7 @@ h1.gt{font-family:var(--ui)!important;font-weight:800!important;letter-spacing:.
 </style>
 <section id="load" class="scr on" aria-label="Đang tải">
   <div class="pals"><div id="lp1"></div></div>
-  <h1 class="gt">Trung Quân ido</h1>
+  <h1 class="gt">Học tiếng Trung</h1>
   <div class="bar" role="progressbar" aria-label="Tiến độ tải"><i id="lbar"></i><span id="ltxt" aria-live="polite">加载中… Đang tải 0%</span></div>
   <button id="go1" class="btn o">Chạm để vào game</button>
   <div id="tip">你好 nǐ hǎo = Xin chào</div>
@@ -123,10 +123,10 @@ h1.gt{font-family:var(--ui)!important;font-weight:800!important;letter-spacing:.
 <section id="who" class="scr" aria-label="Nhập tên">
   <form class="box sign" id="whof" autocomplete="off">
     <div id="wp"></div>
-    <span class="cls">Lớp cô Hằng đạn pháo</span>
+    <span class="cls">Lớp cô Hằng</span>
     <h2><span class="zh">你叫什么名字？</span><br>Bạn tên là gì nè?</h2>
     <p>Nhập tên để gấu trúc gọi bạn nha~</p>
-    <input id="nm" maxlength="20" placeholder="Ví dụ: Quân deptrai" aria-label="Tên học viên" enterkeyhint="go">
+    <input id="nm" maxlength="20" placeholder="Nhập tên của bạn" aria-label="Tên học viên" enterkeyhint="go">
     <button class="btn o" type="submit">Vào lớp thôi!</button>
   </form>
 </section>
@@ -145,7 +145,7 @@ h1.gt{font-family:var(--ui)!important;font-weight:800!important;letter-spacing:.
 #home .row{display:flex;gap:14px;align-items:center;margin-top:8px}
 </style>
 <section id="home" class="scr" aria-label="Màn hình chính">
-  <div class="ttl sign"><h1 class="gt">Trung Quân ido</h1><p>Lớp cô Hằng đạn pháo · HSK1</p></div>
+  <div class="ttl sign"><h1 class="gt">Học tiếng Trung</h1><p>Lớp cô Hằng · HSK1</p></div>
   <div class="crew"><div style="position:relative"><div class="say" id="hsay"></div><div id="hp1"></div></div></div>
   <div class="row"><button class="btn o" id="bplay">开始 · Chơi ngay</button><button class="rbtn snd" aria-label="Bật/tắt âm thanh"></button></div>
 </section>
@@ -515,7 +515,7 @@ function result(win){const l=LV[G.lv],stars=win?G.hearts:0,box=$('#rbox');
  $('#res').classList.toggle('lose',!win);setBg(win?2:l.bg);
  const last=G.lv===LV.length-1;
  box.innerHTML=`<div class="duo">${win?(Math.random()<.5?pd(10,'shy'):pd(2,'happy')):(Math.random()<.5?pd(6,'sad'):pd(7,'angry'))}</div>
- <h3><span class="zh">${win?(last?'全部通关！':'过关啦！'):'加油！'}</span> ${win?(last?`${NM()} phá đảo rồi nè!`:`Qua màn rồi, ${NM()} giỏi ghê!`):'Hết tim rồi, thử lại nha~'}</h3><span class="cls">Lớp cô Hằng đạn pháo</span>
+ <h3><span class="zh">${win?(last?'全部通关！':'过关啦！'):'加油！'}</span> ${win?(last?`${NM()} phá đảo rồi nè!`:`Qua màn rồi, ${NM()} giỏi ghê!`):'Hết tim rồi, thử lại nha~'}</h3><span class="cls">Lớp cô Hằng</span>
  ${win?`<div class="stars">${[1,2,3].map((k,i)=>IC.star(k<=stars).replace('<svg',`<svg style="animation-delay:${.3+i*.25}s"`)).join('')}</div>`:''}
  <div class="rsc">Điểm: ${G.score} · Đúng ${G.right}/${l.q.length} · Chuỗi dài nhất ${G.best}</div>
  <div class="act">${win&&!last?'<button class="btn o" id="rnext">下一关 · Màn tiếp</button>':''}<button class="btn${win?' w':' o'}" id="rre">${win?'Chơi lại':'再来 · Thử lại'}</button><button class="btn w" id="rmap">Chọn màn</button></div>`;
