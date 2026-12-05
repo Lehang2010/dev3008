@@ -95,4 +95,7 @@ grant insert on public.sessions, public.plays, public.answers to anon;
 grant select, insert, delete on public.sessions, public.plays, public.answers to authenticated;
 
 -- SỬA EMAIL Ở ĐÂY thành email tài khoản quản trị (tạo ở Authentication -> Users)
-insert into public.admins (email) values ('email-cua-co@gmail.com') on conflict do nothing;
+insert into public.admins (email) values ('shitofname30081999@gmail.com') on conflict do nothing;
+
+revoke execute on function public.is_admin() from public, anon;
+grant execute on function public.is_admin() to authenticated;
