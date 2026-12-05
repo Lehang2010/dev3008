@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Quản trị lớp cô Hằng</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Noto+Sans+SC:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm teacher's gradebook, same bamboo world as the game
+   IDEA: a class register — who played, how far, how well
+   PICTURE: KPI strip + plays-per-day chart first, then the roster
+   COLOUR and TYPE: cream paper, bamboo green, lotus pink accent; Baloo 2
+   LAYOUT: header, KPIs, two chart cards, roster table, recent plays, level stats */
+:root{color-scheme:light;--bg:#fbf4e6;--card:#fffdf8;--line:#ecdcc0;--ink:#4a3320;--ink2:#8a6a4c;--green:#5fb43c;--green2:#3f8a25;--pink:#f08aa3;--red:#e45b4b;--sun:#f5b82e;--sky:#4fa6dc;
+--ui:'Baloo 2',system-ui,sans-serif;--zh:'Noto Sans SC','PingFang SC',sans-serif}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 var(--ui)}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.btn{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:6px 18px;border-radius:999px;background:var(--green);color:#fff;font-weight:800;box-shadow:0 4px 0 var(--green2)}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--green2)}
+.btn.w{background:#fff;color:var(--ink);box-shadow:0 4px 0 var(--line);border:2px solid var(--line)}
+.card{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:18px;box-shadow:0 6px 18px rgba(80,55,20,.06)}
+h2{margin:0 0 10px;font-size:20px;line-height:1.2}
+.muted{color:var(--ink2)}
+.zh{font-family:var(--zh)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#login{min-height:100vh;display:grid;place-items:center;padding:20px;background:radial-gradient(circle at 30% 20%,#e7f5d5,transparent 60%),var(--bg)}
+#login form{width:min(400px,100%);display:flex;flex-direction:column;gap:12px;text-align:center}
+#login .pd{height:150px;margin:-80px auto 0}
+#login .pd svg{height:100%;width:auto}
+#login h1{margin:0;font-size:28px;line-height:1.15;color:var(--green2)}
+#login input{min-height:50px;padding:8px 16px;border-radius:16px;border:2px solid var(--line);background:#fff;font-size:16px}
+#login input:focus{border-color:var(--green);outline:none}
+#lerr{color:var(--red);font-weight:700;min-height:22px}
+</style>
+<section id="login" hidden>
+  <form class="card" id="lf">
+    <div class="pd" id="lpd"></div>
+    <h1>Quản trị lớp cô Hằng</h1>
+    <div class="muted">Đăng nhập để xem kết quả học viên</div>
+    <input id="em" type="email" autocomplete="username" placeholder="Email quản trị" required aria-label="Email">
+    <input id="pw" type="password" autocomplete="current-password" placeholder="Mật khẩu" required aria-label="Mật khẩu">
+    <button class="btn" style="justify-content:center">Đăng nhập</button>
+    <div id="lerr" role="alert"></div>
+  </form>
+</section>
+
+<style>
+header{position:sticky;top:0;z-index:5;background:var(--green);color:#fff;padding:10px max(4vw,14px);display:flex;align-items:center;gap:10px;flex-wrap:wrap;box-shadow:0 3px 0 var(--green2)}
+header h1{margin:0;font-size:clamp(18px,2.6vw,24px);flex:1;line-height:1.15}
+header .btn.w{min-height:38px;padding:4px 14px;font-size:15px;border:0}
+#upd{font-size:14px;opacity:.9}
+main{max-width:1240px;margin:0 auto;padding:18px max(3vw,12px) 40px;display:flex;flex-direction:column;gap:16px}
+.demo{background:#fff1c9;border:2px dashed var(--sun);border-radius:16px;padding:10px 14px;font-weight:600}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(170px,100%),1fr));gap:12px}
+.kpi{padding:14px 16px}
+.kpi b{display:block;font-size:clamp(30px,4vw,40px);line-height:1.05;color:var(--green2)}
+.kpi span{font-weight:700}
+.kpi small{display:block;color:var(--ink2);font-size:13px}
+.two{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:16px}
+@media(max-width:860px){.two{grid-template-columns:1fr}}
+.days{display:flex;align-items:flex-end;gap:4px;height:180px;padding-top:18px}
+.days div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:4px}
+.days i{display:block;width:100%;max-width:34px;border-radius:8px 8px 3px 3px;background:linear-gradient(#8fd36a,var(--green));min-height:3px;position:relative}
+.days i em{position:absolute;top:-18px;left:50%;transform:translateX(-50%);font-style:normal;font-size:12px;font-weight:800;color:var(--ink)}
+.days small{font-size:11px;color:var(--ink2);white-space:nowrap}
+@media(max-width:520px){.days small{font-size:9px}.days div:nth-child(odd) small{visibility:hidden}}
+.rows{display:flex;flex-direction:column;gap:8px}
+.row{display:grid;grid-template-columns:minmax(0,7.5em) minmax(0,1fr) 3em;gap:8px;align-items:center;font-size:15px}
+.row .tr{height:14px;border-radius:99px;background:#f2e6d0;overflow:hidden}
+.row .tr i{display:block;height:100%;border-radius:99px;background:var(--c,var(--sky))}
+.row b{text-align:right;font-size:14px}
+.sub{margin:14px 0 6px;font-size:15px;color:var(--ink2);font-weight:700}
+</style>
+<div id="app" hidden>
+<header>
+  <h1>Quản trị<span class="hide-m"> · Học Tiếng Trung cùng cô Hằng</span></h1>
+  <span id="upd"></span>
+  <button class="btn w" id="bref">Làm mới</button>
+  <button class="btn w" id="bout">Đăng xuất</button>
+</header>
+<main>
+  <div class="demo" id="demo" hidden>Đang hiển thị <b>dữ liệu mẫu</b> vì chưa kết nối Supabase (file <code>config.js</code> còn trống). Kết nối xong, số liệu thật của học viên sẽ hiện ở đây.</div>
+  <div class="kpis" id="kpis"></div>
+  <div class="two">
+    <div class="card"><h2>Lượt chơi 14 ngày gần đây</h2><div class="days" id="days"></div></div>
+    <div class="card"><h2>Thiết bị và trình duyệt</h2><div class="rows" id="devs"></div><div class="sub">Trình duyệt</div><div class="rows" id="brs"></div></div>
+  </div>
+
+<style>
+.tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+.tools h2{flex:1;margin:0}
+.tools input{min-height:44px;padding:6px 14px;border-radius:999px;border:2px solid var(--line);background:#fff;font-size:16px;width:min(260px,100%)}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-size:13px;color:var(--ink2);font-weight:700;padding:8px;border-bottom:2px solid var(--line);white-space:nowrap;cursor:pointer;user-select:none}
+th[data-k]:hover{color:var(--ink)}
+th.on::after{content:" ▾"}th.on.asc::after{content:" ▴"}
+td{padding:9px 8px;border-bottom:1px solid #f1e5cf;vertical-align:middle}
+tbody tr{cursor:pointer}tbody tr:hover{background:#fbf3e3}
+td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.nm{font-weight:800;white-space:nowrap}
+td{white-space:nowrap}
+.pg{display:flex;align-items:center;gap:8px;min-width:120px}
+.pg .tr{flex:1;height:10px;border-radius:99px;background:#f2e6d0;overflow:hidden}
+.pg .tr i{display:block;height:100%;background:linear-gradient(90deg,#9bd46b,var(--sun))}
+.pg b{font-size:13px;width:3em;text-align:right}
+.st{display:inline-block;padding:1px 10px;border-radius:99px;font-size:13px;font-weight:800;color:#fff;white-space:nowrap}
+.st.win{background:var(--green)}.st.lose{background:var(--red)}.st.quit{background:#b8a58c}
+.empty{padding:26px;text-align:center;color:var(--ink2)}
+@media(max-width:700px){table{font-size:14px}.hide-m{display:none}#upd{display:none}.tools h2{flex-basis:100%}}
+</style>
+  <div class="card">
+    <div class="tools"><h2>Học viên <span class="muted" id="pc"></span></h2><input id="q" type="search" placeholder="Tìm tên học viên" aria-label="Tìm tên"><button class="btn w" id="csv1">Tải CSV</button></div>
+    <div class="scroll"><table id="pt"><thead><tr>
+      <th data-k="name">Tên</th><th data-k="pct">Hoàn thành</th><th data-k="total" class="n">Tổng điểm</th><th data-k="acc" class="n">Đúng</th><th data-k="plays" class="n">Lượt</th><th data-k="device" class="hide-m">Thiết bị</th><th data-k="browser" class="hide-m">Trình duyệt</th><th data-k="first" class="hide-m">Bắt đầu</th><th data-k="last">Gần nhất</th>
+    </tr></thead><tbody></tbody></table></div>
+  </div>
+
+  <div class="two">
+    <div class="card">
+      <div class="tools"><h2>Lượt chơi gần đây</h2><button class="btn w" id="csv2">Tải CSV</button></div>
+      <div class="scroll"><table id="rt"><thead><tr><th>Lúc</th><th>Tên</th><th>Màn</th><th>Kết quả</th><th class="n">Điểm</th><th class="n hide-m">Đúng</th><th class="n hide-m">Thời gian</th></tr></thead><tbody></tbody></table></div>
+    </div>
+    <div class="card">
+      <h2>Từng màn</h2><div class="rows" id="lvs"></div>
+      <div class="sub">Câu hay sai nhất</div><div class="rows" id="hard"></div>
+    </div>
+  </div>
+</main>
+</div>
+
+<style>
+#dr{position:fixed;inset:0;background:rgba(50,35,15,.4);display:none;justify-content:flex-end;z-index:20}
+#dr.on{display:flex}
+#dr .pane{width:min(520px,100%);height:100%;overflow:auto;background:var(--bg);padding:20px;box-shadow:-10px 0 30px rgba(0,0,0,.2);animation:slide .25s ease}
+@keyframes slide{from{transform:translateX(40px);opacity:0}}
+#dr h2{font-size:24px}
+.lvgrid{display:grid;gap:8px;margin:12px 0}
+.lvc{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;padding:10px 12px;border-radius:14px;background:#fff;border:2px solid var(--line)}
+.lvc.done{border-color:#b9e3a1;background:#f3fbec}
+.lvc small{grid-column:1/-1;color:var(--ink2)}
+.stars{color:var(--sun);letter-spacing:2px}
+</style>
+<div id="dr" role="dialog" aria-modal="true" aria-label="Chi tiết học viên"><div class="pane" id="drp"></div></div>
+
+<script src="../config.js"></script>
+<script src="../pandas.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const CFG=window.HT_CFG||{}, BASE=(CFG.url||'').replace(/\/$/,''), DEMO=!CFG.url||!CFG.key;
+const LVN=['Chào hỏi','Số đếm','Gia đình','Ăn uống','Thời gian'], NLV=LVN.length;
+const STN={win:'Qua màn',lose:'Hết tim',quit:'Bỏ dở'};
+const fmt=d=>new Date(d).toLocaleString('vi-VN',{hour:'2-digit',minute:'2-digit',day:'2-digit',month:'2-digit',hour12:false});
+const ago=d=>{const m=(Date.now()-new Date(d))/6e4;return m<1?'vừa xong':m<60?`${m|0} phút trước`:m<1440?`${m/60|0} giờ trước`:`${m/1440|0} ngày trước`};
+const dur=s=>s<60?`${s}s`:`${s/60|0}p${String(s%60).padStart(2,'0')}`;
+const dayKey=d=>{const x=new Date(d);return `${x.getFullYear()}-${x.getMonth()+1}-${x.getDate()}`};
+let TOK=null, D={sessions:[],plays:[],answers:[]}, P=[], sortK='last', asc=false;
+try{TOK=JSON.parse(sessionStorage.getItem('htAdmin')||'null')}catch(e){}
+try{$('#lpd').innerHTML=PANDA[11]}catch(e){}
+
+/* ---------- auth + data ---------- */
+async function auth(body,grant){const r=await fetch(`${BASE}/auth/v1/token?grant_type=${grant}`,{method:'POST',headers:{apikey:CFG.key,'Content-Type':'application/json'},body:JSON.stringify(body)});const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error_description||j.msg||'Sai email hoặc mật khẩu');TOK={a:j.access_token,r:j.refresh_token,exp:Date.now()+j.expires_in*1000-6e4};try{sessionStorage.setItem('htAdmin',JSON.stringify(TOK))}catch(e){}}
+async function token(){if(TOK&&Date.now()>TOK.exp)await auth({refresh_token:TOK.r},'refresh_token');return TOK.a}
+async function all(table){const out=[];for(let from=0;;from+=1000){const r=await fetch(`${BASE}/rest/v1/${table}?select=*&order=created_at.desc`,{headers:{apikey:CFG.key,Authorization:'Bearer '+await token(),'Range-Unit':'items',Range:`${from}-${from+999}`}});if(r.status===401){TOK=null;throw new Error('auth')}if(!r.ok)throw new Error(await r.text());const j=await r.json();out.push(...j);if(j.length<1000)break}return out}
+async function load(){$('#upd').textContent='Đang tải…';
+ try{if(DEMO)D=demo();else{const[s,p,a]=await Promise.all(['sessions','plays','answers'].map(all));D={sessions:s,plays:p,answers:a}}
+  render();$('#upd').textContent='Cập nhật '+new Date().toLocaleTimeString('vi-VN',{hour:'2-digit',minute:'2-digit'})}
+ catch(e){if(e.message==='auth'){sessionStorage.removeItem('htAdmin');showLogin('Phiên đăng nhập đã hết, đăng nhập lại nhé.')}else $('#upd').textContent='Lỗi tải dữ liệu'}}
+
+/* ---------- aggregate ---------- */
+function build(){const m=new Map(),get=id=>{if(!m.has(id))m.set(id,{id,name:'',first:null,last:null,device:'',os:'',browser:'',sessions:0,plays:0,lv:{},ans:0,ok:0,secs:0});return m.get(id)};
+ const touch=(p,t)=>{if(!p.first||t<p.first)p.first=t;if(!p.last||t>p.last)p.last=t};
+ [...D.sessions].reverse().forEach(s=>{const p=get(s.player_id);p.sessions++;p.name=s.name||p.name;p.device=s.device;p.os=s.os;p.browser=s.browser;touch(p,s.created_at)});
+ D.plays.forEach(x=>{const p=get(x.player_id);if(!p.name)p.name=x.name;p.plays++;p.secs+=x.duration_sec||0;touch(p,x.created_at);const L=p.lv[x.level]||(p.lv[x.level]={tries:0,best:0,stars:0,won:false,last:null});L.tries++;L.best=Math.max(L.best,x.score||0);L.stars=Math.max(L.stars,x.stars||0);if(x.status==='win')L.won=true;if(!L.last||x.created_at>L.last.created_at)L.last=x});
+ D.answers.forEach(a=>{const p=get(a.player_id);if(!p.name)p.name=a.name;p.ans++;if(a.correct)p.ok++;touch(p,a.created_at)});
+ P=[...m.values()].map(p=>{const won=Object.values(p.lv).filter(l=>l.won).length;return Object.assign(p,{won,pct:Math.round(won/NLV*100),total:Object.values(p.lv).reduce((a,l)=>a+l.best,0),acc:p.ans?Math.round(p.ok/p.ans*100):null,name:p.name||'(chưa có tên)'})})}
+
+/* ---------- render ---------- */
+const bar=(lab,v,max,c,txt)=>`<div class="row"><span>${esc(lab)}</span><div class="tr"><i style="width:${max?Math.max(2,v/max*100):0}%;--c:${c}"></i></div><b>${txt??v}</b></div>`;
+function count(arr,k){const c={};arr.forEach(x=>{const v=x[k]||'Khác';c[v]=(c[v]||0)+1});return Object.entries(c).sort((a,b)=>b[1]-a[1])}
+function render(){build();const pl=D.plays,today=dayKey(Date.now());
+ const okA=D.answers.filter(a=>a.correct).length,avg=pl.length?Math.round(pl.reduce((a,x)=>a+(x.score||0),0)/pl.length):0;
+ const act=new Set([...D.sessions,...pl].filter(x=>dayKey(x.created_at)===today).map(x=>x.player_id)).size;
+ const k=[[P.length,'Học viên',`${act} người chơi hôm nay`],[pl.length,'Lượt chơi',`${pl.filter(x=>x.status==='win').length} lượt qua màn`],[P.length?Math.round(P.reduce((a,p)=>a+p.pct,0)/P.length)+'%':'–','Hoàn thành trung bình',`${P.filter(p=>p.won===NLV).length} bạn đã phá đảo`],[D.answers.length?Math.round(okA/D.answers.length*100)+'%':'–','Trả lời đúng',`${D.answers.length} câu đã trả lời`],[avg,'Điểm trung bình','mỗi lượt chơi']];
+ $('#kpis').innerHTML=k.map(([b,s,sm])=>`<div class="card kpi"><b>${b}</b><span>${s}</span><small>${sm}</small></div>`).join('');
+ const days=[...Array(14)].map((_,i)=>{const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-13+i);return d});const dc=days.map(d=>pl.filter(x=>dayKey(x.created_at)===dayKey(d)).length),dm=Math.max(1,...dc);
+ $('#days').innerHTML=days.map((d,i)=>`<div><i style="height:${dc[i]/dm*100}%">${dc[i]?`<em>${dc[i]}</em>`:''}</i><small>${d.getDate()}/${d.getMonth()+1}</small></div>`).join('');
+ const dv=count(P,'device'),bw=count(P,'browser'),C=['#4fa6dc','#5fb43c','#f08aa3','#f5b82e','#a98bd8','#b8a58c'];
+ $('#devs').innerHTML=dv.length?dv.map(([n,v],i)=>bar(n,v,P.length,C[i%6])).join(''):'<div class="muted">Chưa có dữ liệu</div>';
+ $('#brs').innerHTML=bw.length?bw.slice(0,6).map(([n,v],i)=>bar(n,v,P.length,C[(i+2)%6])).join(''):'<div class="muted">Chưa có dữ liệu</div>';
+ $('#lvs').innerHTML=LVN.map((n,i)=>{const t=pl.filter(x=>x.level===i+1),w=new Set(t.filter(x=>x.status==='win').map(x=>x.player_id)).size;return bar(`${i+1}. ${n}`,w,P.length,'#5fb43c',`${w}/${P.length}`)}).join('')+'<div class="muted" style="font-size:13px">Số bạn đã qua từng màn</div>';
+ const q={};D.answers.forEach(a=>{const key=a.level+'·'+a.q_index;(q[key]||(q[key]={l:a.level,i:a.q_index,t:a.q_text,n:0,ok:0})).n++;if(a.correct)q[key].ok++});
+ const hard=Object.values(q).filter(x=>x.n>=3).map(x=>Object.assign(x,{r:x.ok/x.n})).sort((a,b)=>a.r-b.r).slice(0,5);
+ $('#hard').innerHTML=hard.length?hard.map(x=>`<div class="row" style="grid-template-columns:minmax(0,1fr) auto"><span>Màn ${x.l} · câu ${x.i}: <span class="zh">${esc(x.t)}</span></span><b style="color:var(--red);white-space:nowrap">${Math.round(x.r*100)}% đúng</b></div>`).join(''):'<div class="muted">Cần thêm lượt trả lời để thống kê</div>';
+ table();recent()}
+function table(){const f=$('#q').value.trim().toLowerCase(),rows=P.filter(p=>p.name.toLowerCase().includes(f)).sort((a,b)=>{const x=a[sortK]??-1,y=b[sortK]??-1;return(x>y?1:x<y?-1:0)*(asc?1:-1)});
+ $('#pc').textContent=`(${P.length})`;document.querySelectorAll('#pt th').forEach(th=>{th.classList.toggle('on',th.dataset.k===sortK);th.classList.toggle('asc',asc)});
+ $('#pt tbody').innerHTML=rows.length?rows.map(p=>`<tr data-id="${esc(p.id)}"><td class="nm">${esc(p.name)}</td><td><div class="pg"><div class="tr"><i style="width:${p.pct}%"></i></div><b>${p.pct}%</b></div></td><td class="n">${p.total}</td><td class="n">${p.acc==null?'–':p.acc+'%'}</td><td class="n">${p.plays}</td><td class="hide-m">${esc(p.device||'–')}</td><td class="hide-m">${esc(p.browser||'–')}</td><td class="hide-m">${p.first?fmt(p.first):'–'}</td><td>${p.last?ago(p.last):'–'}</td></tr>`).join(''):`<tr><td colspan="9" class="empty">${P.length?'Không tìm thấy tên này':'Chưa có học viên nào chơi. Gửi link game cho lớp nhé!'}</td></tr>`}
+function recent(){$('#rt tbody').innerHTML=D.plays.length?D.plays.slice(0,15).map(x=>`<tr data-id="${esc(x.player_id)}"><td>${fmt(x.created_at)}</td><td class="nm">${esc(x.name)}</td><td>${x.level}</td><td><span class="st ${esc(x.status)}">${STN[x.status]||esc(x.status)}</span></td><td class="n">${x.score||0}</td><td class="n hide-m">${x.correct||0}/${x.total||7}</td><td class="n hide-m">${dur(x.duration_sec||0)}</td></tr>`).join(''):'<tr><td colspan="7" class="empty">Chưa có lượt chơi</td></tr>'}
+function detail(id){const p=P.find(x=>x.id===id);if(!p)return;const ps=D.plays.filter(x=>x.player_id===id);
+ $('#drp').innerHTML=`<div style="display:flex;align-items:center;gap:10px"><h2 style="flex:1;margin:0">${esc(p.name)}</h2><button class="btn w" id="drx">Đóng</button></div>
+ <p class="muted">${esc(p.device||'')} · ${esc(p.os||'')} · ${esc(p.browser||'')}<br>Bắt đầu ${p.first?fmt(p.first):'–'} · gần nhất ${p.last?ago(p.last):'–'}<br>${p.sessions} lần vào game · ${p.plays} lượt chơi · ${dur(p.secs)} chơi tổng cộng</p>
+ <div class="kpis" style="grid-template-columns:repeat(3,1fr)"><div class="card kpi"><b>${p.pct}%</b><small>hoàn thành</small></div><div class="card kpi"><b>${p.total}</b><small>tổng điểm</small></div><div class="card kpi"><b>${p.acc==null?'–':p.acc+'%'}</b><small>trả lời đúng</small></div></div>
+ <div class="lvgrid">${LVN.map((n,i)=>{const L=p.lv[i+1];return `<div class="lvc${L&&L.won?' done':''}"><b>Màn ${i+1} · ${n}</b><span class="stars">${'★'.repeat(L?L.stars:0)}${'☆'.repeat(3-(L?L.stars:0))}</span><small>${L?`${L.tries} lượt · điểm cao nhất ${L.best} · lần cuối: ${STN[L.last.status]||''}`:'Chưa chơi'}</small></div>`}).join('')}</div>
+ <h2>Các lượt chơi</h2><div class="scroll"><table><tbody>${ps.map(x=>`<tr><td>${fmt(x.created_at)}</td><td>Màn ${x.level}</td><td><span class="st ${esc(x.status)}">${STN[x.status]||''}</span></td><td class="n">${x.score} điểm</td><td class="n">${x.correct}/${x.total}</td></tr>`).join('')||'<tr><td class="empty">Chưa có</td></tr>'}</tbody></table></div>`;
+ $('#dr').classList.add('on');$('#drx').onclick=close;$('#drx').focus()}
+const close=()=>$('#dr').classList.remove('on');
+function csv(rows,name){const s=rows.map(r=>r.map(v=>`"${String(v??'').replace(/"/g,'""')}"`).join(',')).join('\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['﻿'+s],{type:'text/csv'}));a.download=name;a.click()}
+
+/* ---------- events ---------- */
+$('#pt thead').onclick=e=>{const th=e.target.closest('th');if(!th)return;if(sortK===th.dataset.k)asc=!asc;else{sortK=th.dataset.k;asc=sortK==='name'}table()};
+$('#q').oninput=table;
+document.addEventListener('click',e=>{const tr=e.target.closest('#pt tbody tr[data-id],#rt tbody tr[data-id]');if(tr)detail(tr.dataset.id);if(e.target.id==='dr')close()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+$('#bref').onclick=load;
+$('#bout').onclick=()=>{try{sessionStorage.removeItem('htAdmin')}catch(e){}TOK=null;showLogin('')};
+$('#csv1').onclick=()=>csv([['Tên','Hoàn thành %','Màn đã qua','Tổng điểm','Đúng %','Lượt chơi','Thiết bị','Hệ điều hành','Trình duyệt','Bắt đầu','Gần nhất'],...P.map(p=>[p.name,p.pct,p.won,p.total,p.acc??'',p.plays,p.device,p.os,p.browser,p.first&&fmt(p.first),p.last&&fmt(p.last)])],'hoc-vien.csv');
+$('#csv2').onclick=()=>csv([['Thời gian','Tên','Màn','Kết quả','Điểm','Đúng','Tổng câu','Sao','Thời lượng (giây)'],...D.plays.map(x=>[fmt(x.created_at),x.name,x.level,STN[x.status]||x.status,x.score,x.correct,x.total,x.stars,x.duration_sec])],'luot-choi.csv');
+$('#lf').onsubmit=async e=>{e.preventDefault();$('#lerr').textContent='';try{await auth({email:$('#em').value.trim(),password:$('#pw').value},'password');showApp()}catch(x){$('#lerr').textContent=/Invalid/i.test(x.message)?'Sai email hoặc mật khẩu':x.message}};
+function showLogin(msg){$('#app').hidden=true;$('#login').hidden=false;$('#lerr').textContent=msg||'';$('#em').focus()}
+let timer;function showApp(){$('#login').hidden=true;$('#app').hidden=false;$('#demo').hidden=!DEMO;load();clearInterval(timer);timer=setInterval(load,60000)}
+DEMO||TOK?showApp():showLogin('');
+
+/* ---------- sample data when not connected ---------- */
+function demo(){const names=['Nguyễn Minh Anh','Trần Gia Bảo','Lê Thu Hà','Phạm Đức Huy','Võ Ngọc Linh','Đặng Khánh Vy','Bùi Quốc Nam','Hoàng Mai Chi'],dev=[['Điện thoại','iOS','Safari'],['Điện thoại','Android','Chrome'],['Điện thoại','Android','Zalo'],['Máy tính','Windows','Chrome'],['Máy tính bảng','iOS','Safari']];
+ let seed=7;const r=()=>(seed=(seed*9301+49297)%233280)/233280,S=[],Pl=[],A=[];
+ names.forEach((n,i)=>{const id='demo-'+i,d=dev[i%dev.length],t0=Date.now()-r()*12*864e5;S.push({player_id:id,name:n,device:d[0],os:d[1],browser:d[2],created_at:new Date(t0).toISOString()});
+  let lv=1,t=t0;const skill=.55+r()*.4;while(lv<=NLV&&r()<.92){t+=r()*864e5*.6;let ok=0,h=3,q=0;for(;q<7&&h>0;q++){const c=r()<skill;A.push({player_id:id,name:n,level:lv,q_index:q+1,q_text:['你好','谢谢','再见','名字','学生','对不起','不客气'][q],correct:c,created_at:new Date(t).toISOString()});c?ok++:h--}
+   const win=h>0;Pl.push({player_id:id,name:n,level:lv,status:win?'win':'lose',score:ok*120,correct:ok,total:7,stars:win?h:0,duration_sec:60+(r()*120|0),created_at:new Date(t).toISOString()});if(win)lv++;else if(r()<.4)break}});
+ const by=a=>a.sort((x,y)=>x.created_at<y.created_at?1:-1);return{sessions:by(S),plays:by(Pl),answers:by(A)}}
+}
+</script>
+</body>
+</html>

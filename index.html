@@ -315,6 +315,7 @@ h1.gt{font-family:var(--ui)!important;font-weight:800!important;letter-spacing:.
 <div id="fx"></div>
 <div class="toast" id="toast"></div>
 
+<script src="config.js"></script>
 <script src="pandas.js"></script>
 <script>
 {
@@ -385,6 +386,19 @@ const pd=(n,anim,inn=true,delay=0)=>`<div class="pw${inn?' in':''}" style="anima
 let S={stars:[],mute:false};
 try{S=Object.assign(S,JSON.parse(localStorage.getItem('pandaQuizHSK1')||'{}'))}catch(e){}
 const save=()=>{try{localStorage.setItem('pandaQuizHSK1',JSON.stringify(S))}catch(e){}};
+/* ---------- tracking (Supabase, insert-only) ---------- */
+const CFG=window.HT_CFG||{};
+const uid=()=>(crypto.randomUUID?crypto.randomUUID():'10000000-1000-4000-8000-100000000000'.replace(/[018]/g,c=>(c^crypto.getRandomValues(new Uint8Array(1))[0]&15>>c/4).toString(16)));
+if(!S.pid){S.pid=uid();save()}
+const SID=uid();
+function envInfo(){const u=navigator.userAgent,ip=/iPad|Tablet|Tab\b/i.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1),mob=/Mobi|iPhone|Android.+Mobile/i.test(u);
+ const os=/iPhone|iPad|iPod/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1)?'iOS':/Android/.test(u)?'Android':/Windows/.test(u)?'Windows':/Mac OS X/.test(u)?'macOS':/CrOS/.test(u)?'ChromeOS':/Linux/.test(u)?'Linux':'Khác';
+ const br=/Zalo/i.test(u)?'Zalo':/FBAN|FBAV|FB_IAB/.test(u)?'Facebook':/Instagram/.test(u)?'Instagram':/coc_coc/i.test(u)?'Cốc Cốc':/Edg\//.test(u)?'Edge':/SamsungBrowser/.test(u)?'Samsung Internet':/OPR\/|Opera/.test(u)?'Opera':/Firefox|FxiOS/.test(u)?'Firefox':/CriOS|Chrome\//.test(u)?'Chrome':/Safari\//.test(u)?'Safari':'Khác';
+ return {device:ip?'Máy tính bảng':mob?'Điện thoại':'Máy tính',os,browser:br,screen:`${screen.width}x${screen.height}`,ua:u.slice(0,300)}}
+function track(table,row){if(!CFG.url||!CFG.key)return;try{fetch(`${CFG.url.replace(/\/$/,'')}/rest/v1/${table}`,{method:'POST',keepalive:true,headers:{apikey:CFG.key,Authorization:'Bearer '+CFG.key,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify(row)}).catch(()=>{})}catch(e){}}
+function logPlay(status){if(!G||G.logged)return;G.logged=true;const l=LV[G.lv];
+ track('plays',{player_id:S.pid,session_id:SID,name:S.name||'',level:G.lv+1,level_name:l.vi,status,score:G.score,correct:G.right,answered:G.ans||0,total:l.q.length,stars:status==='win'?G.hearts:0,hearts_left:Math.max(0,G.hearts),best_streak:G.best,duration_sec:Math.round((Date.now()-G.t0)/1000)})}
+addEventListener('pagehide',()=>{if(G&&!G.logged&&$('#play').classList.contains('on'))logPlay('quit')});
 
 /* ---------- sound ---------- */
 let AC=null;
@@ -437,13 +451,13 @@ const NM=()=>esc(S.name||'bạn');
 function goWho(){setBg(0);$('#wp').innerHTML=pd(rnd([13,5]),'hop');$('#nm').value=S.name||'';show('who');setTimeout(()=>$('#nm').focus(),300)}
 $('#whof').onsubmit=e=>{e.preventDefault();const v=$('#nm').value.trim().replace(/\s+/g,' ');
  if(!v){$('#nm').classList.remove('bad');void $('#nm').offsetWidth;$('#nm').classList.add('bad');SFX.no();toast('Nhập tên trước nha~');return}
- S.name=v;save();SFX.ok();say('欢迎！',.9);goHome()};
+ S.name=v;save();track('sessions',Object.assign({player_id:S.pid,id:SID,name:v},envInfo()));SFX.ok();say('欢迎！',.9);goHome()};
 function goHome(){setBg(0);const n=rnd([13,5]);$('#hp1').innerHTML=pd(n,n===13?'wave':'hop');
  $('#hsay').innerHTML=`<span class="zh">你好！</span> Chào ${NM()}!`;show('home')}
 $('#bplay').onclick=()=>{SFX.tap();goMap()};
 $('#mback').innerHTML=IC.back;$('#pback').innerHTML=IC.back;
 $('#mback').onclick=()=>{SFX.tap();goHome()};
-$('#pback').onclick=()=>{SFX.tap();try{speechSynthesis.cancel()}catch(x){}goMap()};
+$('#pback').onclick=()=>{SFX.tap();if(G&&!G.logged)logPlay('quit');try{speechSynthesis.cancel()}catch(x){}goMap()};
 document.addEventListener('click',e=>{if(e.target.closest('.snd')){S.mute=!S.mute;save();drawSnd();if(S.mute)try{speechSynthesis.cancel()}catch(x){}else SFX.pop()}});
 drawSnd();
 
@@ -456,7 +470,7 @@ $('#lvls').onclick=e=>{const b=e.target.closest('.lv');if(!b)return;if(b.classLi
 
 /* ---------- game ---------- */
 let G=null;
-function start(i){G={lv:i,qi:0,hearts:3,score:0,streak:0,best:0,right:0,lock:false};setBg(LV[i].bg);show('play');hud();renderQ()}
+function start(i){G={lv:i,qi:0,hearts:3,score:0,streak:0,best:0,right:0,lock:false,t0:Date.now(),logged:false};setBg(LV[i].bg);show('play');hud();renderQ()}
 function hud(lost){const l=LV[G.lv],n=l.q.length;
  $('#hlv').innerHTML=`Màn ${G.lv+1} · <span class="zh">${l.zh}</span> <span class="vi">${l.vi}</span>`;
  $('#hearts').innerHTML=[0,1,2].map(k=>`<span class="${k>=G.hearts?'gone':''}">${IC.heart}</span>`).join('');
@@ -498,6 +512,8 @@ function match(b,q){const m=G.m;if(b.classList.contains('hit'))return;
  if(a.dataset.i===b.dataset.i){a.classList.add('hit');b.classList.add('hit');SFX.pop();m.done++;if(m.done===q.pairs.length){const ok=m.miss===0;(ok?SFX.ok:SFX.no)();answer(ok,q)}}
  else{m.miss++;SFX.no();[a,b].forEach(x=>{x.classList.remove('bad');void x.offsetWidth;x.classList.add('bad')});setTimeout(()=>[a,b].forEach(x=>x.classList.remove('bad')),500)}}
 function answer(ok,q){G.lock=true;let gain=0,lostStreak=G.streak;
+ G.ans=(G.ans||0)+1;
+ track('answers',{player_id:S.pid,session_id:SID,name:S.name||'',level:G.lv+1,q_index:G.qi+1,q_type:q.t,q_text:sayText(q).slice(0,80),correct:ok});
  if(ok){G.streak++;G.right++;G.best=Math.max(G.best,G.streak);gain=100+Math.min(100,20*(G.streak-1));G.score+=gain;$('#hscore').classList.remove('bump');void $('#hscore').offsetWidth;$('#hscore').classList.add('bump')}
  else{G.hearts--;G.streak=0}
  G.qi++;hud();G.qi--;
@@ -523,7 +539,7 @@ function next(){SFX.tap();$('#fb').classList.remove('on');try{speechSynthesis.ca
  if(G.hearts<=0)return result(false);
  G.qi++;if(G.qi>=LV[G.lv].q.length)return result(true);
  hud();renderQ()}
-function result(win){const l=LV[G.lv],stars=win?G.hearts:0,box=$('#rbox');
+function result(win){logPlay(win?'win':'lose');const l=LV[G.lv],stars=win?G.hearts:0,box=$('#rbox');
  if(win&&stars>(S.stars[G.lv]||0)){S.stars[G.lv]=stars;save()}
  $('#res').classList.toggle('lose',!win);setBg(win?2:l.bg);
  const last=G.lv===LV.length-1;
