@@ -1,5 +1,5 @@
-/* Điền thông tin dự án Supabase (Project URL + anon public key). Để trống thì game vẫn chạy, chỉ không lưu dữ liệu. */
+/* BẢN DEV: không kết nối Supabase để không lẫn dữ liệu với bản thật. */
 window.HT_CFG={
-  url:'https://dgtbjqindilnktatynek.supabase.co',
-  key:'sb_publishable_E1ze77RHkycuyS89xiaX3g_fy9zTZR8'
+  url:'',
+  key:''
 };
