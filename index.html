@@ -270,6 +270,9 @@ h1.gt{font-family:var(--ui)!important;font-weight:800!important;letter-spacing:.
   .card{align-self:start}
   #hlv .vi{display:none}
 }
+#skip{display:none;min-height:40px;padding:4px 14px;border-radius:999px;background:#ffcf4a;color:#5a3b10;font:800 15px var(--ui);box-shadow:0 3px 0 #d9a520}
+body.god #skip{display:inline-flex;align-items:center}
+body.god .op[data-ok="1"],body.god .chip.godok,body.god .tfb .godok{outline:3px dashed #ffcf4a;outline-offset:2px}
 @media (max-width:420px){.hud .rbtn.snd{display:none}.op{min-height:58px}.mt .zh{font-size:22px}}
 </style>
 <section id="play" class="scr" aria-label="Chơi">
@@ -278,6 +281,7 @@ h1.gt{font-family:var(--ui)!important;font-weight:800!important;letter-spacing:.
     <div class="pill" id="hlv"></div>
     <div class="pill" id="hearts" aria-label="Số tim"></div>
     <div class="pill" id="hscore">0</div>
+    <button id="skip" aria-label="Qua màn ngay">⚡ Qua màn</button>
     <button class="rbtn snd" aria-label="Bật/tắt âm thanh"></button>
   </div>
   <div class="prog"><i id="pbar"></i><b id="pnum"></b></div>
@@ -448,6 +452,9 @@ async function grab(url,size,onp){try{const r=await fetch(url);if(!r.ok||!r.body
 })();
 $('#go1').onclick=()=>{ac();SFX.pop();clearInterval(tipT);say('你好！',.9);goWho()};
 const NM=()=>esc(S.name||'bạn');
+/* DEV: tài khoản Quân có toàn quyền: mở mọi màn, không mất tim, nút qua màn, gợi ý đáp án */
+const GOD=()=>/^qu[aâ]n$/.test((S.name||'').normalize('NFC').trim().toLowerCase());
+const godMark=()=>document.body.classList.toggle('god',GOD());
 function goWho(){setBg(0);$('#wp').innerHTML=pd(rnd([13,5]),'hop');$('#nm').value=S.name||'';show('who');setTimeout(()=>$('#nm').focus(),300)}
 $('#whof').onsubmit=e=>{e.preventDefault();const v=$('#nm').value.trim().replace(/\s+/g,' ');
  if(!v){$('#nm').classList.remove('bad');void $('#nm').offsetWidth;$('#nm').classList.add('bad');SFX.no();toast('Nhập tên trước nha~');return}
@@ -463,14 +470,14 @@ drawSnd();
 
 /* ---------- level map ---------- */
 function goMap(){setBg(2);
- $('#lvls').innerHTML=LV.map((l,i)=>{const lock=i>0&&!(S.stars[i-1]>0),st=S.stars[i]||0;
+ $('#lvls').innerHTML=LV.map((l,i)=>{const lock=!GOD()&&i>0&&!(S.stars[i-1]>0),st=S.stars[i]||0;
   return `<button class="lv${lock?' lock':''}" data-i="${i}" ${lock?'aria-disabled="true"':''} aria-label="Màn ${i+1}: ${l.vi}"><span class="n">${i+1}</span>${lock?IC.lock:''}<span class="zh">${l.zh}</span><div class="py">${l.py}</div><div class="vi">${l.vi}</div><div class="st">${[1,2,3].map(k=>IC.star(k<=st)).join('')}</div></button>`}).join('');
  show('map')}
 $('#lvls').onclick=e=>{const b=e.target.closest('.lv');if(!b)return;if(b.classList.contains('lock')){SFX.no();toast('Hoàn thành màn trước để mở khóa nhé!');return}SFX.pop();start(+b.dataset.i)};
 
 /* ---------- game ---------- */
 let G=null;
-function start(i){G={lv:i,qi:0,hearts:3,score:0,streak:0,best:0,right:0,lock:false,t0:Date.now(),logged:false};setBg(LV[i].bg);show('play');hud();renderQ()}
+function start(i){godMark();G={lv:i,qi:0,hearts:3,score:0,streak:0,best:0,right:0,lock:false,t0:Date.now(),logged:false};setBg(LV[i].bg);show('play');hud();renderQ()}
 function hud(lost){const l=LV[G.lv],n=l.q.length;
  $('#hlv').innerHTML=`Màn ${G.lv+1} · <span class="zh">${l.zh}</span> <span class="vi">${l.vi}</span>`;
  $('#hearts').innerHTML=[0,1,2].map(k=>`<span class="${k>=G.hearts?'gone':''}">${IC.heart}</span>`).join('');
@@ -490,8 +497,10 @@ function renderQ(){const q=LV[G.lv].q[G.qi];G.lock=false;
  if(q.t==='match'){const L=shuf(q.pairs.map((p,i)=>[i,p])),R=shuf(q.pairs.map((p,i)=>[i,p]));G.m={sel:null,done:0,miss:0};
   h+=`<div class="mt" id="mt"><div>${L.map(([i,p])=>`<button data-s="L" data-i="${i}"><span class="zh">${p[0]}</span><small>${p[1]}</small></button>`).join('')}</div><div>${R.map(([i,p])=>`<button data-s="R" data-i="${i}">${esc(p[2])}</button>`).join('')}</div></div>`}
  if(q.t==='order'){G.o=[];h+=`<div class="line" id="line" aria-label="Câu của bạn"></div><div class="sub">${esc(q.v)}</div><div class="chips" id="bank">${shuf(q.w.map((w,i)=>[i,w])).map(([i,w])=>`<button class="chip" data-i="${i}">${w}</button>`).join('')}</div><div class="act"><button class="btn" id="chk" disabled>检查 · Kiểm tra</button></div>`}
- card.innerHTML=h;card.scrollTop=0;card.style.animation='none';void card.offsetWidth;card.style.animation='pop .5s cubic-bezier(.34,1.56,.64,1)';
+ card.innerHTML=h;card.scrollTop=0;if(GOD())godHint(q,card);card.style.animation='none';void card.offsetWidth;card.style.animation='pop .5s cubic-bezier(.34,1.56,.64,1)';
  bind(q)}
+function godHint(q,card){if(q.t==='fill')card.querySelectorAll('.chip').forEach(c=>{if(c.dataset.v===q.a)c.classList.add('godok')});if(q.t==='tf'){const t=card.querySelector(`#tfb [data-v="${q.ok?1:0}"]`);if(t)t.classList.add('godok')}}
+$('#skip').onclick=()=>{if(!G||!GOD())return;SFX.tap();$('#fb').classList.remove('on');try{speechSynthesis.cancel()}catch(e){}G.hearts=3;G.right=LV[G.lv].q.length;result(true)};
 function opts(a,o,fmt){return `<div class="opts" id="opts">${shuf([a,...o]).map(x=>`<button class="op" data-v="${esc(x)}" data-ok="${x===a?1:0}">${fmt(x)}</button>`).join('')}</div>`}
 function bind(q){const card=$('#card');
  card.onclick=e=>{const sp=e.target.closest('[data-say]');if(sp){say(sp.dataset.say,sp.dataset.slow?.5:.8);return}
@@ -515,7 +524,7 @@ function answer(ok,q){G.lock=true;let gain=0,lostStreak=G.streak;
  G.ans=(G.ans||0)+1;
  track('answers',{player_id:S.pid,session_id:SID,name:S.name||'',level:G.lv+1,q_index:G.qi+1,q_type:q.t,q_text:sayText(q).slice(0,80),correct:ok});
  if(ok){G.streak++;G.right++;G.best=Math.max(G.best,G.streak);gain=100+Math.min(100,20*(G.streak-1));G.score+=gain;$('#hscore').classList.remove('bump');void $('#hscore').offsetWidth;$('#hscore').classList.add('bump')}
- else{G.hearts--;G.streak=0}
+ else{if(!GOD())G.hearts--;G.streak=0}
  G.qi++;hud();G.qi--;
  const tp=$('#think .pb');if(tp)tp.className='pb '+(ok?'a-happy':'a-sad');
  setTimeout(()=>feedback(ok,q,gain,lostStreak),ok?650:1000)}
