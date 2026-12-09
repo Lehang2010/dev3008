@@ -253,6 +253,8 @@ h1.gt{font-family:var(--ui)!important;font-weight:800!important;letter-spacing:.
 .tf{display:flex;flex-direction:column;align-items:center;gap:8px;padding:14px;background:#fff;border-radius:22px;border:3px solid var(--wood)}
 .tf .zh{font-size:clamp(46px,7vw,70px);font-weight:700;line-height:1}
 .tf .eq{font-weight:800;font-size:clamp(22px,3vw,30px)}
+.devans{margin:-4px 0 10px;padding:6px 12px;border-radius:12px;background:#fff4cc;border:2px dashed #e9b52c;color:#6a4a10;font-size:14px;line-height:1.5}
+.devans .zh{font-size:17px}
 .big .rv{font-size:clamp(26px,6vw,40px);font-weight:800;line-height:1.2;text-align:center}
 .tfb{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .tfb button{min-height:78px;border-radius:24px;font-weight:800;font-size:22px;color:#fff;display:flex;align-items:center;justify-content:center;gap:8px}
@@ -624,6 +626,8 @@ async function grab(url,size,onp){try{const r=await fetch(url);if(!r.ok||!r.body
 $('#go1').onclick=()=>{ac();SFX.pop();clearInterval(tipT);say('你好！',.9);goWho()};
 const NM=()=>esc(S.name||'bạn');
 /* DEV: tài khoản Quân có toàn quyền: mở mọi màn, không mất tim, nút qua màn, gợi ý đáp án */
+/* Môi trường DEV (link dev3008 hoặc máy local): hiện đáp án ngay cạnh câu hỏi */
+const DEV=/\/dev3008(\/|$)/i.test(location.pathname)||/^(localhost|127\.0\.0\.1)$/.test(location.hostname);
 const GOD=()=>/^qu[aâ]n$/.test((S.name||'').normalize('NFC').trim().toLowerCase());
 const godMark=()=>document.body.classList.toggle('god',GOD());
 function goWho(){setBg(0);$('#wp').innerHTML=pd(rnd([13,5]),'hop');$('#nm').value=S.name||'';show('who');setTimeout(()=>$('#nm').focus(),300)}
@@ -669,6 +673,7 @@ function renderQ(){const q=G.qs[G.qi];G.lock=false;
  if(q.t==='match'){const L=shuf(q.pairs.map((p,i)=>[i,p])),R=shuf(q.pairs.map((p,i)=>[i,p]));G.m={sel:null,done:0,miss:0};
   h+=`<div class="mt" id="mt"><div>${L.map(([i,p])=>`<button data-s="L" data-i="${i}"><span class="zh">${p[0]}</span><small>${p[1]}</small></button>`).join('')}</div><div>${R.map(([i,p])=>`<button data-s="R" data-i="${i}">${esc(p[2])}</button>`).join('')}</div></div>`}
  if(q.t==='order'){G.o=[];h+=`<div class="line" id="line" aria-label="Câu của bạn"></div><div class="sub">${esc(q.v)}</div><div class="chips" id="bank">${shuf(q.w.map((w,i)=>[i,w])).map(([i,w])=>`<button class="chip" data-i="${i}">${w}</button>`).join('')}</div><div class="act"><button class="btn" id="chk" disabled>检查 · Kiểm tra</button></div>`}
+ if(DEV)h=h.replace('</p>',`</p><div class="devans"><b>DEV · Đáp án:</b> ${q.t==='tf'?`<b>${q.ok?'Đúng':'Sai'}</b> · `:''}${summary(q)}</div>`);
  card.innerHTML=h;card.scrollTop=0;if(GOD())godHint(q,card);card.style.animation='none';void card.offsetWidth;card.style.animation='pop .5s cubic-bezier(.34,1.56,.64,1)';
  bind(q)}
 function godHint(q,card){if(q.t==='fill')card.querySelectorAll('.chip').forEach(c=>{if(c.dataset.v===q.a)c.classList.add('godok')});if(q.t==='tf'){const t=card.querySelector(`#tfb [data-v="${q.ok?1:0}"]`);if(t)t.classList.add('godok')}}
