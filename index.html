@@ -201,9 +201,9 @@ h1.gt{font-family:var(--ui)!important;font-weight:800!important;letter-spacing:.
 .prog i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#9bd46b,#ffcf4a);transition:width .5s cubic-bezier(.34,1.56,.64,1)}
 .prog b{position:absolute;right:10px;top:-3px;font-size:13px;color:var(--ink)}
 .pm{flex:1;width:min(1160px,100%);display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.5fr);gap:clamp(8px,2vw,24px);align-items:center;min-height:0}
-.thinker{position:relative;height:100%;display:flex;align-items:flex-end;justify-content:center;min-height:0}
+.thinker{position:relative;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:0}
 .thinker .pw{height:min(60vh,380px)}
-.tb{position:absolute;top:4%;right:2%;background:#fff;border:3px solid var(--ink);border-radius:50% 50% 50% 50%/60% 60% 40% 40%;padding:10px 18px;font:700 22px var(--zh);animation:bob 2.2s ease-in-out infinite;z-index:2}
+.tb{position:relative;order:-1;align-self:flex-end;margin:0 4% -18px 0;background:#fff;border:3px solid var(--ink);border-radius:50% 50% 50% 50%/60% 60% 40% 40%;padding:10px 18px;font:700 22px var(--zh);animation:bob 2.2s ease-in-out infinite;z-index:2}
 .tb::before,.tb::after{content:"";position:absolute;background:#fff;border:3px solid var(--ink);border-radius:50%}
 .tb::before{width:18px;height:18px;left:4px;bottom:-18px}
 .tb::after{width:10px;height:10px;left:-6px;bottom:-30px}
@@ -255,6 +255,10 @@ h1.gt{font-family:var(--ui)!important;font-weight:800!important;letter-spacing:.
 .tf .eq{font-weight:800;font-size:clamp(22px,3vw,30px)}
 .devans{margin:-4px 0 10px;padding:6px 12px;border-radius:12px;background:#fff4cc;border:2px dashed #e9b52c;color:#6a4a10;font-size:14px;line-height:1.5}
 .devans .zh{font-size:17px}
+.devk{display:inline-grid;place-items:center;min-width:26px;height:26px;margin:0 2px;border-radius:8px;background:#e9b52c;color:#fff;font-size:16px}
+[data-l]{position:relative}
+.chip[data-l]::before{top:-9px;left:-9px;background:#fff4cc;box-shadow:0 0 0 2px #e9b52c}
+[data-l]::before{content:attr(data-l);position:absolute;top:4px;left:5px;width:19px;height:19px;display:grid;place-items:center;border-radius:7px;background:rgba(255,255,255,.75);color:#5a3b10;font:800 12px var(--ui);line-height:1}
 .big .rv{font-size:clamp(26px,6vw,40px);font-weight:800;line-height:1.2;text-align:center}
 .tfb{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .tfb button{min-height:78px;border-radius:24px;font-weight:800;font-size:22px;color:#fff;display:flex;align-items:center;justify-content:center;gap:8px}
@@ -266,9 +270,9 @@ h1.gt{font-family:var(--ui)!important;font-weight:800!important;letter-spacing:.
 .act{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
 @media (max-width:760px),(max-aspect-ratio:1/1){
   .pm{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr);align-items:stretch}
-  .thinker{height:auto;justify-content:flex-start;padding-left:8px}
+  .thinker{height:auto;flex-direction:row;align-items:flex-end;justify-content:flex-start;padding-left:8px}
   .thinker .pw{height:clamp(90px,17vh,150px)}
-  .tb{position:relative;top:auto;right:auto;align-self:center;margin-left:22px;font-size:18px}
+  .tb{position:relative;order:0;top:auto;right:auto;align-self:center;margin:0 0 0 22px;font-size:18px}
   .tb::before{left:-16px;bottom:6px;width:14px;height:14px}.tb::after{left:-28px;bottom:2px}
   .card{align-self:start}
   #hlv .vi{display:none}
@@ -673,9 +677,16 @@ function renderQ(){const q=G.qs[G.qi];G.lock=false;
  if(q.t==='match'){const L=shuf(q.pairs.map((p,i)=>[i,p])),R=shuf(q.pairs.map((p,i)=>[i,p]));G.m={sel:null,done:0,miss:0};
   h+=`<div class="mt" id="mt"><div>${L.map(([i,p])=>`<button data-s="L" data-i="${i}"><span class="zh">${p[0]}</span><small>${p[1]}</small></button>`).join('')}</div><div>${R.map(([i,p])=>`<button data-s="R" data-i="${i}">${esc(p[2])}</button>`).join('')}</div></div>`}
  if(q.t==='order'){G.o=[];h+=`<div class="line" id="line" aria-label="Câu của bạn"></div><div class="sub">${esc(q.v)}</div><div class="chips" id="bank">${shuf(q.w.map((w,i)=>[i,w])).map(([i,w])=>`<button class="chip" data-i="${i}">${w}</button>`).join('')}</div><div class="act"><button class="btn" id="chk" disabled>检查 · Kiểm tra</button></div>`}
- if(DEV)h=h.replace('</p>',`</p><div class="devans"><b>DEV · Đáp án:</b> ${q.t==='tf'?`<b>${q.ok?'Đúng':'Sai'}</b> · `:''}${summary(q)}</div>`);
- card.innerHTML=h;card.scrollTop=0;if(GOD())godHint(q,card);card.style.animation='none';void card.offsetWidth;card.style.animation='pop .5s cubic-bezier(.34,1.56,.64,1)';
+ card.innerHTML=h;card.scrollTop=0;if(DEV)devLabel(q,card);if(GOD())godHint(q,card);card.style.animation='none';void card.offsetWidth;card.style.animation='pop .5s cubic-bezier(.34,1.56,.64,1)';
  bind(q)}
+function devLabel(q,card){const L='ABCD';let pick='';
+ const mark=(els,isOk)=>els.forEach((b,i)=>{b.dataset.l=L[i];if(isOk(b))pick=L[i]});
+ if(card.querySelector('#opts'))mark([...card.querySelectorAll('.op')],b=>b.dataset.ok==='1');
+ if(q.t==='tf')mark([...card.querySelectorAll('.tfb button')],b=>b.dataset.v===(q.ok?'1':'0'));
+ if(q.t==='fill')mark([...card.querySelectorAll('#chips .chip')],b=>b.dataset.v===q.a);
+ const d=document.createElement('div');d.className='devans';
+ d.innerHTML=`<b>DEV · Đáp án${pick?` <span class="devk">${pick}</span>`:''}</b>${q.t==='tf'?` <b>${q.ok?'Đúng':'Sai'}</b>`:''} · ${summary(q)}`;
+ card.querySelector('.q').after(d)}
 function godHint(q,card){if(q.t==='fill')card.querySelectorAll('.chip').forEach(c=>{if(c.dataset.v===q.a)c.classList.add('godok')});if(q.t==='tf'){const t=card.querySelector(`#tfb [data-v="${q.ok?1:0}"]`);if(t)t.classList.add('godok')}}
 $('#skip').onclick=()=>{if(!G||!GOD())return;SFX.tap();$('#fb').classList.remove('on');try{speechSynthesis.cancel()}catch(e){}G.hearts=3;G.right=G.qs.length;result(true)};
 function opts(a,o,fmt){return `<div class="opts" id="opts">${shuf([a,...o]).map(x=>`<button class="op" data-v="${esc(x)}" data-ok="${x===a?1:0}">${fmt(x)}</button>`).join('')}</div>`}
