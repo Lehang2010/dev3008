@@ -1,5 +1,7 @@
-/* BẢN DEV: không kết nối Supabase để không lẫn dữ liệu với bản thật. */
+/* BẢN DEV: dùng chung Supabase nhưng KHÔNG ghi lượt chơi, và có bộ câu hỏi riêng (env: dev) */
 window.HT_CFG={
-  url:'',
-  key:''
+  url:'https://dgtbjqindilnktatynek.supabase.co',
+  key:'sb_publishable_E1ze77RHkycuyS89xiaX3g_fy9zTZR8',
+  env:'dev',
+  track:false
 };
