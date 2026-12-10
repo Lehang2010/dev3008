@@ -36,6 +36,12 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px;box-shadow:0 0 0 
 .zh{font-family:var(--zh)}
 h1.gt{font-family:var(--ui)!important;font-weight:800!important;letter-spacing:.5px;font-size:clamp(30px,5.6vw,60px)!important;line-height:1.1!important;text-wrap:balance;max-width:92vw}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+#inapp{position:fixed;left:50%;top:max(10px,env(safe-area-inset-top));transform:translateX(-50%);z-index:60;width:min(520px,calc(100% - 24px));background:#fffaf0;border:3px solid #f3c56b;border-radius:20px;padding:12px 14px;box-shadow:0 8px 24px rgba(60,40,10,.25);font:600 15px/1.4 var(--ui);color:#5a3b10;display:flex;flex-direction:column;gap:6px}
+#inapp[hidden],#inapp [hidden]{display:none!important}
+#inapp b{font-size:16px}
+#inapp .ia-btns{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+#inapp .btn{min-height:40px;padding:4px 16px;font-size:15px;text-decoration:none}
+#inapp .ia-x{margin-left:auto;width:40px;height:40px;border-radius:12px;font-size:24px;color:#8a6a4c}
 </style>
 <meta name="robots" content="noindex"></head>
 <body>
@@ -167,6 +173,7 @@ h1.gt{font-family:var(--ui)!important;font-weight:800!important;letter-spacing:.
 #lvls.cmode .lv .zh{font-size:clamp(22px,2.4vw,28px);line-height:1.25;margin-top:8px}
 .lv.crs .vi{font-size:20px}
 </style>
+<div id="inapp" hidden role="note"><b>🔈 Mở bằng trình duyệt để nghe tiếng nhé!</b><span id="inappMsg"></span><div class="ia-btns"><a class="btn" id="iaOpen" hidden>Mở bằng Chrome</a><button class="btn o" id="iaCopy">Sao chép link</button><button class="ia-x" id="iaX" aria-label="Đóng">×</button></div></div>
 <section id="home" class="scr" aria-label="Màn hình chính">
   <div class="ttl sign"><h1 class="gt">Học Tiếng Trung cùng cô Hằng</h1><p>Tiếng Trung HSK1</p></div>
   <div class="crew"><div style="position:relative"><div class="say" id="hsay"></div><div id="hp1"></div></div></div>
@@ -395,7 +402,14 @@ addEventListener('pagehide',()=>{if(G&&!G.logged&&$('#play').classList.contains(
 
 /* ---------- sound ---------- */
 let AC=null;
-const ac=()=>{if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)()}catch(e){}}if(AC&&AC.state==='suspended')AC.resume();return AC};
+const ac=()=>{if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)()}catch(e){}}if(AC&&AC.state!=='running')try{AC.resume()}catch(e){}return AC};
+/* Mở khoá âm thanh ở lần chạm đầu tiên (trình duyệt trong Zalo/Facebook và iPhone chặn âm thanh đến khi người dùng chạm).
+   iPhone: chuyển sang chế độ phát nhạc để vẫn có tiếng khi gạt nút im lặng. */
+function unlockAudio(){try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
+ const c=ac();if(c)try{const b=c.createBuffer(1,1,22050),s=c.createBufferSource();s.buffer=b;s.connect(c.destination);s.start(0)}catch(e){}
+ try{if('speechSynthesis' in window&&!unlockAudio.tts){unlockAudio.tts=1;const u=new SpeechSynthesisUtterance(' ');u.volume=0;u.lang='zh-CN';speechSynthesis.speak(u)}}catch(e){}}
+['pointerdown','touchend','keydown'].forEach(ev=>addEventListener(ev,unlockAudio,{passive:true}));
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&AC&&AC.state!=='running')try{AC.resume()}catch(e){}});
 function tone(f,d,type='triangle',at=0,g=.18,f2){const c=ac();if(!c||S.mute)return;const t=c.currentTime+at,o=c.createOscillator(),v=c.createGain();o.type=type;o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d);v.gain.setValueAtTime(.0001,t);v.gain.exponentialRampToValueAtTime(g,t+.02);v.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(v).connect(c.destination);o.start(t);o.stop(t+d+.05)}
 const SFX={
  tap:()=>tone(660,.09,'sine',0,.12,880),
@@ -408,6 +422,17 @@ const SFX={
 let zhVoice=null;
 const pickVoice=()=>{try{const v=speechSynthesis.getVoices();zhVoice=v.find(x=>/zh[-_]CN|cmn/i.test(x.lang))||v.find(x=>/^zh/i.test(x.lang))||null}catch(e){}};
 if('speechSynthesis' in window){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}
+/* Trình duyệt trong app (Zalo, Facebook, Messenger, Instagram...) thường không có giọng đọc tiếng Trung: gợi ý mở bằng trình duyệt ngoài */
+const UA=navigator.userAgent,INAPP=/Zalo|FBAN|FBAV|FB_IAB|Messenger|Instagram|Line\/|TikTok|; wv\)/i.test(UA),ANDROID=/Android/i.test(UA),IOS=/iPhone|iPad|iPod/i.test(UA)||(/Macintosh/.test(UA)&&navigator.maxTouchPoints>1);
+function checkInApp(){try{if(sessionStorage.getItem('iaX'))return}catch(e){}const noVoice=!('speechSynthesis' in window)||!zhVoice;if(!(INAPP&&noVoice))return;
+ const app=/Zalo/i.test(UA)?'Zalo':/FBAN|FBAV|FB_IAB|Messenger/i.test(UA)?'Facebook':'ứng dụng này';
+ $('#inappMsg').textContent=IOS?`Trình duyệt trong ${app} không đọc được tiếng Trung. Bấm nút ⋯ ở góc trên bên phải → chọn "Mở bằng trình duyệt" (Safari).`
+  :`Trình duyệt trong ${app} không đọc được tiếng Trung. Bấm "Mở bằng Chrome" bên dưới, hoặc bấm ⋯ ở góc trên → "Mở bằng trình duyệt".`;
+ if(ANDROID){const a=$('#iaOpen');a.hidden=false;a.href=`intent://${location.host}${location.pathname}${location.search}#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=${encodeURIComponent(location.href)};end`}
+ $('#inapp').hidden=false}
+setTimeout(checkInApp,1800);
+$('#iaX').onclick=()=>{$('#inapp').hidden=true;try{sessionStorage.setItem('iaX',1)}catch(e){}};
+$('#iaCopy').onclick=async()=>{try{await navigator.clipboard.writeText(location.href);toast('Đã sao chép link, dán vào Chrome hoặc Safari nhé!')}catch(e){prompt('Sao chép link này rồi mở bằng Chrome/Safari:',location.href)}};
 let warned=false;
 function say(t,rate=.8){if(S.mute||!('speechSynthesis' in window))return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='zh-CN';u.rate=rate;if(zhVoice)u.voice=zhVoice;else if(!warned){warned=true;toast('Trình duyệt chưa có giọng đọc tiếng Trung, hãy thử Chrome hoặc Edge')}speechSynthesis.speak(u)}catch(e){}}
 function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('on'),3200)}
