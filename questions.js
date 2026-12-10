@@ -764,13 +764,13 @@ function compile(bank){return bank.map(b=>({zh:T(b.zh),py:T(b.py),vi:T(b.vi),bg:
  F:(b.F||[]).map(f=>({t:'fill',s:[T(f.s0),T(f.s1)],a:T(f.a),o:(f.o||[]).map(T).filter(Boolean),p:T(f.p),v:T(f.v)})).filter(f=>f.a&&f.o.length>=3),
  O:(b.O||[]).map(o=>{const w=(o.w||[]).map(T).filter(Boolean);return{t:'order',w,ans:[w.join(''),...(o.alt||[]).map(x=>T(x).replace(/\s+/g,'')).filter(Boolean)],p:T(o.p),v:T(o.v)}}).filter(o=>o.w.length>=2)}))}
 
-/* dữ liệu lưu trữ: {free:[màn...], courses:[{id,name,zh,levels:[...]}]}; bản cũ chỉ là mảng màn tự do */
+/* dữ liệu lưu trữ: {free:[màn...], courses:[{id,name,zh,levels:[...]}]}; bản cũ chỉ là mảng màn phiêu lưu */
 function normalize(d){if(Array.isArray(d))return{free:d,courses:JSON.parse(JSON.stringify(COURSES))};
  return{free:(d&&d.free)||[],courses:(d&&d.courses)||[]}}
 /* kiểm tra trước khi publish: trả về danh sách lỗi (rỗng = hợp lệ) */
 function validate(data){const d=normalize(data),err=[];
- if(!d.free.length)err.push('Chơi tự do: chưa có màn nào');
- err.push(...checkLevels(d.free,'Chơi tự do · Màn'));
+ if(!d.free.length)err.push('Phiêu lưu: chưa có màn nào');
+ err.push(...checkLevels(d.free,'Phiêu lưu · Màn'));
  const ids={};d.courses.forEach((c,k)=>{const nm=c.name||`Giáo trình ${k+1}`;if(!T(c.name))err.push(`Giáo trình ${k+1}: chưa có tên`);
   if(!c.id||ids[c.id])err.push(`${nm}: mã giáo trình bị trùng hoặc trống`);ids[c.id]=1;
   if(!(c.levels||[]).length)err.push(`${nm}: chưa có bài nào`);err.push(...checkLevels(c.levels||[],nm+' · Bài'))});

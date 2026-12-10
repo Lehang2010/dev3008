@@ -158,13 +158,19 @@ h1.gt{font-family:var(--ui)!important;font-weight:800!important;letter-spacing:.
 @keyframes bob{50%{transform:translateY(-6px)}}
 #home .row{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;align-items:center;margin-top:8px}
 .lv.crs .zh{font-size:30px}
+#lvls.cpick{grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),320px));justify-content:center}
+.lv.crs{padding:22px 18px 18px;display:flex;flex-direction:column;align-items:center;gap:6px}
+.lv.crs .bk{font-size:44px;line-height:1}
+.lv.crs .pg{width:100%;height:12px;border-radius:99px;background:#efe2c8;overflow:hidden;margin-top:6px}
+.lv.crs .pg i{display:block;height:100%;background:linear-gradient(90deg,#8fd36a,var(--green));border-radius:99px}
+.lv.crs .go{margin-top:8px;padding:6px 18px;border-radius:99px;background:var(--green);color:#fff;font-weight:800;box-shadow:0 4px 0 var(--green2)}
 #lvls.cmode .lv .zh{font-size:clamp(22px,2.4vw,28px);line-height:1.25;margin-top:8px}
 .lv.crs .vi{font-size:20px}
 </style>
 <section id="home" class="scr" aria-label="Màn hình chính">
   <div class="ttl sign"><h1 class="gt">Học Tiếng Trung cùng cô Hằng</h1><p>Tiếng Trung HSK1</p></div>
   <div class="crew"><div style="position:relative"><div class="say" id="hsay"></div><div id="hp1"></div></div></div>
-  <div class="row"><button class="btn o" id="bplay">开始 · Chơi tự do</button><button class="btn" id="bcourse">课本 · Ôn theo giáo trình</button><button class="rbtn snd" aria-label="Bật/tắt âm thanh"></button></div>
+  <div class="row"><button class="btn o" id="bplay">冒险 · Phiêu lưu</button><button class="btn" id="bcourse">课本 · Ôn theo giáo trình</button><button class="rbtn snd" aria-label="Bật/tắt âm thanh"></button></div>
 </section>
 
 <style>
@@ -354,7 +360,7 @@ const IC={
 let FREE=HTQB.compile(HTQB.DEFAULT),CRS=[],MODE=null,LV=FREE;
 function setBankData(d){const n=HTQB.normalize(d);FREE=HTQB.compile(n.free);CRS=n.courses.map(c=>({id:c.id,name:c.name,zh:c.zh||'',LV:HTQB.compile(c.levels||[])}));if(!MODE)LV=FREE}
 setBankData({free:HTQB.DEFAULT,courses:HTQB.COURSES});
-/* sao đạt được: chơi tự do lưu ở S.stars, mỗi giáo trình lưu riêng ở S.cs[mã giáo trình] */
+/* sao đạt được: chế độ Phiêu lưu lưu ở S.stars, mỗi giáo trình lưu riêng ở S.cs[mã giáo trình] */
 const ST=()=>{if(!MODE)return S.stars;S.cs=S.cs||{};return S.cs[MODE.id]||(S.cs[MODE.id]=[])};
 const buildQ=i=>HTQB.buildQ(LV[i]);
 async function loadBank(){const C=window.HT_CFG||{};if(!C.url||!C.key)return;
@@ -447,22 +453,22 @@ $('#whof').onsubmit=e=>{e.preventDefault();const v=$('#nm').value.trim().replace
 function goHome(){setBg(0);const n=rnd([13,5]);$('#hp1').innerHTML=pd(n,n===13?'wave':'hop');
  $('#hsay').innerHTML=`<span class="zh">你好！</span> Chào ${NM()}!`;show('home')}
 $('#bplay').onclick=()=>{SFX.tap();MODE=null;LV=FREE;goMap()};
-$('#bcourse').onclick=()=>{SFX.tap();if(CRS.length===1){pickCourse(0)}else goCourses()};
+$('#bcourse').onclick=()=>{SFX.tap();MODE=null;goCourses()};
 function pickCourse(i){MODE=CRS[i];LV=MODE.LV;goMap()}
 /* ---------- chọn giáo trình ---------- */
 let inCourses=false;
-function goCourses(){setBg(2);inCourses=true;$('#mttl').innerHTML='Chọn giáo trình · <span class="zh">课本</span>';
+function goCourses(){setBg(2);inCourses=true;$('#lvls').classList.remove('cmode');$('#lvls').classList.add('cpick');$('#mttl').innerHTML='Chọn giáo trình · <span class="zh">课本</span>';
  $('#lvls').innerHTML=CRS.length?CRS.map((c,i)=>{const st=(S.cs&&S.cs[c.id])||[],done=c.LV.filter((l,k)=>st[k]>0).length;
-  return `<button class="lv crs" data-c="${i}" aria-label="${esc(c.name)}"><span class="zh">${esc(c.zh||'课本')}</span><div class="vi">${esc(c.name)}</div><div class="py">${c.LV.length} bài · đã qua ${done}</div></button>`}).join(''):'<p class="lv">Cô chưa thêm giáo trình nào.</p>';
+  return `<button class="lv crs" data-c="${i}" aria-label="${esc(c.name)}"><span class="bk">📘</span><span class="zh">${esc(c.zh||'课本')}</span><div class="vi">${esc(c.name)}</div><div class="py">${c.LV.length} bài · đã qua ${done}/${c.LV.length}</div><div class="pg"><i style="width:${c.LV.length?done/c.LV.length*100:0}%"></i></div><span class="go">${done?'Ôn tiếp':'Bắt đầu ôn'}</span></button>`}).join(''):'<p class="lv">Cô chưa thêm giáo trình nào.</p>';
  show('map')}
 $('#mback').innerHTML=IC.back;$('#pback').innerHTML=IC.back;
-$('#mback').onclick=()=>{SFX.tap();if(MODE&&!inCourses&&CRS.length>1){MODE=null;goCourses()}else{MODE=null;LV=FREE;goHome()}};
+$('#mback').onclick=()=>{SFX.tap();if(MODE&&!inCourses){MODE=null;goCourses()}else{MODE=null;LV=FREE;goHome()}};
 $('#pback').onclick=()=>{SFX.tap();if(G&&!G.logged)logPlay('quit');try{speechSynthesis.cancel()}catch(x){}goMap()};
 document.addEventListener('click',e=>{if(e.target.closest('.snd')){S.mute=!S.mute;save();drawSnd();if(S.mute)try{speechSynthesis.cancel()}catch(x){}else SFX.pop()}});
 drawSnd();
 
 /* ---------- level map ---------- */
-function goMap(){setBg(2);inCourses=false;const S0=ST();$('#lvls').classList.toggle('cmode',!!MODE);
+function goMap(){setBg(2);inCourses=false;const S0=ST();$('#lvls').classList.toggle('cmode',!!MODE);$('#lvls').classList.remove('cpick');
  $('#mttl').innerHTML=MODE?`${esc(MODE.name)}`:'Chọn màn · <span class="zh">选关</span>';
  $('#lvls').innerHTML=LV.map((l,i)=>{const lock=!MODE&&!GOD()&&i>0&&!(S0[i-1]>0),st=S0[i]||0;
   return `<button class="lv${lock?' lock':''}" data-i="${i}" ${lock?'aria-disabled="true"':''} aria-label="${MODE?'':'Màn '+(i+1)+': '}${l.vi}"><span class="n">${i+1}</span>${lock?IC.lock:''}<span class="zh">${l.zh}</span><div class="py">${l.py}</div><div class="vi">${l.vi}</div><div class="st">${[1,2,3].map(k=>IC.star(k<=st)).join('')}</div></button>`}).join('');
