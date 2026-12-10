@@ -406,13 +406,13 @@ addEventListener('pagehide',()=>{if(G&&!G.logged&&$('#play').classList.contains(
 let AC=null;
 const ac=()=>{if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)()}catch(e){}}if(AC&&AC.state!=='running')try{AC.resume()}catch(e){}return AC};
 /* Mở khoá âm thanh ở lần chạm đầu tiên (trình duyệt trong Zalo/Facebook và iPhone chặn âm thanh đến khi người dùng chạm).
-   iPhone: chuyển sang chế độ phát nhạc để vẫn có tiếng khi gạt nút im lặng. */
-function unlockAudio(){try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
+*/
+function unlockAudio(){
  const c=ac();if(c)try{const b=c.createBuffer(1,1,22050),s=c.createBufferSource();s.buffer=b;s.connect(c.destination);s.start(0)}catch(e){}
  try{if('speechSynthesis' in window&&!unlockAudio.tts){unlockAudio.tts=1;const u=new SpeechSynthesisUtterance(' ');u.volume=0;u.lang='zh-CN';speechSynthesis.speak(u)}}catch(e){}}
 ['pointerdown','touchend','keydown'].forEach(ev=>addEventListener(ev,unlockAudio,{passive:true}));
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&AC&&AC.state!=='running')try{AC.resume()}catch(e){}});
-function tone(f,d,type='triangle',at=0,g=.18,f2){const c=ac();if(!c||S.mute)return;const t=c.currentTime+at,o=c.createOscillator(),v=c.createGain();o.type=type;o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d);v.gain.setValueAtTime(.0001,t);v.gain.exponentialRampToValueAtTime(g,t+.02);v.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(v).connect(c.destination);o.start(t);o.stop(t+d+.05)}
+function tone(f,d,type='triangle',at=0,g=.18,f2){const c0=ac();if(c0&&c0.state!=='running'&&!S.mute){c0.resume().then(()=>tone(f,d,type,at,g,f2)).catch(()=>{});return}const c=c0;if(!c||S.mute)return;const t=c.currentTime+at,o=c.createOscillator(),v=c.createGain();o.type=type;o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d);v.gain.setValueAtTime(.0001,t);v.gain.exponentialRampToValueAtTime(g,t+.02);v.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(v).connect(c.destination);o.start(t);o.stop(t+d+.05)}
 const SFX={
  tap:()=>tone(660,.09,'sine',0,.12,880),
  pop:()=>{tone(523,.1,'sine');tone(784,.14,'sine',.06)},
@@ -426,17 +426,18 @@ const pickVoice=()=>{try{const v=speechSynthesis.getVoices();zhVoice=v.find(x=>/
 if('speechSynthesis' in window){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}
 /* Trình duyệt trong app (Zalo, Facebook, Messenger, Instagram...) thường không có giọng đọc tiếng Trung: gợi ý mở bằng trình duyệt ngoài */
 const UA=navigator.userAgent,INAPP=/Zalo|FBAN|FBAV|FB_IAB|Messenger|Instagram|Line\/|TikTok|; wv\)/i.test(UA),ANDROID=/Android/i.test(UA),IOS=/iPhone|iPad|iPod/i.test(UA)||(/Macintosh/.test(UA)&&navigator.maxTouchPoints>1);
-function checkInApp(){try{if(sessionStorage.getItem('iaX'))return}catch(e){}const noVoice=!('speechSynthesis' in window)||!zhVoice;if(!(INAPP&&noVoice))return;
+function checkInApp(){try{if(sessionStorage.getItem('iaX'))return}catch(e){}if(!INAPP)return;
  const app=/Zalo/i.test(UA)?'Zalo':/FBAN|FBAV|FB_IAB|Messenger/i.test(UA)?'Facebook':'ứng dụng này';
- $('#inappMsg').textContent=IOS?`Trình duyệt trong ${app} không đọc được tiếng Trung. Bấm nút ⋯ ở góc trên bên phải → chọn "Mở bằng trình duyệt" (Safari).`
-  :`Trình duyệt trong ${app} không đọc được tiếng Trung. Bấm "Mở bằng Chrome" bên dưới, hoặc bấm ⋯ ở góc trên → "Mở bằng trình duyệt".`;
+ $('#inappMsg').textContent=IOS?`Trình duyệt trong ${app} hay bị mất tiếng đọc tiếng Trung. Bấm nút ⋯ ở góc trên bên phải → chọn "Mở bằng trình duyệt" (Safari).`
+  :`Trình duyệt trong ${app} hay bị mất tiếng đọc tiếng Trung. Bấm "Mở bằng Chrome" bên dưới, hoặc bấm ⋯ ở góc trên → "Mở bằng trình duyệt".`;
  if(ANDROID){const a=$('#iaOpen');a.hidden=false;a.href=`intent://${location.host}${location.pathname}${location.search}#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=${encodeURIComponent(location.href)};end`}
  $('#inapp').hidden=false}
 setTimeout(checkInApp,1800);
 $('#iaX').onclick=()=>{$('#inapp').hidden=true;try{sessionStorage.setItem('iaX',1)}catch(e){}};
 $('#iaCopy').onclick=async()=>{try{await navigator.clipboard.writeText(location.href);toast('Đã sao chép link, dán vào Chrome hoặc Safari nhé!')}catch(e){prompt('Sao chép link này rồi mở bằng Chrome/Safari:',location.href)}};
 let warned=false;
-function say(t,rate=.8){if(S.mute||!('speechSynthesis' in window))return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='zh-CN';u.rate=rate;if(zhVoice)u.voice=zhVoice;else if(!warned){warned=true;toast('Trình duyệt chưa có giọng đọc tiếng Trung, hãy thử Chrome hoặc Edge')}speechSynthesis.speak(u)}catch(e){}}
+function say(t,rate=.8){if(S.mute||!('speechSynthesis' in window))return;try{const busy=speechSynthesis.speaking||speechSynthesis.pending;if(busy)speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='zh-CN';u.rate=rate;if(zhVoice)u.voice=zhVoice;else if(!warned){warned=true;toast('Trình duyệt chưa có giọng đọc tiếng Trung, hãy thử Chrome hoặc Edge')}
+ u.onend=u.onerror=()=>{if(AC&&AC.state!=='running')try{AC.resume()}catch(e){}};setTimeout(()=>{try{speechSynthesis.resume();speechSynthesis.speak(u)}catch(e){}},busy?120:0)}catch(e){}}
 function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('on'),3200)}
 const drawSnd=()=>$$('.snd').forEach(b=>b.innerHTML=S.mute?IC.mute:IC.spk);
 
