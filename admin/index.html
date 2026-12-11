@@ -373,7 +373,7 @@ $('#bpub').onclick=async()=>{const errs=HTQB.validate(B);if(errs.length)return s
 $('#breset').onclick=()=>{if(confirm('Bỏ hết thay đổi trong bản nháp, quay về bộ câu hỏi đang chạy?')){B=clone(live());touchBank(1)}};
 $('#bprev').onclick=()=>{const l=HTQB.compile(LVS())[cur];if(!l)return;const errs=HTQB.checkLevels([LVS()[cur]],'Mục này:');
  if(errs.length){alert('Màn này chưa đủ câu để xem thử:\n'+errs.join('\n'));return}
- const T={mean:'Chọn nghĩa',listen:'Nghe chọn chữ',rev:'Chọn chữ Hán',tone:'Chọn pinyin',tf:'Đúng hay sai',match:'Nối cặp',fill:'Điền từ',order:'Xếp câu',py:'Nhìn pinyin',lmean:'Nghe hiểu',sent:'Hiểu câu',memo:'Lật thẻ'};
+ const T={mean:'Chọn nghĩa',listen:'Nghe chọn chữ',rev:'Chọn chữ Hán',tone:'Chọn pinyin',tf:'Đúng hay sai',match:'Nối cặp',fill:'Điền từ',order:'Xếp câu',py:'Nhìn pinyin',lmean:'Nghe hiểu',sent:'Hiểu câu',memo:'Lật thẻ',write:'Viết chữ'};
  const qs=HTQB.buildQ(l),txt=q=>q.t==='mean'?`<span class="zh">${esc(q.h)}</span> → <b>${esc(q.a)}</b> <span class="muted">(nhiễu: ${q.o.map(esc).join(', ')})</span>`:
   q.t==='listen'?`Nghe "${esc(q.p)}" → <b class="zh">${esc(q.h)}</b> <span class="muted">(nhiễu: ${q.o.map(esc).join(', ')})</span>`:
   q.t==='rev'?`"${esc(q.v)}" → <b class="zh">${esc(q.h)}</b> <span class="muted">(nhiễu: ${q.o.map(esc).join(', ')})</span>`:
@@ -381,6 +381,7 @@ $('#bprev').onclick=()=>{const l=HTQB.compile(LVS())[cur];if(!l)return;const err
   q.t==='tf'?`<span class="zh">${esc(q.h)}</span> = ${esc(q.c)}? → <b>${q.ok?'Đúng':'Sai'}</b>`:
   q.t==='py'?`${esc(q.p)} → <b class="zh">${esc(q.h)}</b> <span class="muted">(nhiễu: ${q.o.map(esc).join(', ')})</span>`:
   q.t==='lmean'?`Nghe "<span class="zh">${esc(q.h)}</span>" → <b>${esc(q.a)}</b> <span class="muted">(nhiễu: ${q.o.map(esc).join(', ')})</span>`:
+  q.t==='write'?`Viết <b class="zh">${esc(q.h)}</b> ${esc(q.p)} – ${esc(q.v)}`:
   q.t==='sent'?`<span class="zh">${esc(q.h)}</span> → <b>${esc(q.a)}</b>`:
   (q.t==='match'||q.t==='memo')?q.pairs.map(p=>`<span class="zh">${esc(p[0])}</span> – ${esc(p[2])}`).join(' · '):
   q.t==='fill'?`<span class="zh">${esc(q.s[0])}<b>[${esc(q.a)}]</b>${esc(q.s[1])}</span> <span class="muted">(nhiễu: ${q.o.map(esc).join(', ')})</span>`:

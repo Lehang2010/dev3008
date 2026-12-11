@@ -978,14 +978,17 @@ function makeQ(l,t,used){const W=l.W,fresh=shuf(W.filter(w=>!used.has(w.h))),x=f
  /* nghe rồi chọn nghĩa */
  if(t==='lmean')return{t,h:x.h,p:x.p,v:x.v,a:x.v,o:others(W,x,3).map(y=>y.v)};
  /* đọc hiểu câu: chọn nghĩa đúng của cả câu */
+ /* viết chữ: ưu tiên từ 1 chữ, tối đa 2 chữ; giữ sẵn 3 chữ nhiễu để đổi sang dạng chọn chữ nếu thiếu dữ liệu nét */
+ if(t==='write'){const ok=w=>/^[\u4e00-\u9fff]{1,2}$/.test(w.h),c=shuf(W.filter(w=>ok(w)&&!used.has(w.h))),y=c.find(w=>w.h.length===1)||c[0]||W.find(ok);
+  if(!y)return makeQ(l,'rev',used);used.add(y.h);return{t,h:y.h,p:y.p,v:y.v,o:others(W,y,3).map(z=>z.h)}}
  if(t==='sent'){const S=sentences(l);if(S.length<4)return makeQ(l,'mean',used);const y=rnd(S),o=shuf(S.filter(z=>z.v!==y.v)).map(z=>z.v).filter((v,i,a)=>a.indexOf(v)===i).slice(0,3);
   if(o.length<3)return makeQ(l,'mean',used);return{t,h:y.h,p:y.p,a:y.v,v:y.v,o}}}
 function sentences(l){return[...l.F.map(f=>({h:f.s[0]+f.a+f.s[1],p:f.p,v:f.v})),...l.O.map(o=>({h:o.ans[0],p:o.p,v:o.v}))].filter(x=>x.h&&x.v)}
 /* một lượt chơi: 8 câu, câu dễ (chọn nghĩa) mở đầu, xếp câu để cuối */
 function buildQ(l){const used=new Set();
- /* mỗi lượt bốc ngẫu nhiên 5 dạng trong 9 dạng + 1 câu điền từ, nên mỗi lần chơi một kiểu */
+ /* mỗi lượt: 4 dạng ngẫu nhiên trong 9 dạng + 1 câu viết chữ + 1 câu điền từ, nên mỗi lần chơi một kiểu */
  const pool=shuf(['listen','rev','tone','tf','match','py','lmean','sent','memo']).slice(0,5);
- const mid=shuf([...pool,rnd(l.F)]).map(t=>typeof t==='string'?makeQ(l,t,used):t);
+ const mid=shuf([...pool.slice(0,4),'write',rnd(l.F)]).map(t=>typeof t==='string'?makeQ(l,t,used):t);
  return[makeQ(l,'mean',used),...mid,rnd(l.O)]}
 
 window.HTQB={DEFAULT,COURSES,normalize,compile,validate,checkLevels,buildQ};
