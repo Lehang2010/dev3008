@@ -373,13 +373,16 @@ $('#bpub').onclick=async()=>{const errs=HTQB.validate(B);if(errs.length)return s
 $('#breset').onclick=()=>{if(confirm('Bỏ hết thay đổi trong bản nháp, quay về bộ câu hỏi đang chạy?')){B=clone(live());touchBank(1)}};
 $('#bprev').onclick=()=>{const l=HTQB.compile(LVS())[cur];if(!l)return;const errs=HTQB.checkLevels([LVS()[cur]],'Mục này:');
  if(errs.length){alert('Màn này chưa đủ câu để xem thử:\n'+errs.join('\n'));return}
- const T={mean:'Chọn nghĩa',listen:'Nghe chọn chữ',rev:'Chọn chữ Hán',tone:'Chọn pinyin',tf:'Đúng hay sai',match:'Nối cặp',fill:'Điền từ',order:'Xếp câu'};
+ const T={mean:'Chọn nghĩa',listen:'Nghe chọn chữ',rev:'Chọn chữ Hán',tone:'Chọn pinyin',tf:'Đúng hay sai',match:'Nối cặp',fill:'Điền từ',order:'Xếp câu',py:'Nhìn pinyin',lmean:'Nghe hiểu',sent:'Hiểu câu',memo:'Lật thẻ'};
  const qs=HTQB.buildQ(l),txt=q=>q.t==='mean'?`<span class="zh">${esc(q.h)}</span> → <b>${esc(q.a)}</b> <span class="muted">(nhiễu: ${q.o.map(esc).join(', ')})</span>`:
   q.t==='listen'?`Nghe "${esc(q.p)}" → <b class="zh">${esc(q.h)}</b> <span class="muted">(nhiễu: ${q.o.map(esc).join(', ')})</span>`:
   q.t==='rev'?`"${esc(q.v)}" → <b class="zh">${esc(q.h)}</b> <span class="muted">(nhiễu: ${q.o.map(esc).join(', ')})</span>`:
   q.t==='tone'?`<span class="zh">${esc(q.h)}</span> → <b>${esc(q.a)}</b> <span class="muted">(nhiễu: ${q.o.map(esc).join(', ')})</span>`:
   q.t==='tf'?`<span class="zh">${esc(q.h)}</span> = ${esc(q.c)}? → <b>${q.ok?'Đúng':'Sai'}</b>`:
-  q.t==='match'?q.pairs.map(p=>`<span class="zh">${esc(p[0])}</span> – ${esc(p[2])}`).join(' · '):
+  q.t==='py'?`${esc(q.p)} → <b class="zh">${esc(q.h)}</b> <span class="muted">(nhiễu: ${q.o.map(esc).join(', ')})</span>`:
+  q.t==='lmean'?`Nghe "<span class="zh">${esc(q.h)}</span>" → <b>${esc(q.a)}</b> <span class="muted">(nhiễu: ${q.o.map(esc).join(', ')})</span>`:
+  q.t==='sent'?`<span class="zh">${esc(q.h)}</span> → <b>${esc(q.a)}</b>`:
+  (q.t==='match'||q.t==='memo')?q.pairs.map(p=>`<span class="zh">${esc(p[0])}</span> – ${esc(p[2])}`).join(' · '):
   q.t==='fill'?`<span class="zh">${esc(q.s[0])}<b>[${esc(q.a)}]</b>${esc(q.s[1])}</span> <span class="muted">(nhiễu: ${q.o.map(esc).join(', ')})</span>`:
   `<b class="zh">${esc(q.ans[0])}</b> – ${esc(q.v)}`;
  $('#drp').innerHTML=`<div style="display:flex;align-items:center;gap:10px"><h2 style="flex:1;margin:0">Xem thử: ${esc(l.vi)}</h2><button class="btn w" id="drx">Đóng</button></div><p class="muted">Một lượt chơi ngẫu nhiên gồm 8 câu, theo bản nháp hiện tại. Bấm lại để ra bộ khác.</p><div class="pv">${qs.map((q,i)=>`<div><b class="t">${i+1}. ${T[q.t]}</b> ${txt(q)}</div>`).join('')}</div><p><button class="btn" id="drre">Bốc bộ khác</button></p>`;

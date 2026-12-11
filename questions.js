@@ -197,7 +197,184 @@ const DEFAULT=[
   {"w":["我","下午","三点","回家"],"alt":["下午三点我回家"],"p":"Wǒ xiàwǔ sān diǎn huí jiā.","v":"Ba giờ chiều tôi về nhà."},
   {"w":["今天","星期","几"],"alt":[],"p":"Jīntiān xīngqī jǐ?","v":"Hôm nay thứ mấy?"},
   {"w":["我","每天","学习","汉语"],"alt":["每天我学习汉语"],"p":"Wǒ měitiān xuéxí Hànyǔ.","v":"Ngày nào tôi cũng học tiếng Trung."},
-  {"w":["我","昨天","看了","电影"],"alt":["昨天我看了电影"],"p":"Wǒ zuótiān kàn le diànyǐng.","v":"Hôm qua tôi đã xem phim."}]}
+  {"w":["我","昨天","看了","电影"],"alt":["昨天我看了电影"],"p":"Wǒ zuótiān kàn le diànyǐng.","v":"Hôm qua tôi đã xem phim."}]},
+{"zh":"天气","py":"tiānqì","vi":"Thời tiết","bg":2,
+ "W":[
+  {"h":"天气","p":"tiānqì","v":"Thời tiết"},
+  {"h":"下雨","p":"xià yǔ","v":"Mưa"},
+  {"h":"冷","p":"lěng","v":"Lạnh"},
+  {"h":"热","p":"rè","v":"Nóng"},
+  {"h":"太阳","p":"tàiyáng","v":"Mặt trời"},
+  {"h":"雪","p":"xuě","v":"Tuyết"},
+  {"h":"风","p":"fēng","v":"Gió"},
+  {"h":"怎么样","p":"zěnmeyàng","v":"Thế nào"},
+  {"h":"衣服","p":"yīfu","v":"Quần áo"},
+  {"h":"穿","p":"chuān","v":"Mặc"},
+  {"h":"伞","p":"sǎn","v":"Cái ô"},
+  {"h":"春天","p":"chūntiān","v":"Mùa xuân"},
+  {"h":"夏天","p":"xiàtiān","v":"Mùa hè"},
+  {"h":"秋天","p":"qiūtiān","v":"Mùa thu"},
+  {"h":"冬天","p":"dōngtiān","v":"Mùa đông"},
+  {"h":"会","p":"huì","v":"Sẽ (có thể xảy ra)"}],
+ "F":[
+  {"s0":"今天天气","a":"怎么样","s1":"？","o":["衣服","太阳","冬天"],"p":"Jīntiān tiānqì zěnmeyàng?","v":"Hôm nay thời tiết thế nào?"},
+  {"s0":"今天很","a":"冷","s1":"。","o":["衣服","伞","风"],"p":"Jīntiān hěn lěng.","v":"Hôm nay rất lạnh."},
+  {"s0":"明天会","a":"下雨","s1":"。","o":["衣服","太阳","冬天"],"p":"Míngtiān huì xià yǔ.","v":"Ngày mai trời sẽ mưa."},
+  {"s0":"夏天很","a":"热","s1":"。","o":["伞","雪","衣服"],"p":"Xiàtiān hěn rè.","v":"Mùa hè rất nóng."},
+  {"s0":"冬天会下","a":"雪","s1":"。","o":["热","衣服","天气"],"p":"Dōngtiān huì xià xuě.","v":"Mùa đông có tuyết rơi."},
+  {"s0":"下雨了，带","a":"伞","s1":"吧。","o":["雪","风","热"],"p":"Xià yǔ le, dài sǎn ba.","v":"Trời mưa rồi, mang ô theo nhé."},
+  {"s0":"天冷了，多","a":"穿","s1":"衣服。","o":["下","喝","吃"],"p":"Tiān lěng le, duō chuān yīfu.","v":"Trời lạnh rồi, mặc thêm áo vào."}],
+ "O":[
+  {"w":["今天","天气","怎么样"],"alt":[],"p":"Jīntiān tiānqì zěnmeyàng?","v":"Hôm nay thời tiết thế nào?"},
+  {"w":["明天","会","下雨"],"alt":[],"p":"Míngtiān huì xià yǔ.","v":"Ngày mai trời sẽ mưa."},
+  {"w":["今天","不","太","冷"],"alt":[],"p":"Jīntiān bú tài lěng.","v":"Hôm nay không lạnh lắm."},
+  {"w":["我","喜欢","春天"],"alt":[],"p":"Wǒ xǐhuan chūntiān.","v":"Tôi thích mùa xuân."},
+  {"w":["夏天","很","热"],"alt":[],"p":"Xiàtiān hěn rè.","v":"Mùa hè rất nóng."},
+  {"w":["冬天","会","下","雪"],"alt":[],"p":"Dōngtiān huì xià xuě.","v":"Mùa đông có tuyết rơi."}]},
+{"zh":"学校","py":"xuéxiào","vi":"Trường học","bg":1,
+ "W":[
+  {"h":"学校","p":"xuéxiào","v":"Trường học"},
+  {"h":"学生","p":"xuésheng","v":"Học sinh"},
+  {"h":"老师","p":"lǎoshī","v":"Giáo viên"},
+  {"h":"同学","p":"tóngxué","v":"Bạn học"},
+  {"h":"本子","p":"běnzi","v":"Quyển vở"},
+  {"h":"笔","p":"bǐ","v":"Bút"},
+  {"h":"桌子","p":"zhuōzi","v":"Cái bàn"},
+  {"h":"椅子","p":"yǐzi","v":"Cái ghế"},
+  {"h":"汉字","p":"Hànzì","v":"Chữ Hán"},
+  {"h":"写","p":"xiě","v":"Viết"},
+  {"h":"读","p":"dú","v":"Đọc"},
+  {"h":"认识","p":"rènshi","v":"Quen, biết (chữ, người)"},
+  {"h":"字","p":"zì","v":"Chữ"},
+  {"h":"上课","p":"shàng kè","v":"Vào học"},
+  {"h":"下课","p":"xià kè","v":"Tan học"},
+  {"h":"考试","p":"kǎoshì","v":"Thi, bài thi"},
+  {"h":"问题","p":"wèntí","v":"Câu hỏi, vấn đề"},
+  {"h":"教室","p":"jiàoshì","v":"Phòng học"},
+  {"h":"会","p":"huì","v":"Biết (làm gì)"}],
+ "F":[
+  {"s0":"我们的","a":"老师","s1":"很好。","o":["桌子","本子","下课"],"p":"Wǒmen de lǎoshī hěn hǎo.","v":"Cô giáo của chúng tôi rất tốt."},
+  {"s0":"我会写这个","a":"字","s1":"。","o":["椅子","同学","考试"],"p":"Wǒ huì xiě zhège zì.","v":"Tôi biết viết chữ này."},
+  {"s0":"八点","a":"上课","s1":"。","o":["桌子","汉字","本子"],"p":"Bā diǎn shàng kè.","v":"8 giờ vào học."},
+  {"s0":"书在","a":"桌子","s1":"上。","o":["问题","上课","同学"],"p":"Shū zài zhuōzi shang.","v":"Sách ở trên bàn."},
+  {"s0":"老师，我有一个","a":"问题","s1":"。","o":["教室","本子","椅子"],"p":"Lǎoshī, wǒ yǒu yí gè wèntí.","v":"Thưa cô, em có một câu hỏi."},
+  {"s0":"你","a":"会","s1":"写汉字吗？","o":["是","在","有"],"p":"Nǐ huì xiě Hànzì ma?","v":"Bạn biết viết chữ Hán không?"},
+  {"s0":"明天有","a":"考试","s1":"。","o":["椅子","桌子","下课"],"p":"Míngtiān yǒu kǎoshì.","v":"Ngày mai có bài thi."}],
+ "O":[
+  {"w":["我","是","学生"],"alt":[],"p":"Wǒ shì xuésheng.","v":"Tôi là học sinh."},
+  {"w":["我们","在","教室","上课"],"alt":[],"p":"Wǒmen zài jiàoshì shàng kè.","v":"Chúng tôi học ở phòng học."},
+  {"w":["你","会","写","汉字","吗"],"alt":[],"p":"Nǐ huì xiě Hànzì ma?","v":"Bạn biết viết chữ Hán không?"},
+  {"w":["书","在","桌子","上"],"alt":[],"p":"Shū zài zhuōzi shang.","v":"Sách ở trên bàn."},
+  {"w":["老师","在","教室","里"],"alt":[],"p":"Lǎoshī zài jiàoshì li.","v":"Cô giáo ở trong phòng học."},
+  {"w":["我","认识","这","个","字"],"alt":[],"p":"Wǒ rènshi zhège zì.","v":"Tôi biết chữ này."}]},
+{"zh":"买东西","py":"mǎi dōngxi","vi":"Mua sắm","bg":3,
+ "W":[
+  {"h":"买","p":"mǎi","v":"Mua"},
+  {"h":"卖","p":"mài","v":"Bán"},
+  {"h":"商店","p":"shāngdiàn","v":"Cửa hàng"},
+  {"h":"钱","p":"qián","v":"Tiền"},
+  {"h":"块","p":"kuài","v":"Đồng (tiền)"},
+  {"h":"多少","p":"duōshao","v":"Bao nhiêu"},
+  {"h":"贵","p":"guì","v":"Đắt"},
+  {"h":"便宜","p":"piányi","v":"Rẻ"},
+  {"h":"衣服","p":"yīfu","v":"Quần áo"},
+  {"h":"东西","p":"dōngxi","v":"Đồ vật, đồ đạc"},
+  {"h":"杯子","p":"bēizi","v":"Cái cốc"},
+  {"h":"这个","p":"zhège","v":"Cái này"},
+  {"h":"那个","p":"nàge","v":"Cái kia"},
+  {"h":"一点儿","p":"yìdiǎnr","v":"Một chút"},
+  {"h":"要","p":"yào","v":"Muốn, cần"},
+  {"h":"喜欢","p":"xǐhuan","v":"Thích"},
+  {"h":"大","p":"dà","v":"To, lớn"},
+  {"h":"小","p":"xiǎo","v":"Nhỏ"},
+  {"h":"新","p":"xīn","v":"Mới"},
+  {"h":"红色","p":"hóngsè","v":"Màu đỏ"}],
+ "F":[
+  {"s0":"这个多少","a":"钱","s1":"？","o":["块","大","买"],"p":"Zhège duōshao qián?","v":"Cái này bao nhiêu tiền?"},
+  {"s0":"这件衣服三十","a":"块","s1":"。","o":["本","岁","杯"],"p":"Zhè jiàn yīfu sānshí kuài.","v":"Bộ quần áo này 30 đồng."},
+  {"s0":"太","a":"贵","s1":"了，便宜一点儿吧。","o":["买","卖","钱"],"p":"Tài guì le, piányi yìdiǎnr ba.","v":"Đắt quá, rẻ chút đi."},
+  {"s0":"我想","a":"买","s1":"一个杯子。","o":["贵","钱","块"],"p":"Wǒ xiǎng mǎi yí gè bēizi.","v":"Tôi muốn mua một cái cốc."},
+  {"s0":"我去","a":"商店","s1":"买东西。","o":["杯子","衣服","钱"],"p":"Wǒ qù shāngdiàn mǎi dōngxi.","v":"Tôi đi cửa hàng mua đồ."},
+  {"s0":"我","a":"喜欢","s1":"红色的衣服。","o":["多少","块","贵"],"p":"Wǒ xǐhuan hóngsè de yīfu.","v":"Tôi thích quần áo màu đỏ."},
+  {"s0":"这个太小了，我要","a":"大","s1":"的。","o":["贵","钱","买"],"p":"Zhège tài xiǎo le, wǒ yào dà de.","v":"Cái này nhỏ quá, tôi muốn cái to."}],
+ "O":[
+  {"w":["这个","多少","钱"],"alt":[],"p":"Zhège duōshao qián?","v":"Cái này bao nhiêu tiền?"},
+  {"w":["我","想","买","衣服"],"alt":[],"p":"Wǒ xiǎng mǎi yīfu.","v":"Tôi muốn mua quần áo."},
+  {"w":["太","贵","了"],"alt":[],"p":"Tài guì le!","v":"Đắt quá!"},
+  {"w":["我","去","商店","买","东西"],"alt":[],"p":"Wǒ qù shāngdiàn mǎi dōngxi.","v":"Tôi đi cửa hàng mua đồ."},
+  {"w":["我","要","那个","红色","的"],"alt":[],"p":"Wǒ yào nàge hóngsè de.","v":"Tôi muốn cái màu đỏ kia."},
+  {"w":["这个","杯子","很","便宜"],"alt":[],"p":"Zhège bēizi hěn piányi.","v":"Cái cốc này rất rẻ."}]},
+{"zh":"出行","py":"chūxíng","vi":"Đi lại","bg":2,
+ "W":[
+  {"h":"去","p":"qù","v":"Đi"},
+  {"h":"来","p":"lái","v":"Đến"},
+  {"h":"回","p":"huí","v":"Về"},
+  {"h":"坐","p":"zuò","v":"Ngồi, đi (xe)"},
+  {"h":"出租车","p":"chūzūchē","v":"Taxi"},
+  {"h":"飞机","p":"fēijī","v":"Máy bay"},
+  {"h":"火车站","p":"huǒchēzhàn","v":"Ga tàu hỏa"},
+  {"h":"开车","p":"kāi chē","v":"Lái xe"},
+  {"h":"医院","p":"yīyuàn","v":"Bệnh viện"},
+  {"h":"饭店","p":"fàndiàn","v":"Nhà hàng, khách sạn"},
+  {"h":"哪儿","p":"nǎr","v":"Ở đâu"},
+  {"h":"这儿","p":"zhèr","v":"Ở đây"},
+  {"h":"前面","p":"qiánmiàn","v":"Phía trước"},
+  {"h":"后面","p":"hòumiàn","v":"Phía sau"},
+  {"h":"北京","p":"Běijīng","v":"Bắc Kinh"},
+  {"h":"走","p":"zǒu","v":"Đi bộ, đi"},
+  {"h":"远","p":"yuǎn","v":"Xa"},
+  {"h":"近","p":"jìn","v":"Gần"}],
+ "F":[
+  {"s0":"你去","a":"哪儿","s1":"？","o":["飞机","出租车","坐"],"p":"Nǐ qù nǎr?","v":"Bạn đi đâu?"},
+  {"s0":"我坐","a":"飞机","s1":"去北京。","o":["医院","前面","饭店"],"p":"Wǒ zuò fēijī qù Běijīng.","v":"Tôi đi máy bay tới Bắc Kinh."},
+  {"s0":"我们坐","a":"出租车","s1":"回家吧。","o":["医院","北京","前面"],"p":"Wǒmen zuò chūzūchē huí jiā ba.","v":"Chúng ta đi taxi về nhà nhé."},
+  {"s0":"医院在饭店","a":"后面","s1":"。","o":["飞机","出租车","坐"],"p":"Yīyuàn zài fàndiàn hòumiàn.","v":"Bệnh viện ở phía sau nhà hàng."},
+  {"s0":"火车站离这儿很","a":"远","s1":"吗？","o":["坐","飞机","去"],"p":"Huǒchēzhàn lí zhèr hěn yuǎn ma?","v":"Ga tàu cách đây có xa không?"},
+  {"s0":"我","a":"回","s1":"家了。","o":["坐","开","远"],"p":"Wǒ huí jiā le.","v":"Tôi về nhà rồi."},
+  {"s0":"他会","a":"开车","s1":"。","o":["飞机","医院","北京"],"p":"Tā huì kāi chē.","v":"Anh ấy biết lái xe."}],
+ "O":[
+  {"w":["你","去","哪儿"],"alt":[],"p":"Nǐ qù nǎr?","v":"Bạn đi đâu?"},
+  {"w":["我","坐","飞机","去","北京"],"alt":[],"p":"Wǒ zuò fēijī qù Běijīng.","v":"Tôi đi máy bay tới Bắc Kinh."},
+  {"w":["我们","坐","出租车","回家"],"alt":[],"p":"Wǒmen zuò chūzūchē huí jiā.","v":"Chúng tôi đi taxi về nhà."},
+  {"w":["医院","在","前面"],"alt":[],"p":"Yīyuàn zài qiánmiàn.","v":"Bệnh viện ở phía trước."},
+  {"w":["我","明天","来","北京"],"alt":["明天我来北京"],"p":"Wǒ míngtiān lái Běijīng.","v":"Ngày mai tôi đến Bắc Kinh."},
+  {"w":["学校","很","近"],"alt":[],"p":"Xuéxiào hěn jìn.","v":"Trường học rất gần."}]},
+{"zh":"爱好","py":"àihào","vi":"Sở thích","bg":1,
+ "W":[
+  {"h":"喜欢","p":"xǐhuan","v":"Thích"},
+  {"h":"看","p":"kàn","v":"Xem, nhìn"},
+  {"h":"电影","p":"diànyǐng","v":"Phim"},
+  {"h":"电视","p":"diànshì","v":"Tivi"},
+  {"h":"听","p":"tīng","v":"Nghe"},
+  {"h":"音乐","p":"yīnyuè","v":"Âm nhạc"},
+  {"h":"唱歌","p":"chàng gē","v":"Hát"},
+  {"h":"跳舞","p":"tiào wǔ","v":"Nhảy múa"},
+  {"h":"打球","p":"dǎ qiú","v":"Chơi bóng"},
+  {"h":"游泳","p":"yóuyǒng","v":"Bơi"},
+  {"h":"跑步","p":"pǎo bù","v":"Chạy bộ"},
+  {"h":"读书","p":"dú shū","v":"Đọc sách"},
+  {"h":"玩","p":"wán","v":"Chơi"},
+  {"h":"电脑","p":"diànnǎo","v":"Máy tính"},
+  {"h":"手机","p":"shǒujī","v":"Điện thoại di động"},
+  {"h":"朋友","p":"péngyou","v":"Bạn bè"},
+  {"h":"一起","p":"yìqǐ","v":"Cùng nhau"},
+  {"h":"周末","p":"zhōumò","v":"Cuối tuần"},
+  {"h":"想","p":"xiǎng","v":"Muốn"}],
+ "F":[
+  {"s0":"我喜欢看","a":"电影","s1":"。","o":["游泳","跑步","唱歌"],"p":"Wǒ xǐhuan kàn diànyǐng.","v":"Tôi thích xem phim."},
+  {"s0":"周末我们一起去","a":"游泳","s1":"吧。","o":["电视","电脑","手机"],"p":"Zhōumò wǒmen yìqǐ qù yóuyǒng ba.","v":"Cuối tuần chúng ta cùng đi bơi nhé."},
+  {"s0":"你喜欢听","a":"音乐","s1":"吗？","o":["电影","电脑","跑步"],"p":"Nǐ xǐhuan tīng yīnyuè ma?","v":"Bạn có thích nghe nhạc không?"},
+  {"s0":"我和朋友","a":"一起","s1":"打球。","o":["电视","手机","音乐"],"p":"Wǒ hé péngyou yìqǐ dǎ qiú.","v":"Tôi chơi bóng cùng bạn."},
+  {"s0":"他每天早上","a":"跑步","s1":"。","o":["电影","音乐","电视"],"p":"Tā měitiān zǎoshang pǎo bù.","v":"Sáng nào anh ấy cũng chạy bộ."},
+  {"s0":"我不喜欢看","a":"电视","s1":"。","o":["游泳","跑步","唱歌"],"p":"Wǒ bù xǐhuan kàn diànshì.","v":"Tôi không thích xem tivi."},
+  {"s0":"你","a":"想","s1":"去看电影吗？","o":["电视","音乐","电脑"],"p":"Nǐ xiǎng qù kàn diànyǐng ma?","v":"Bạn có muốn đi xem phim không?"}],
+ "O":[
+  {"w":["我","喜欢","看","电影"],"alt":[],"p":"Wǒ xǐhuan kàn diànyǐng.","v":"Tôi thích xem phim."},
+  {"w":["你","喜欢","听","音乐","吗"],"alt":[],"p":"Nǐ xǐhuan tīng yīnyuè ma?","v":"Bạn có thích nghe nhạc không?"},
+  {"w":["周末","我们","一起","去","游泳"],"alt":["我们周末一起去游泳"],"p":"Zhōumò wǒmen yìqǐ qù yóuyǒng.","v":"Cuối tuần chúng tôi cùng đi bơi."},
+  {"w":["我","不","喜欢","看","电视"],"alt":[],"p":"Wǒ bù xǐhuan kàn diànshì.","v":"Tôi không thích xem tivi."},
+  {"w":["他","每天","跑步"],"alt":["每天他跑步"],"p":"Tā měitiān pǎo bù.","v":"Ngày nào anh ấy cũng chạy bộ."},
+  {"w":["我们","一起","唱歌","吧"],"alt":[],"p":"Wǒmen yìqǐ chàng gē ba.","v":"Chúng ta cùng hát nhé."}]}
 ];
 
 /* Giáo trình: mỗi bài là một màn, chỉ dùng từ và câu soạn từ giáo trình đó.
@@ -795,10 +972,20 @@ function makeQ(l,t,used){const W=l.W,fresh=shuf(W.filter(w=>!used.has(w.h))),x=f
  if(t==='rev')return{t,h:x.h,p:x.p,v:x.v,o:others(W,x,3).map(y=>y.h)};
  if(t==='tone'){const y=fresh.find(w=>HAS_TONE.test(w.p))||W.find(w=>HAS_TONE.test(w.p))||x;used.add(y.h);return{t,h:y.h,a:y.p,o:toneVariants(y.p),v:y.v}}
  if(t==='tf'){const ok=Math.random()<.5,c=ok?x.v:others(W,x,1)[0].v;return{t,h:x.h,p:x.p,c,ok,v:x.v}}
- if(t==='match'){const ps=[x,...others(W,x,12).filter((y,i,a)=>a.findIndex(z=>z.v===y.v)===i)].slice(0,4);ps.forEach(y=>used.add(y.h));return{t,pairs:ps.map(y=>[y.h,y.p,y.v])}}}
+ if(t==='match'||t==='memo'){const ps=[x,...others(W,x,12).filter((y,i,a)=>a.findIndex(z=>z.v===y.v)===i)].slice(0,t==='memo'?3:4);ps.forEach(y=>used.add(y.h));return{t,pairs:ps.map(y=>[y.h,y.p,y.v])}}
+ /* nhìn pinyin chọn chữ Hán */
+ if(t==='py')return{t,h:x.h,p:x.p,v:x.v,o:others(W,x,3).map(y=>y.h)};
+ /* nghe rồi chọn nghĩa */
+ if(t==='lmean')return{t,h:x.h,p:x.p,v:x.v,a:x.v,o:others(W,x,3).map(y=>y.v)};
+ /* đọc hiểu câu: chọn nghĩa đúng của cả câu */
+ if(t==='sent'){const S=sentences(l);if(S.length<4)return makeQ(l,'mean',used);const y=rnd(S),o=shuf(S.filter(z=>z.v!==y.v)).map(z=>z.v).filter((v,i,a)=>a.indexOf(v)===i).slice(0,3);
+  if(o.length<3)return makeQ(l,'mean',used);return{t,h:y.h,p:y.p,a:y.v,v:y.v,o}}}
+function sentences(l){return[...l.F.map(f=>({h:f.s[0]+f.a+f.s[1],p:f.p,v:f.v})),...l.O.map(o=>({h:o.ans[0],p:o.p,v:o.v}))].filter(x=>x.h&&x.v)}
 /* một lượt chơi: 8 câu, câu dễ (chọn nghĩa) mở đầu, xếp câu để cuối */
 function buildQ(l){const used=new Set();
- const mid=shuf(['listen','rev','tone','tf','match',rnd(l.F)]).map(t=>typeof t==='string'?makeQ(l,t,used):t);
+ /* mỗi lượt bốc ngẫu nhiên 5 dạng trong 9 dạng + 1 câu điền từ, nên mỗi lần chơi một kiểu */
+ const pool=shuf(['listen','rev','tone','tf','match','py','lmean','sent','memo']).slice(0,5);
+ const mid=shuf([...pool,rnd(l.F)]).map(t=>typeof t==='string'?makeQ(l,t,used):t);
  return[makeQ(l,'mean',used),...mid,rnd(l.O)]}
 
 window.HTQB={DEFAULT,COURSES,normalize,compile,validate,checkLevels,buildQ};

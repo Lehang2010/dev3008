@@ -279,6 +279,16 @@ body[data-scr=map] #inapp,body[data-scr=play] #inapp,body[data-scr=res] #inapp,b
 [data-l]{position:relative}
 .chip[data-l]::before{top:-9px;left:-9px;background:#fff4cc;box-shadow:0 0 0 2px #e9b52c}
 [data-l]::before{content:attr(data-l);position:absolute;top:4px;left:5px;width:19px;height:19px;display:grid;place-items:center;border-radius:7px;background:rgba(255,255,255,.75);color:#5a3b10;font:800 12px var(--ui);line-height:1}
+.big .rv.py2{font-family:var(--ui);color:var(--green2);font-size:clamp(30px,7vw,46px)}
+.opts.one{grid-template-columns:1fr}.opts.one .op{font-size:17px;min-height:54px}
+.memo{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.mc{position:relative;min-height:96px;border-radius:18px;border:3px solid var(--wood);background:#fff;box-shadow:0 4px 0 var(--wood2);font:800 17px var(--ui);color:var(--ink);padding:6px;transition:transform .25s}
+.mc .back{font-size:38px}.mc .front{display:none;flex-direction:column;align-items:center}
+.mc .front .zh{font-size:30px;line-height:1.1}.mc .front small{font:600 13px var(--ui);color:var(--ink2)}
+.mc.open,.mc.hit{background:#fffbe9;transform:rotateY(0)}.mc.open .back,.mc.hit .back{display:none}.mc.open .front,.mc.hit .front{display:flex}
+.mc.hit{border-color:var(--green2);background:#c9f0b5;pointer-events:none}
+.mc.bad{border-color:var(--red);background:#ffd7d2;animation:nope .45s}
+@media (max-width:420px){.mc{min-height:84px}.mc .front .zh{font-size:24px}}
 .big .rv{font-size:clamp(26px,6vw,40px);font-weight:800;line-height:1.2;text-align:center}
 .tfb{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .tfb button{min-height:78px;border-radius:24px;font-weight:800;font-size:22px;color:#fff;display:flex;align-items:center;justify-content:center;gap:8px}
@@ -379,8 +389,8 @@ async function loadBank(){const C=window.HT_CFG||{};if(!C.url||!C.key)return;
   const r=await fetch(`${C.url.replace(/\/$/,'')}/rest/v1/question_bank?id=eq.${encodeURIComponent((C.env||'main')+':published')}&select=data`,{headers:h,signal:ctl.signal});clearTimeout(to);
   if(!r.ok)return;const j=await r.json(),bank=j[0]&&j[0].data;
   if(bank&&!HTQB.validate(bank).length)setBankData(bank)}catch(e){}}
-const TAG={mean:'看字选义 · Chọn nghĩa',listen:'听一听 · Nghe và chọn',tone:'拼音 · Chọn pinyin',match:'连一连 · Nối cặp',fill:'填空 · Điền từ',tf:'对不对 · Đúng hay sai',rev:'选汉字 · Chọn chữ Hán',order:'排句子 · Xếp câu'};
-const ASK={mean:'Chữ này nghĩa là gì nhỉ?',listen:'Dỏng tai lên nghe nè, là chữ nào?',tone:'Pinyin nào mới đúng ta?',match:'Nối chữ Hán với nghĩa cho đúng cặp nha',fill:'Chọn từ nhét vào chỗ trống nè',tf:'Gấu trúc nói vậy đúng hông?',rev:'Chữ Hán nào mang nghĩa này nè?',order:'Chạm từng từ để xếp thành câu nha'};
+const TAG={mean:'看字选义 · Chọn nghĩa',listen:'听一听 · Nghe và chọn',tone:'拼音 · Chọn pinyin',match:'连一连 · Nối cặp',fill:'填空 · Điền từ',tf:'对不对 · Đúng hay sai',rev:'选汉字 · Chọn chữ Hán',order:'排句子 · Xếp câu',py:'看拼音 · Nhìn pinyin',lmean:'听意思 · Nghe hiểu',sent:'读句子 · Hiểu câu',memo:'翻翻乐 · Lật thẻ'};
+const ASK={mean:'Chữ này nghĩa là gì nhỉ?',listen:'Dỏng tai lên nghe nè, là chữ nào?',tone:'Pinyin nào mới đúng ta?',match:'Nối chữ Hán với nghĩa cho đúng cặp nha',fill:'Chọn từ nhét vào chỗ trống nè',tf:'Gấu trúc nói vậy đúng hông?',rev:'Chữ Hán nào mang nghĩa này nè?',order:'Chạm từng từ để xếp thành câu nha',py:'Pinyin này là chữ Hán nào nè?',lmean:'Nghe gấu trúc đọc rồi chọn nghĩa nha',sent:'Câu này nghĩa là gì ta?',memo:'Lật 2 thẻ: chữ Hán và nghĩa của nó. Tìm hết các cặp nha!'};
 const THINK=[11,4,8,9,5], HAPPY=[2,3,12];
 const DECO={6:'<i class="drop d1"></i><i class="drop d2"></i>',7:'<i class="puff f1"></i><i class="puff f2"></i><i class="puff f3"></i>',2:'<i class="spk s1"></i><i class="spk s2"></i><i class="spk s3"></i>',12:'<i class="spk s1"></i><i class="spk s2"></i>',3:'<i class="spk s2"></i><i class="spk s3"></i>'};
 const pd=(n,anim,inn=true,delay=0)=>`<div class="pw${inn?' in':''}" style="animation-delay:${delay}s"><div class="pb a-${anim}" style="animation-delay:${delay}s">${PANDA[n]||''}${DECO[n]||''}</div></div>`;
@@ -554,6 +564,11 @@ function renderQ(){const q=G.qs[G.qi];G.lock=false;
  const card=$('#card');
  if(q.t==='mean'){h+=`<div class="big"><div><div class="zh">${q.h}</div><div class="py">${q.p}</div></div><button class="spkbtn" data-say="${q.h}" aria-label="Nghe">${IC.spk}</button></div>`+opts(q.a,q.o,x=>esc(x))}
  if(q.t==='listen'){h+=`<div class="big" style="border-style:solid;background:#eef8ff"><button class="spkbtn huge" data-say="${q.h}" aria-label="Nghe lại">${IC.spk}</button><button class="btn w" data-say="${q.h}" data-slow="1" style="min-height:44px;font-size:16px;padding:4px 16px"><span class="zh">慢</span> Chậm</button></div>`+opts(q.h,q.o,x=>`<span class="zh">${x}</span>`);setTimeout(()=>say(q.h),450)}
+ if(q.t==='py'){h+=`<div class="big"><div class="rv py2">${esc(q.p)}</div></div>`+opts(q.h,q.o,x=>`<span class="zh">${x}</span>`)}
+ if(q.t==='lmean'){h+=`<div class="big" style="border-style:solid;background:#eef8ff"><button class="spkbtn huge" data-say="${q.h}" aria-label="Nghe lại">${IC.spk}</button><button class="btn w" data-say="${q.h}" data-slow="1" style="min-height:44px;font-size:16px;padding:4px 16px"><span class="zh">慢</span> Chậm</button></div>`+opts(q.a,q.o,x=>esc(x));setTimeout(()=>say(q.h),450)}
+ if(q.t==='sent'){h+=`<div class="sent"><span>${esc(q.h)}</span> <button class="spkbtn" data-say="${esc(q.h)}" aria-label="Nghe" style="vertical-align:middle">${IC.spk}</button><div class="py" style="font:700 16px var(--ui);color:var(--ink2)">${esc(q.p)}</div></div>`+opts(q.a,q.o,x=>esc(x)).replace('class="opts"','class="opts one"')}
+ if(q.t==='memo'){const cards=shuf(q.pairs.flatMap((p,i)=>[{i,f:`<span class="zh">${p[0]}</span><small>${esc(p[1])}</small>`},{i,f:esc(p[2])}]));G.mm={open:[],done:0,miss:0,busy:false};
+  h+=`<div class="memo" id="memo">${cards.map(c=>`<button class="mc" data-i="${c.i}" aria-label="Thẻ úp"><span class="back">🐼</span><span class="front">${c.f}</span></button>`).join('')}</div><div class="sub" id="mmsub">Sai tối đa 3 lần nha</div>`}
  if(q.t==='rev'){h+=`<div class="big"><div class="rv">${esc(q.v)}</div></div>`+opts(q.h,q.o,x=>`<span class="zh">${x}</span>`)}
  if(q.t==='tone'){h+=`<div class="big"><div class="zh">${q.h}</div><div class="py" style="font-size:20px">${q.v}</div><button class="spkbtn" data-say="${q.h}" aria-label="Nghe">${IC.spk}</button></div>`+opts(q.a,q.o,x=>esc(x))}
  if(q.t==='fill'){h+=`<div class="sent"><span>${q.s[0]}</span><span class="blank" id="blank">&nbsp;</span><span>${q.s[1]}</span></div><div class="sub">${esc(q.v)}</div><div class="chips" id="chips">${shuf([q.a,...q.o]).map(x=>`<button class="chip" data-v="${x}">${x}</button>`).join('')}</div>`}
@@ -585,8 +600,16 @@ function bind(q){const card=$('#card');
   if(e.target.closest('#chk')){const s=$$('#line .chip').map(c=>c.textContent).join(''),ok=q.ans.includes(s);$('#line').classList.add(ok?'ok':'no');(ok?SFX.ok:SFX.no)();$('#chk').disabled=true;answer(ok,q);return}
   const tb=e.target.closest('.tfb button');
   if(tb){const ok=(tb.dataset.v==='1')===q.ok;tb.classList.add('pick');$('#tfb').classList.add('done');(ok?SFX.ok:SFX.no)();answer(ok,q);return}
+  const mc=e.target.closest('.mc');
+  if(mc&&q.t==='memo'){memo(mc,q);return}
   const mb=e.target.closest('.mt button');
   if(mb)match(mb,q)}}
+function memo(b,q){const m=G.mm;if(m.busy||b.classList.contains('open')||b.classList.contains('hit'))return;
+ b.classList.add('open');SFX.tap();const fz=b.querySelector('.zh');if(fz)say(fz.textContent);m.open.push(b);if(m.open.length<2)return;
+ const[a,c]=m.open;m.open=[];
+ if(a.dataset.i===c.dataset.i){a.classList.add('hit');c.classList.add('hit');SFX.pop();m.done++;if(m.done===q.pairs.length){const ok=m.miss<=3;(ok?SFX.ok:SFX.no)();answer(ok,q)}return}
+ m.miss++;SFX.no();m.busy=true;[a,c].forEach(x=>x.classList.add('bad'));$('#mmsub').textContent=m.miss>3?'Sai hơi nhiều rồi, lật tiếp cho hết nha':`Sai ${m.miss}/3 lần`;
+ setTimeout(()=>{[a,c].forEach(x=>x.classList.remove('bad','open'));m.busy=false},800)}
 function match(b,q){const m=G.m;if(b.classList.contains('hit'))return;
  if(!m.sel||m.sel.dataset.s===b.dataset.s){if(m.sel)m.sel.classList.remove('sel');m.sel=b;b.classList.add('sel');SFX.tap();if(b.dataset.s==='L')say(q.pairs[b.dataset.i][0]);return}
  const a=m.sel;a.classList.remove('sel');m.sel=null;
@@ -601,11 +624,12 @@ function answer(ok,q){G.lock=true;let gain=0,lostStreak=G.streak;
  const tp=$('#think .pb');if(tp)tp.className='pb '+(ok?'a-happy':'a-sad');
  setTimeout(()=>feedback(ok,q,gain,lostStreak),ok?650:1000)}
 function summary(q){
- if(q.t==='match')return q.pairs.map(p=>`<span class="zh">${p[0]}</span> ${p[1]} – ${esc(p[2])}`).join('<br>');
+ if(q.t==='sent')return `<span class="zh">${esc(q.h)}</span><br>${esc(q.p)} – ${esc(q.a)}`;
+ if(q.t==='match'||q.t==='memo')return q.pairs.map(p=>`<span class="zh">${p[0]}</span> ${p[1]} – ${esc(p[2])}`).join('<br>');
  if(q.t==='fill')return `<span class="zh">${q.s[0]+q.a+q.s[1]}</span><br>${esc(q.p)} – ${esc(q.v)}`;
  if(q.t==='order')return `<span class="zh">${q.ans[0]}</span><br>${esc(q.p)} – ${esc(q.v)}`;
  return `<span class="zh">${q.h}</span> ${q.p||q.a} – ${esc(q.v||q.a)}`}
-const sayText=q=>q.t==='match'?q.pairs.map(p=>p[0]).join('，'):q.t==='fill'?q.s[0]+q.a+q.s[1]:q.t==='order'?q.ans[0]:q.h;
+const sayText=q=>(q.t==='match'||q.t==='memo')?q.pairs.map(p=>p[0]).join('，'):q.t==='fill'?q.s[0]+q.a+q.s[1]:q.t==='order'?q.ans[0]:q.h;
 function feedback(ok,q,gain,lost){const b=$('#fbb'),angry=!ok&&lost>=3;
  const n=ok?rnd(HAPPY):angry?7:6;
  const C=[['答对了！',`Đúng rồi nè ${NM()} ơi!`],['太棒了！','Giỏi xỉu luôn á!'],['真棒！','Gấu trúc vỗ tay bộp bộp!'],['厉害！','Đỉnh của chóp luôn!'],['好极了！',`${NM()} học bài kỹ ghê!`]];
