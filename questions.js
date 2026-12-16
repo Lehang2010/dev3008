@@ -1893,11 +1893,17 @@ function makeQ(l,t,used){const W=l.W,fresh=shuf(W.filter(w=>!used.has(w.h))),x=f
   if(o.length<3)return makeQ(l,'mean',used);return{t,h:y.h,p:y.p,a:y.v,v:y.v,o}}}
 function sentences(l){return[...l.F.map(f=>({h:f.s[0]+f.a+f.s[1],p:f.p,v:f.v})),...l.O.map(o=>({h:o.ans[0],p:o.p,v:o.v}))].filter(x=>x.h&&x.v)}
 /* một lượt chơi: 8 câu, câu dễ (chọn nghĩa) mở đầu, xếp câu để cuối */
-function buildQ(l){const used=new Set();
- /* mỗi lượt: 4 dạng ngẫu nhiên trong 9 dạng + 1 câu viết chữ + 1 câu điền từ, nên mỗi lần chơi một kiểu */
- const pool=shuf(['listen','rev','tone','tf','match','py','lmean','sent','memo']).slice(0,5);
- const mid=shuf([...pool.slice(0,4),'write',rnd(l.F)]).map(t=>typeof t==='string'?makeQ(l,t,used):t);
- return[makeQ(l,'mean',used),...mid,rnd(l.O)]}
+/* mỗi màn 20 câu: mở đầu bằng câu chọn nghĩa, đủ 9 dạng từ vựng, 2 câu viết chữ, 4 câu điền từ, 3 câu xếp câu (câu xếp cuối cùng chốt màn).
+   Bài ít câu điền/xếp thì bù bằng dạng từ vựng ngẫu nhiên; hai câu cùng dạng không đứng liền nhau. */
+const NQ=20;
+function buildQ(l){const used=new Set(),V=['listen','rev','tone','tf','match','py','lmean','sent','memo'];
+ const F=shuf(l.F).slice(0,4),O=shuf(l.O).slice(0,3),last=O.pop();
+ let mid=['mean',...V,'write','write',...F,...O];
+ while(mid.length<NQ-2)mid.push(rnd(V));
+ mid=shuf(mid);for(let k=0;k<40;k++){let bad=-1;for(let i=1;i<mid.length;i++){const a=mid[i-1],b=mid[i];if((typeof a==='string'?a:a.w?'order':'fill')===(typeof b==='string'?b:b.w?'order':'fill')){bad=i;break}}if(bad<0)break;const j=Math.floor(Math.random()*mid.length);[mid[bad],mid[j]]=[mid[j],mid[bad]]}
+ const qs=[makeQ(l,'mean',used),...mid.map(t=>typeof t==='string'?makeQ(l,t,used):t)];
+ if(last)qs.push(last);else qs.push(makeQ(l,rnd(V),used));
+ return qs.slice(0,NQ)}
 
 window.HTQB={DEFAULT,COURSES,normalize,compile,validate,checkLevels,buildQ};
 })();
