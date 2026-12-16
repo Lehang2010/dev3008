@@ -172,6 +172,7 @@ body[data-scr=map] #inapp,body[data-scr=play] #inapp,body[data-scr=res] #inapp,b
 .lv.crs .bk{font-size:44px;line-height:1}
 .lv.crs .pg{width:100%;height:12px;border-radius:99px;background:#efe2c8;overflow:hidden;margin-top:6px}
 .lv.crs .pg i{display:block;height:100%;background:linear-gradient(90deg,#8fd36a,var(--green));border-radius:99px}
+.lv.crs.soon{opacity:.72;border-style:dashed;filter:saturate(.6)}.lv.crs .go.wait{background:#c9b79c;box-shadow:0 4px 0 #a8946f}.lv.crs.hsk .bk{font-size:52px}.lv.crs.hsk>.zh{font:800 34px var(--ui)}
 .lv.crs .go{margin-top:8px;padding:6px 18px;border-radius:99px;background:var(--green);color:#fff;font-weight:800;box-shadow:0 4px 0 var(--green2)}
 #lvls.cmode .lv .zh{font-size:clamp(22px,2.4vw,28px);line-height:1.25;margin-top:8px}
 .lv.crs .vi{font-size:20px}
@@ -392,7 +393,7 @@ const IC={
 /* ---------- HSK1 content (sample bank) ---------- */
 /* ---------- bộ câu hỏi: lấy từ questions.js, có bản publish trên Supabase thì dùng bản đó ---------- */
 let FREE=HTQB.compile(HTQB.DEFAULT),CRS=[],MODE=null,LV=FREE;
-function setBankData(d){const n=HTQB.normalize(d);FREE=HTQB.compile(n.free);CRS=n.courses.map(c=>({id:c.id,name:c.name,zh:c.zh||'',LV:HTQB.compile(c.levels||[])}));if(!MODE)LV=FREE}
+function setBankData(d){const n=HTQB.normalize(d);FREE=HTQB.compile(n.free);CRS=n.courses.map(c=>({id:c.id,hsk:+c.hsk||0,name:c.name,zh:c.zh||'',LV:HTQB.compile(c.levels||[])}));if(!MODE)LV=FREE}
 setBankData({free:HTQB.DEFAULT,courses:HTQB.COURSES});
 /* sao đạt được: chế độ Phiêu lưu lưu ở S.stars, mỗi giáo trình lưu riêng ở S.cs[mã giáo trình] */
 const ST=()=>{if(!MODE)return S.stars;S.cs=S.cs||{};return S.cs[MODE.id]||(S.cs[MODE.id]=[])};
@@ -540,16 +541,34 @@ $('#whof').onsubmit=e=>{e.preventDefault();const v=$('#nm').value.trim().replace
 function goHome(){setBg(0);const n=rnd([13,5]);$('#hp1').innerHTML=pd(n,n===13?'wave':'hop');
  $('#hsay').innerHTML=`<span class="zh">你好！</span> Chào ${NM()}!`;show('home')}
 $('#bplay').onclick=()=>{SFX.tap();MODE=null;LV=FREE;goMap()};
-$('#bcourse').onclick=()=>{SFX.tap();MODE=null;goCourses()};
+$('#bcourse').onclick=()=>{SFX.tap();MODE=null;HSK=null;goCourses()};
 function pickCourse(i){MODE=CRS[i];LV=MODE.LV;goMap()}
-/* ---------- chọn giáo trình ---------- */
-let inCourses=false;
-function goCourses(){setBg(2);inCourses=true;$('#lvls').classList.remove('cmode');$('#lvls').classList.add('cpick');$('#mttl').innerHTML='Chọn giáo trình · <span class="zh">课本</span>';
- $('#lvls').innerHTML=CRS.length?CRS.map((c,i)=>{const st=(S.cs&&S.cs[c.id])||[],done=c.LV.filter((l,k)=>st[k]>0).length;
-  return `<button class="lv crs" data-c="${i}" aria-label="${esc(c.name)}"><span class="bk">📘</span><span class="zh">${esc(c.zh||'课本')}</span><div class="vi">${esc(c.name)}</div><div class="py">${c.LV.length} bài · đã qua ${done}/${c.LV.length}</div><div class="pg"><i style="width:${c.LV.length?done/c.LV.length*100:0}%"></i></div><span class="go">${done?'Ôn tiếp':'Bắt đầu ôn'}</span></button>`}).join(''):'<p class="lv">Cô chưa thêm giáo trình nào.</p>';
+/* ---------- chọn giáo trình: HSK → sách → bài ---------- */
+/* danh mục sách theo cấp HSK; sách nào có trong bộ câu hỏi (trùng id) thì mở, chưa có thì hiện "Cô đang cập nhật nha" */
+const CATALOG=[
+ {hsk:1,ic:'🐼',zh:'一级',books:[['hn1a','Giáo trình Hán ngữ 1 · Tập 1','汉语教程 第一册（上）'],['hsk1','Giáo trình chuẩn HSK 1','HSK标准教程 1'],['mst1','Msutong Sơ cấp 1','MSUTONG 初级 1']]},
+ {hsk:2,ic:'🎋',zh:'二级',books:[['hn1b','Giáo trình Hán ngữ 1 · Tập 2','汉语教程 第一册（下）'],['hsk2','Giáo trình chuẩn HSK 2','HSK标准教程 2'],['mst2','Msutong Sơ cấp 2','MSUTONG 初级 2']]},
+ {hsk:3,ic:'🏞️',zh:'三级',books:[['hn2a','Giáo trình Hán ngữ 2 · Tập 1','汉语教程 第二册（上）'],['hn2b','Giáo trình Hán ngữ 2 · Tập 2','汉语教程 第二册（下）'],['hsk3','Giáo trình chuẩn HSK 3','HSK标准教程 3'],['mst3','Msutong Sơ cấp 3','MSUTONG 初级 3'],['mst4','Msutong Sơ cấp 4','MSUTONG 初级 4']]},
+ {hsk:4,ic:'🏯',zh:'四级',books:[['hn3a','Giáo trình Hán ngữ 3 · Tập 1','汉语教程 第三册（上）'],['hn3b','Giáo trình Hán ngữ 3 · Tập 2','汉语教程 第三册（下）'],['hsk4a','Giáo trình chuẩn HSK 4 · Thượng','HSK标准教程 4（上）'],['hsk4b','Giáo trình chuẩn HSK 4 · Hạ','HSK标准教程 4（下）'],['msti1','Msutong Trung cấp 1','MSUTONG 中级 1'],['msti2','Msutong Trung cấp 2','MSUTONG 中级 2']]},
+ {hsk:5,ic:'⛰️',zh:'五级',books:[['hsk5a','Giáo trình chuẩn HSK 5 · Thượng','HSK标准教程 5（上）'],['hsk5b','Giáo trình chuẩn HSK 5 · Hạ','HSK标准教程 5（下）'],['msti3','Msutong Trung cấp 3','MSUTONG 中级 3'],['msti4','Msutong Trung cấp 4','MSUTONG 中级 4']]}];
+/* ghép danh mục với các giáo trình đang có; giáo trình cô tự thêm ở trang quản trị thì xếp theo cấp HSK cô chọn */
+function shelf(){const known=new Set(),G=CATALOG.map(g=>({hsk:g.hsk,ic:g.ic,zh:g.zh,books:g.books.map(([id,name,zh])=>{known.add(id);const i=CRS.findIndex(c=>c.id===id);return i<0?{name,zh}:{i,name:CRS[i].name||name,zh:CRS[i].zh||zh}})}));
+ CRS.forEach((c,i)=>{if(known.has(c.id))return;let g=G.find(x=>x.hsk===(c.hsk||1));if(!g){g={hsk:c.hsk,ic:'📘',zh:'',books:[]};G.push(g)}g.books.push({i,name:c.name,zh:c.zh})});
+ return G.sort((a,b)=>a.hsk-b.hsk)}
+let inCourses=false,HSK=null;
+function goCourses(){setBg(2);inCourses=true;const G=shelf(),lv=$('#lvls');lv.classList.remove('cmode');lv.classList.add('cpick');
+ const g=HSK!=null&&G.find(x=>x.hsk===HSK);
+ if(!g){HSK=null;$('#mttl').innerHTML='Ôn theo giáo trình · <span class="zh">课本</span>';
+  lv.innerHTML=G.map(g=>{const have=g.books.filter(b=>b.i!=null);
+   return `<button class="lv crs hsk${have.length?'':' soon'}" data-h="${g.hsk}" aria-label="HSK ${g.hsk}"><span class="bk">${g.ic}</span><span class="zh">HSK ${g.hsk}</span><div class="vi">${g.zh?g.zh+' · ':''}${g.books.length} giáo trình</div><div class="py">${have.length?`Đã có ${have.length}/${g.books.length} giáo trình`:'Cô đang cập nhật nha'}</div><span class="go${have.length?'':' wait'}">${have.length?'Chọn sách':'Sắp có'}</span></button>`}).join('');
+  show('map');return}
+ $('#mttl').innerHTML=`HSK ${g.hsk} · <span class="zh">选课本</span>`;
+ lv.innerHTML=g.books.map(b=>{if(b.i==null)return `<button class="lv crs soon" data-soon="1" aria-label="${esc(b.name)}: cô đang cập nhật"><span class="bk">📗</span><span class="zh">${esc(b.zh)}</span><div class="vi">${esc(b.name)}</div><div class="py">Chưa có bài ôn</div><span class="go wait">Cô đang cập nhật nha</span></button>`;
+  const c=CRS[b.i],st=(S.cs&&S.cs[c.id])||[],done=c.LV.filter((l,k)=>st[k]>0).length;
+  return `<button class="lv crs" data-c="${b.i}" aria-label="${esc(b.name)}"><span class="bk">📘</span><span class="zh">${esc(b.zh||'课本')}</span><div class="vi">${esc(b.name)}</div><div class="py">${c.LV.length} bài · đã qua ${done}/${c.LV.length}</div><div class="pg"><i style="width:${c.LV.length?done/c.LV.length*100:0}%"></i></div><span class="go">${done?'Ôn tiếp':'Bắt đầu ôn'}</span></button>`}).join('');
  show('map')}
 $('#mback').innerHTML=IC.back;$('#pback').innerHTML=IC.back;
-$('#mback').onclick=()=>{SFX.tap();if(MODE&&!inCourses){MODE=null;goCourses()}else{MODE=null;LV=FREE;goHome()}};
+$('#mback').onclick=()=>{SFX.tap();if(MODE&&!inCourses){MODE=null;goCourses()}else if(inCourses&&HSK!=null){HSK=null;goCourses()}else{MODE=null;HSK=null;LV=FREE;goHome()}};
 $('#pback').onclick=()=>{SFX.tap();if(G&&!G.logged)logPlay('quit');hush();goMap()};
 document.addEventListener('click',e=>{if(e.target.closest('.snd')){S.mute=!S.mute;save();drawSnd();if(S.mute)hush();else SFX.pop()}});
 drawSnd();
@@ -560,13 +579,13 @@ function goMap(){setBg(2);inCourses=false;const S0=ST();$('#lvls').classList.tog
  $('#lvls').innerHTML=LV.map((l,i)=>{const lock=!MODE&&!GOD()&&i>0&&!(S0[i-1]>0),st=S0[i]||0;
   return `<button class="lv${lock?' lock':''}" data-i="${i}" ${lock?'aria-disabled="true"':''} aria-label="${MODE?'':'Màn '+(i+1)+': '}${l.vi}"><span class="n">${i+1}</span>${lock?IC.lock:''}<span class="zh">${l.zh}</span><div class="py">${l.py}</div><div class="vi">${l.vi}</div><div class="st">${[1,2,3].map(k=>IC.star(k<=st)).join('')}</div></button>`}).join('')+(MODE?'':`<div class="lv lock soon" aria-label="Màn mới sắp ra mắt"><span class="n">…</span><span class="zh">敬请期待</span><div class="py">jìngqǐng qīdài</div><div class="vi">Màn mới sắp ra mắt</div><div class="st">🐼✨</div></div>`);
  show('map')}
-$('#lvls').onclick=e=>{const b=e.target.closest('.lv');if(!b)return;if(b.dataset.c){SFX.pop();pickCourse(+b.dataset.c);return}if(b.dataset.i==null)return;if(b.classList.contains('lock')){SFX.no();toast('Hoàn thành màn trước để mở khóa nhé!');return}SFX.pop();start(+b.dataset.i)};
+$('#lvls').onclick=e=>{const b=e.target.closest('.lv');if(!b)return;if(b.dataset.c){SFX.pop();pickCourse(+b.dataset.c);return}if(b.dataset.h){SFX.pop();HSK=+b.dataset.h;goCourses();return}if(b.dataset.soon){SFX.no();toast('Cô đang cập nhật giáo trình này nha!');return}if(b.dataset.i==null)return;if(b.classList.contains('lock')){SFX.no();toast('Hoàn thành màn trước để mở khóa nhé!');return}SFX.pop();start(+b.dataset.i)};
 
 /* ---------- game ---------- */
 let G=null;
 function start(i){godMark();G={lv:i,qs:buildQ(i),qi:0,hearts:3,score:0,streak:0,best:0,right:0,lock:false,t0:Date.now(),logged:false};setBg(LV[i].bg);G.qs.forEach(q=>{if(q.t==='write')[...q.h].forEach(c=>hzLoad(c).catch(()=>{}))});show('play');hud();renderQ()}
 function hud(lost){const l=LV[G.lv],n=G.qs.length;
- $('#hlv').innerHTML=MODE?`<span class="vi">${l.vi}</span>`:`Màn ${G.lv+1} · <span class="zh">${l.zh}</span> <span class="vi">${l.vi}</span>`;
+ $('#hlv').innerHTML=MODE?`Bài ${G.lv+1} · <span class="zh">${l.zh}</span>`:`Màn ${G.lv+1} · <span class="zh">${l.zh}</span> <span class="vi">${l.vi}</span>`;
  $('#hearts').innerHTML=[0,1,2].map(k=>`<span class="${k>=G.hearts?'gone':''}">${IC.heart}</span>`).join('');
  $('#hearts').setAttribute('aria-label',`Còn ${G.hearts} tim`);
  $('#hscore').textContent=G.score;
