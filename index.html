@@ -172,7 +172,7 @@ body[data-scr=map] #inapp,body[data-scr=play] #inapp,body[data-scr=res] #inapp,b
 .lv.crs .bk{font-size:44px;line-height:1}
 .lv.crs .pg{width:100%;height:12px;border-radius:99px;background:#efe2c8;overflow:hidden;margin-top:6px}
 .lv.crs .pg i{display:block;height:100%;background:linear-gradient(90deg,#8fd36a,var(--green));border-radius:99px}
-.lv.crs.soon{opacity:.72;border-style:dashed;filter:saturate(.6)}.lv.crs .go.wait{background:#c9b79c;box-shadow:0 4px 0 #a8946f}.lv.crs.hsk .bk{font-size:52px}.lv.crs.hsk>.zh{font:800 34px var(--ui)}
+.lv.crs .bk img{display:block;height:58px;width:auto;border-radius:12px;box-shadow:0 3px 0 rgba(90,58,34,.25)}.lv.crs .go.wait{background:#c9b79c;box-shadow:0 4px 0 #a8946f}.lv.crs.hsk .bk{font-size:52px}.lv.crs.hsk>.zh{font:800 34px var(--ui)}
 .lv.crs .go{margin-top:8px;padding:6px 18px;border-radius:99px;background:var(--green);color:#fff;font-weight:800;box-shadow:0 4px 0 var(--green2)}
 #lvls.cmode .lv .zh{font-size:clamp(22px,2.4vw,28px);line-height:1.25;margin-top:8px}
 .lv.crs .vi{font-size:20px}
@@ -296,7 +296,7 @@ body[data-scr=map] #inapp,body[data-scr=play] #inapp,body[data-scr=res] #inapp,b
 .wtools{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
 .wtools button{min-height:40px;padding:4px 14px;font-size:15px}
 .wpad.yay{animation:pop .5s}
-.lv.soon{border-style:dashed;opacity:.75;cursor:default}.lv.soon .st{font-size:20px}
+.lv.soon:not(.crs){border-style:dashed;opacity:.75;cursor:default}.lv.soon .st{font-size:20px}
 .mc{position:relative;min-height:96px;border-radius:18px;border:3px solid var(--wood);background:#fff;box-shadow:0 4px 0 var(--wood2);font:800 17px var(--ui);color:var(--ink);padding:6px;transition:transform .25s}
 .mc .back{font-size:38px}.mc .front{display:none;flex-direction:column;align-items:center}
 .mc .front .zh{font-size:30px;line-height:1.1}.mc .front small{font:600 13px var(--ui);color:var(--ink2)}
@@ -554,7 +554,7 @@ const CATALOG=[
  {hsk:2,ic:'🎋',zh:'二级',books:[['hn1b','Giáo trình Hán ngữ 1 · Tập 2','汉语教程 第一册（下）'],['hsk2','Giáo trình chuẩn HSK 2','HSK标准教程 2'],['mst2','Msutong Sơ cấp 2','MSUTONG 初级 2']]},
  {hsk:3,ic:'🏞️',zh:'三级',books:[['hn2a','Giáo trình Hán ngữ 2 · Tập 1','汉语教程 第二册（上）'],['hn2b','Giáo trình Hán ngữ 2 · Tập 2','汉语教程 第二册（下）'],['hsk3','Giáo trình chuẩn HSK 3','HSK标准教程 3'],['mst3','Msutong Sơ cấp 3','MSUTONG 初级 3'],['mst4','Msutong Sơ cấp 4','MSUTONG 初级 4']]},
  {hsk:4,ic:'🏯',zh:'四级',books:[['hn3a','Giáo trình Hán ngữ 3 · Tập 1','汉语教程 第三册（上）'],['hn3b','Giáo trình Hán ngữ 3 · Tập 2','汉语教程 第三册（下）'],['hsk4a','Giáo trình chuẩn HSK 4 · Thượng','HSK标准教程 4（上）'],['hsk4b','Giáo trình chuẩn HSK 4 · Hạ','HSK标准教程 4（下）'],['msti1','Msutong Trung cấp 1','MSUTONG 中级 1'],['msti2','Msutong Trung cấp 2','MSUTONG 中级 2']]},
- {hsk:5,ic:'⛰️',zh:'五级',books:[['hsk5a','Giáo trình chuẩn HSK 5 · Thượng','HSK标准教程 5（上）'],['hsk5b','Giáo trình chuẩn HSK 5 · Hạ','HSK标准教程 5（下）'],['msti3','Msutong Trung cấp 3','MSUTONG 中级 3'],['msti4','Msutong Trung cấp 4','MSUTONG 中级 4']]}];
+ {hsk:5,ic:'<img src="assets/ic-hsk5.webp" alt="" width="121" height="58">',zh:'五级',books:[['hsk5a','Giáo trình chuẩn HSK 5 · Thượng','HSK标准教程 5（上）'],['hsk5b','Giáo trình chuẩn HSK 5 · Hạ','HSK标准教程 5（下）'],['msti3','Msutong Trung cấp 3','MSUTONG 中级 3'],['msti4','Msutong Trung cấp 4','MSUTONG 中级 4']]}];
 /* ghép danh mục với các giáo trình đang có; giáo trình cô tự thêm ở trang quản trị thì xếp theo cấp HSK cô chọn */
 function shelf(){const known=new Set(),G=CATALOG.map(g=>({hsk:g.hsk,ic:g.ic,zh:g.zh,books:g.books.map(([id,name,zh])=>{known.add(id);const i=CRS.findIndex(c=>c.id===id);return i<0?{name,zh}:{i,name:CRS[i].name||name,zh:CRS[i].zh||zh}})}));
  CRS.forEach((c,i)=>{if(known.has(c.id))return;let g=G.find(x=>x.hsk===(c.hsk||1));if(!g){g={hsk:c.hsk,ic:'📘',zh:'',books:[]};G.push(g)}g.books.push({i,name:c.name,zh:c.zh})});
@@ -567,7 +567,7 @@ function goCourses(){setBg(themeBg(HSK));warmBg(HSK);inCourses=true;const G=shel
    return `<button class="lv crs hsk${have.length?'':' soon'}" data-h="${g.hsk}" aria-label="HSK ${g.hsk}"><span class="bk">${g.ic}</span><span class="zh">HSK ${g.hsk}</span><div class="vi">${g.zh?g.zh+' · ':''}${g.books.length} giáo trình</div><div class="py">${have.length?`Đã có ${have.length}/${g.books.length} giáo trình`:'Cô đang cập nhật nha'}</div><span class="go${have.length?'':' wait'}">${have.length?'Chọn sách':'Sắp có'}</span></button>`}).join('');
   show('map');return}
  $('#mttl').innerHTML=`HSK ${g.hsk} · <span class="zh">选课本</span>`;
- lv.innerHTML=g.books.map(b=>{if(b.i==null)return `<button class="lv crs soon" data-soon="1" aria-label="${esc(b.name)}: cô đang cập nhật"><span class="bk">📗</span><span class="zh">${esc(b.zh)}</span><div class="vi">${esc(b.name)}</div><div class="py">Chưa có bài ôn</div><span class="go wait">Cô đang cập nhật nha</span></button>`;
+ lv.innerHTML=g.books.map(b=>{if(b.i==null)return `<button class="lv crs soon" data-soon="1" aria-label="${esc(b.name)}: cô đang cập nhật"><span class="bk">📘</span><span class="zh">${esc(b.zh)}</span><div class="vi">${esc(b.name)}</div><div class="py">Chưa có bài ôn</div><span class="go wait">Cô đang cập nhật nha</span></button>`;
   const c=CRS[b.i],st=(S.cs&&S.cs[c.id])||[],done=c.LV.filter((l,k)=>st[k]>0).length;
   return `<button class="lv crs" data-c="${b.i}" aria-label="${esc(b.name)}"><span class="bk">📘</span><span class="zh">${esc(b.zh||'课本')}</span><div class="vi">${esc(b.name)}</div><div class="py">${c.LV.length} bài · đã qua ${done}/${c.LV.length}</div><div class="pg"><i style="width:${c.LV.length?done/c.LV.length*100:0}%"></i></div><span class="go">${done?'Ôn tiếp':'Bắt đầu ôn'}</span></button>`}).join('');
  show('map')}
