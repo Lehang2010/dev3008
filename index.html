@@ -490,7 +490,11 @@ const drawSnd=()=>$$('.snd').forEach(b=>b.innerHTML=S.mute?IC.mute:IC.spk);
 const URL_={};
 const show=id=>{$$('.scr').forEach(s=>s.classList.toggle('on',s.id===id));document.body.dataset.scr=id};
 let vidOK=false;
-function setBg(n){const st=$('#stage');st.dataset.n=n||'';if(!n){const v=$('#vid');if(v&&v.play&&!window.VID_NOTAP)v.play().catch(()=>{});if(vidOK){st.classList.remove('img');return}n=3}$('#bgi').style.backgroundImage=`url("${URL_['bg'+n]||'assets/bg'+n+'.webp'}")`;st.classList.add('img')}
+function setBg(n){const st=$('#stage');st.dataset.n=n||'';if(!n){const v=$('#vid');if(v&&v.play&&!window.VID_NOTAP)v.play().catch(()=>{});if(vidOK){st.classList.remove('img');return}n=3}const k='bg'+n+(n>=4&&innerWidth<900&&innerHeight>innerWidth?'-m':'');$('#bgi').style.backgroundImage=`url("${URL_[k]||'assets/'+k+'.webp'}")`;st.classList.add('img')}
+/* nền riêng theo cấp HSK: HSK 5 là cung điện (bg4 hành lang, bg5 điện chính); điện thoại dọc dùng bản cắt dọc nhẹ hơn */
+const THEME={5:5};const themeBg=h=>THEME[h]||2;
+function warmBg(h){if(h!==5)return;const m=innerWidth<900&&innerHeight>innerWidth?'-m':'';[4,5].forEach(n=>{const i=new Image();i.src=`assets/bg${n}${m}.webp`})}
+addEventListener('resize',()=>{const n=+$('#stage').dataset.n;if(n>=4)setBg(n)})
 
 /* ---------- loading ---------- */
 const FILES=[['bg3','assets/bg3.webp',186404]],LATER=[['bg2','assets/bg2.webp',223400],['bg1','assets/bg1.webp',148150]];
@@ -556,7 +560,7 @@ function shelf(){const known=new Set(),G=CATALOG.map(g=>({hsk:g.hsk,ic:g.ic,zh:g
  CRS.forEach((c,i)=>{if(known.has(c.id))return;let g=G.find(x=>x.hsk===(c.hsk||1));if(!g){g={hsk:c.hsk,ic:'📘',zh:'',books:[]};G.push(g)}g.books.push({i,name:c.name,zh:c.zh})});
  return G.sort((a,b)=>a.hsk-b.hsk)}
 let inCourses=false,HSK=null;
-function goCourses(){setBg(2);inCourses=true;const G=shelf(),lv=$('#lvls');lv.classList.remove('cmode');lv.classList.add('cpick');
+function goCourses(){setBg(themeBg(HSK));warmBg(HSK);inCourses=true;const G=shelf(),lv=$('#lvls');lv.classList.remove('cmode');lv.classList.add('cpick');
  const g=HSK!=null&&G.find(x=>x.hsk===HSK);
  if(!g){HSK=null;$('#mttl').innerHTML='Ôn theo giáo trình · <span class="zh">课本</span>';
   lv.innerHTML=G.map(g=>{const have=g.books.filter(b=>b.i!=null);
@@ -574,7 +578,7 @@ document.addEventListener('click',e=>{if(e.target.closest('.snd')){S.mute=!S.mut
 drawSnd();
 
 /* ---------- level map ---------- */
-function goMap(){setBg(2);inCourses=false;const S0=ST();$('#lvls').classList.toggle('cmode',!!MODE);$('#lvls').classList.remove('cpick');
+function goMap(){setBg(MODE?themeBg(MODE.hsk):2);inCourses=false;const S0=ST();$('#lvls').classList.toggle('cmode',!!MODE);$('#lvls').classList.remove('cpick');
  $('#mttl').innerHTML=MODE?`${esc(MODE.name)}`:'Chọn màn · <span class="zh">选关</span>';
  $('#lvls').innerHTML=LV.map((l,i)=>{const lock=!MODE&&!GOD()&&i>0&&!(S0[i-1]>0),st=S0[i]||0;
   return `<button class="lv${lock?' lock':''}" data-i="${i}" ${lock?'aria-disabled="true"':''} aria-label="${MODE?'':'Màn '+(i+1)+': '}${l.vi}"><span class="n">${i+1}</span>${lock?IC.lock:''}<span class="zh">${l.zh}</span><div class="py">${l.py}</div><div class="vi">${l.vi}</div><div class="st">${[1,2,3].map(k=>IC.star(k<=st)).join('')}</div></button>`}).join('')+(MODE?'':`<div class="lv lock soon" aria-label="Màn mới sắp ra mắt"><span class="n">…</span><span class="zh">敬请期待</span><div class="py">jìngqǐng qīdài</div><div class="vi">Màn mới sắp ra mắt</div><div class="st">🐼✨</div></div>`);

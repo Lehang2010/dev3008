@@ -925,7 +925,7 @@ const COURSES=[{"id":"hn1a","hsk":1,"name":"Giáo trình Hán ngữ 1 · Tập 1
   {"w":["你","爸爸","做","什么","工作"],"alt":[],"p":"Nǐ bàba zuò shénme gōngzuò?","v":"Bố bạn làm nghề gì?"}]}
 ]},
 {"id":"hsk5a","hsk":5,"name":"Giáo trình chuẩn HSK 5 · Thượng","zh":"HSK标准教程 5（上）","levels":[
-{"zh":"爱的细节","py":"ài de xìjié","vi":"Bài 1 · Những điều nhỏ nhặt trong tình yêu","bg":1,
+{"zh":"爱的细节","py":"ài de xìjié","vi":"Bài 1 · Những điều nhỏ nhặt trong tình yêu","bg":4,
  "W":[
   {"h": "爱护", "p": "àihù", "v": "yêu quý, quý trọng"},
   {"h": "暗暗", "p": "àn'àn", "v": "thầm, ngấm ngầm"},
@@ -970,7 +970,7 @@ const COURSES=[{"id":"hn1a","hsk":1,"name":"Giáo trình Hán ngữ 1 · Tập 1
   {"w": ["她", "暗暗", "下了", "决心"], "alt": [], "p": "Tā àn'àn xiàle juéxīn.", "v": "Cô ấy thầm hạ quyết tâm."},
   {"w": ["今天", "轮", "到", "我", "做饭"], "alt": [], "p": "Jīntiān lún dào wǒ zuò fàn.", "v": "Hôm nay đến lượt tôi nấu cơm."},
   {"w": ["你", "觉得", "这个", "办法", "如何"], "alt": [], "p": "Nǐ juéde zhège bànfǎ rúhé?", "v": "Bạn thấy cách này thế nào?"}]},
-{"zh":"留串钥匙给父母","py":"liú chuàn yàoshi gěi fùmǔ","vi":"Bài 2 · Để chìa khóa cho ba mẹ","bg":2,
+{"zh":"留串钥匙给父母","py":"liú chuàn yàoshi gěi fùmǔ","vi":"Bài 2 · Để chìa khóa cho ba mẹ","bg":5,
  "W":[
   {"h": "被子", "p": "bèizi", "v": "mền, chăn"},
   {"h": "不得了", "p": "bùdéliǎo", "v": "cực kỳ, vô cùng"},
@@ -1023,7 +1023,7 @@ const COURSES=[{"id":"hn1a","hsk":1,"name":"Giáo trình Hán ngữ 1 · Tập 1
   {"w": ["屋子", "里", "都是", "灰尘"], "alt": [], "p": "Wūzi lǐ dōu shì huīchén.", "v": "Trong phòng toàn là bụi."},
   {"w": ["她", "感动", "得", "流泪", "了"], "alt": [], "p": "Tā gǎndòng de liú lèi le.", "v": "Cô ấy cảm động đến rơi nước mắt."},
   {"w": ["姑姑", "坚决", "不", "同意"], "alt": [], "p": "Gūgu jiānjué bù tóngyì.", "v": "Cô kiên quyết không đồng ý."}]},
-{"zh":"人生有选择，一切可改变","py":"rénshēng yǒu xuǎnzé, yíqiè kě gǎibiàn","vi":"Bài 3 · Đời người có lựa chọn, mọi thứ có thể đổi thay","bg":3,
+{"zh":"人生有选择，一切可改变","py":"rénshēng yǒu xuǎnzé, yíqiè kě gǎibiàn","vi":"Bài 3 · Đời người có lựa chọn, mọi thứ có thể đổi thay","bg":4,
  "W":[
   {"h": "傍晚", "p": "bàngwǎn", "v": "hoàng hôn, lúc chạng vạng"},
   {"h": "包括", "p": "bāokuò", "v": "bao gồm"},
@@ -1075,7 +1075,7 @@ const COURSES=[{"id":"hn1a","hsk":1,"name":"Giáo trình Hán ngữ 1 · Tập 1
   {"w": ["她", "正在", "为", "工作", "发愁"], "alt": [], "p": "Tā zhèngzài wèi gōngzuò fā chóu.", "v": "Cô ấy đang lo lắng vì công việc."},
   {"w": ["傍晚", "的", "海边", "很", "平静"], "alt": [], "p": "Bàngwǎn de hǎibiān hěn píngjìng.", "v": "Bờ biển lúc chạng vạng rất yên ả."},
   {"w": ["人生", "有", "很多", "选择"], "alt": [], "p": "Rénshēng yǒu hěn duō xuǎnzé.", "v": "Đời người có rất nhiều lựa chọn."}]},
-{"zh":"子路背米","py":"Zǐlù bēi mǐ","vi":"Bài 4 · Tử Lộ vác gạo","bg":1,
+{"zh":"子路背米","py":"Zǐlù bēi mǐ","vi":"Bài 4 · Tử Lộ vác gạo","bg":5,
  "W":[
   {"h": "背", "p": "bēi", "v": "vác, cõng"},
   {"h": "本领", "p": "běnlǐng", "v": "bản lĩnh, năng lực"},
@@ -1127,7 +1127,7 @@ const COURSES=[{"id":"hn1a","hsk":1,"name":"Giáo trình Hán ngữ 1 · Tập 1
   {"w": ["他", "取得", "了", "很大", "的", "成就"], "alt": [], "p": "Tā qǔdéle hěn dà de chéngjiù.", "v": "Ông ấy đã đạt được thành tựu rất lớn."},
   {"w": ["古代", "的", "农民", "很", "辛苦"], "alt": [], "p": "Gǔdài de nóngmín hěn xīnkǔ.", "v": "Nông dân thời xưa rất vất vả."},
   {"w": ["他", "下定", "决心", "好好", "学习"], "alt": [], "p": "Tā xiàdìng juéxīn hǎohāo xuéxí.", "v": "Cậu ấy hạ quyết tâm học hành chăm chỉ."}]},
-{"zh":"济南的泉水","py":"Jǐnán de quánshuǐ","vi":"Bài 5 · Nước suối Tế Nam","bg":2,
+{"zh":"济南的泉水","py":"Jǐnán de quánshuǐ","vi":"Bài 5 · Nước suối Tế Nam","bg":4,
  "W":[
   {"h": "表面", "p": "biǎomiàn", "v": "bề mặt, phía ngoài"},
   {"h": "藏", "p": "cáng", "v": "giấu, ẩn nấp"},
@@ -1181,7 +1181,7 @@ const COURSES=[{"id":"hn1a","hsk":1,"name":"Giáo trình Hán ngữ 1 · Tập 1
   {"w": ["老百姓", "都", "很", "喜欢", "他"], "alt": [], "p": "Lǎobǎixìng dōu hěn xǐhuan tā.", "v": "Người dân đều rất yêu quý ông ấy."},
   {"w": ["如今", "这里", "变化", "很大"], "alt": [], "p": "Rújīn zhèlǐ biànhuà hěn dà.", "v": "Ngày nay nơi này thay đổi rất nhiều."},
   {"w": ["大家", "都", "赞美", "他", "的", "勇敢"], "alt": [], "p": "Dàjiā dōu zànměi tā de yǒnggǎn.", "v": "Mọi người đều ca ngợi sự dũng cảm của anh ấy."}]},
-{"zh":"除夕的由来","py":"chúxī de yóulái","vi":"Bài 6 · Nguồn gốc đêm giao thừa","bg":3,
+{"zh":"除夕的由来","py":"chúxī de yóulái","vi":"Bài 6 · Nguồn gốc đêm giao thừa","bg":5,
  "W":[
   {"h": "熬夜", "p": "áo yè", "v": "thức khuya"},
   {"h": "鞭炮", "p": "biānpào", "v": "pháo"},
@@ -1235,7 +1235,7 @@ const COURSES=[{"id":"hn1a","hsk":1,"name":"Giáo trình Hán ngữ 1 · Tập 1
   {"w": ["熬夜", "对", "身体", "不好"], "alt": [], "p": "Áo yè duì shēntǐ bù hǎo.", "v": "Thức khuya không tốt cho sức khỏe."},
   {"w": ["这", "件", "事", "很", "有", "意义"], "alt": [], "p": "Zhè jiàn shì hěn yǒu yìyì.", "v": "Việc này rất có ý nghĩa."},
   {"w": ["他", "是", "我们", "心中", "的", "英雄"], "alt": [], "p": "Tā shì wǒmen xīnzhōng de yīngxióng.", "v": "Anh ấy là anh hùng trong lòng chúng tôi."}]},
-{"zh":"成语故事两则","py":"chéngyǔ gùshi liǎng zé","vi":"Bài 7 · Hai câu chuyện thành ngữ","bg":1,
+{"zh":"成语故事两则","py":"chéngyǔ gùshi liǎng zé","vi":"Bài 7 · Hai câu chuyện thành ngữ","bg":4,
  "W":[
   {"h": "哎", "p": "āi", "v": "ái chà, trời ơi"},
   {"h": "唉", "p": "ài", "v": "ôi, than ôi"},
@@ -1291,7 +1291,7 @@ const COURSES=[{"id":"hn1a","hsk":1,"name":"Giáo trình Hán ngữ 1 · Tập 1
   {"w": ["杯子", "掉", "在", "地上", "碎", "了"], "alt": [], "p": "Bēizi diào zài dìshang suì le.", "v": "Cái cốc rơi xuống đất vỡ rồi."},
   {"w": ["天", "忽然", "下起", "了", "大雨"], "alt": [], "p": "Tiān hūrán xiàqǐle dà yǔ.", "v": "Trời bỗng nhiên đổ mưa to."},
   {"w": ["我们", "还", "没有", "确定", "时间"], "alt": [], "p": "Wǒmen hái méiyǒu quèdìng shíjiān.", "v": "Chúng tôi vẫn chưa xác định thời gian."}]},
-{"zh":"\"朝三暮四\"的古今义","py":"\"zhāo sān mù sì\" de gǔ jīn yì","vi":"Bài 8 · Thành ngữ \"Sáng ba chiều bốn\"","bg":2,
+{"zh":"\"朝三暮四\"的古今义","py":"\"zhāo sān mù sì\" de gǔ jīn yì","vi":"Bài 8 · Thành ngữ \"Sáng ba chiều bốn\"","bg":5,
  "W":[
   {"h": "安慰", "p": "ānwèi", "v": "an ủi, dỗ dành"},
   {"h": "彼此", "p": "bǐcǐ", "v": "hai bên"},
@@ -1346,7 +1346,7 @@ const COURSES=[{"id":"hn1a","hsk":1,"name":"Giáo trình Hán ngữ 1 · Tập 1
   {"w": ["他", "的", "表情", "显得", "很", "紧张"], "alt": [], "p": "Tā de biǎoqíng xiǎnde hěn jǐnzhāng.", "v": "Nét mặt anh ấy có vẻ rất căng thẳng."},
   {"w": ["多", "吃", "蔬菜", "对", "身体", "好"], "alt": [], "p": "Duō chī shūcài duì shēntǐ hǎo.", "v": "Ăn nhiều rau tốt cho sức khỏe."},
   {"w": ["你", "别", "怕", "吃亏"], "alt": [], "p": "Nǐ bié pà chī kuī.", "v": "Bạn đừng sợ chịu thiệt."}]},
-{"zh":"别样鲁迅","py":"biéyàng Lǔ Xùn","vi":"Bài 9 · Một Lỗ Tấn khác","bg":3,
+{"zh":"别样鲁迅","py":"biéyàng Lǔ Xùn","vi":"Bài 9 · Một Lỗ Tấn khác","bg":4,
  "W":[
   {"h": "保存", "p": "bǎocún", "v": "giữ gìn, bảo tồn"},
   {"h": "表现", "p": "biǎoxiàn", "v": "thể hiện; biểu hiện"},
@@ -1397,7 +1397,7 @@ const COURSES=[{"id":"hn1a","hsk":1,"name":"Giáo trình Hán ngữ 1 · Tập 1
   {"w": ["请", "把", "这些", "资料", "保存", "好"], "alt": [], "p": "Qǐng bǎ zhèxiē zīliào bǎocún hǎo.", "v": "Hãy cất giữ cẩn thận những tài liệu này."},
   {"w": ["他", "对", "朋友", "非常", "大方"], "alt": [], "p": "Tā duì péngyou fēicháng dàfang.", "v": "Anh ấy rất hào phóng với bạn bè."},
   {"w": ["他", "是", "一个", "很", "有", "学问", "的", "人"], "alt": [], "p": "Tā shì yí ge hěn yǒu xuéwen de rén.", "v": "Ông ấy là một người rất có học thức."}]},
-{"zh":"争论的奇迹","py":"zhēnglùn de qíjì","vi":"Bài 10 · Kỳ tích của cuộc tranh luận","bg":1,
+{"zh":"争论的奇迹","py":"zhēnglùn de qíjì","vi":"Bài 10 · Kỳ tích của cuộc tranh luận","bg":5,
  "W":[
   {"h": "毕竟", "p": "bìjìng", "v": "rốt cuộc, suy cho cùng"},
   {"h": "辩论", "p": "biànlùn", "v": "biện luận, tranh luận"},
@@ -1444,7 +1444,7 @@ const COURSES=[{"id":"hn1a","hsk":1,"name":"Giáo trình Hán ngữ 1 · Tập 1
   {"w": ["我们", "两个", "人", "的", "差距", "很大"], "alt": [], "p": "Wǒmen liǎng ge rén de chājù hěn dà.", "v": "Khoảng cách giữa hai chúng tôi rất lớn."},
   {"w": ["他", "在", "操场", "上", "跑步"], "alt": [], "p": "Tā zài cāochǎng shang pǎo bù.", "v": "Anh ấy chạy bộ trên sân tập."},
   {"w": ["我们", "的", "方法", "还", "需要", "改进"], "alt": [], "p": "Wǒmen de fāngfǎ hái xūyào gǎijìn.", "v": "Phương pháp của chúng ta vẫn cần cải tiến."}]},
-{"zh":"闹钟的危害","py":"nàozhōng de wēihài","vi":"Bài 11 · Tác hại của đồng hồ báo thức","bg":2,
+{"zh":"闹钟的危害","py":"nàozhōng de wēihài","vi":"Bài 11 · Tác hại của đồng hồ báo thức","bg":4,
  "W":[
   {"h": "必要", "p": "bìyào", "v": "cần thiết, thiết yếu"},
   {"h": "避免", "p": "bìmiǎn", "v": "tránh, ngăn ngừa"},
@@ -1497,7 +1497,7 @@ const COURSES=[{"id":"hn1a","hsk":1,"name":"Giáo trình Hán ngữ 1 · Tập 1
   {"w": ["他", "的", "精神", "状态", "很", "好"], "alt": [], "p": "Tā de jīngshén zhuàngtài hěn hǎo.", "v": "Trạng thái tinh thần của anh ấy rất tốt."},
   {"w": ["大雨", "持续", "了", "三天"], "alt": [], "p": "Dà yǔ chíxùle sān tiān.", "v": "Mưa to kéo dài ba ngày."},
   {"w": ["我们", "要", "好好", "享受", "生活"], "alt": [], "p": "Wǒmen yào hǎohāo xiǎngshòu shēnghuó.", "v": "Chúng ta phải tận hưởng cuộc sống."}]},
-{"zh":"海外用户玩儿微信","py":"hǎiwài yònghù wánr Wēixìn","vi":"Bài 12 · Người dùng WeChat ở nước ngoài","bg":3,
+{"zh":"海外用户玩儿微信","py":"hǎiwài yònghù wánr Wēixìn","vi":"Bài 12 · Người dùng WeChat ở nước ngoài","bg":5,
  "W":[
   {"h": "宝贝", "p": "bǎobèi", "v": "cục cưng"},
   {"h": "背景", "p": "bèijǐng", "v": "bối cảnh"},
@@ -1547,7 +1547,7 @@ const COURSES=[{"id":"hn1a","hsk":1,"name":"Giáo trình Hán ngữ 1 · Tập 1
   {"w": ["我们", "要", "推广", "这", "种", "产品"], "alt": [], "p": "Wǒmen yào tuīguǎng zhè zhǒng chǎnpǐn.", "v": "Chúng ta cần quảng bá loại sản phẩm này."},
   {"w": ["当地", "人", "非常", "热情"], "alt": [], "p": "Dāngdì rén fēicháng rèqíng.", "v": "Người dân địa phương rất nhiệt tình."},
   {"w": ["他", "是", "我", "最好", "的", "伙伴"], "alt": [], "p": "Tā shì wǒ zuì hǎo de huǒbàn.", "v": "Anh ấy là cộng sự tốt nhất của tôi."}]},
-{"zh":"锯掉生活的\"筐底\"","py":"jùdiào shēnghuó de \"kuāngdǐ\"","vi":"Bài 13 · Cưa bỏ \"đáy giỏ\" cuộc sống","bg":1,
+{"zh":"锯掉生活的\"筐底\"","py":"jùdiào shēnghuó de \"kuāngdǐ\"","vi":"Bài 13 · Cưa bỏ \"đáy giỏ\" cuộc sống","bg":4,
  "W":[
   {"h": "安装", "p": "ānzhuāng", "v": "lắp đặt, gắn"},
   {"h": "踩", "p": "cǎi", "v": "giẫm, đạp"},
@@ -1594,7 +1594,7 @@ const COURSES=[{"id":"hn1a","hsk":1,"name":"Giáo trình Hán ngữ 1 · Tập 1
   {"w": ["这个", "故事", "给了", "我", "很大", "的", "启发"], "alt": [], "p": "Zhège gùshi gěile wǒ hěn dà de qǐfā.", "v": "Câu chuyện này đã gợi mở cho tôi rất nhiều."},
   {"w": ["他", "一再", "向", "我", "道歉"], "alt": ["他向我一再道歉"], "p": "Tā yízài xiàng wǒ dào qiàn.", "v": "Anh ấy xin lỗi tôi hết lần này đến lần khác."},
   {"w": ["别", "踩", "到", "地上", "的", "花"], "alt": [], "p": "Bié cǎidào dìshang de huā.", "v": "Đừng giẫm lên hoa dưới đất."}]},
-{"zh":"北京的四合院","py":"Běijīng de sìhéyuàn","vi":"Bài 14 · Tứ hợp viện Bắc Kinh","bg":2,
+{"zh":"北京的四合院","py":"Běijīng de sìhéyuàn","vi":"Bài 14 · Tứ hợp viện Bắc Kinh","bg":5,
  "W":[
   {"h": "充分", "p": "chōngfèn", "v": "đầy đủ, trọn vẹn"},
   {"h": "创造", "p": "chuàngzào", "v": "sáng tạo, tạo ra"},
@@ -1642,7 +1642,7 @@ const COURSES=[{"id":"hn1a","hsk":1,"name":"Giáo trình Hán ngữ 1 · Tập 1
   {"w": ["他", "通常", "七点", "起床"], "alt": [], "p": "Tā tōngcháng qī diǎn qǐ chuáng.", "v": "Anh ấy thường dậy lúc bảy giờ."},
   {"w": ["院子", "里", "种着", "竹子"], "alt": [], "p": "Yuànzi lǐ zhòngzhe zhúzi.", "v": "Trong sân có trồng tre."},
   {"w": ["由", "我", "来", "接待", "客人"], "alt": [], "p": "Yóu wǒ lái jiēdài kèrén.", "v": "Để tôi tiếp đón khách."}]},
-{"zh":"纸上谈兵","py":"zhǐ shàng tán bīng","vi":"Bài 15 · Đánh trận trên giấy","bg":3,
+{"zh":"纸上谈兵","py":"zhǐ shàng tán bīng","vi":"Bài 15 · Đánh trận trên giấy","bg":4,
  "W":[
   {"h": "宝贵", "p": "bǎoguì", "v": "quý báu, quý giá"},
   {"h": "迟早", "p": "chízǎo", "v": "sớm muộn"},
@@ -1688,7 +1688,7 @@ const COURSES=[{"id":"hn1a","hsk":1,"name":"Giáo trình Hán ngữ 1 · Tập 1
   {"w": ["他", "有", "一个", "毛病"], "alt": [], "p": "Tā yǒu yí ge máobìng.", "v": "Anh ấy có một tật xấu."},
   {"w": ["他", "再三", "提醒", "我", "小心"], "alt": [], "p": "Tā zàisān tíxǐng wǒ xiǎoxīn.", "v": "Anh ấy nhắc tôi cẩn thận hết lần này đến lần khác."},
   {"w": ["这个", "道理", "很", "简单"], "alt": [], "p": "Zhège dàolǐ hěn jiǎndān.", "v": "Đạo lý này rất đơn giản."}]},
-{"zh":"体重与节食","py":"tǐzhòng yǔ jiéshí","vi":"Bài 16 · Cân nặng và ăn kiêng","bg":1,
+{"zh":"体重与节食","py":"tǐzhòng yǔ jiéshí","vi":"Bài 16 · Cân nặng và ăn kiêng","bg":5,
  "W":[
   {"h": "报道", "p": "bàodào", "v": "bài báo; đưa tin"},
   {"h": "表明", "p": "biǎomíng", "v": "thể hiện, chứng tỏ"},
@@ -1737,7 +1737,7 @@ const COURSES=[{"id":"hn1a","hsk":1,"name":"Giáo trình Hán ngữ 1 · Tập 1
   {"w": ["专家", "分析", "了", "这", "种", "现象"], "alt": [], "p": "Zhuānjiā fēnxīle zhè zhǒng xiànxiàng.", "v": "Chuyên gia đã phân tích hiện tượng này."},
   {"w": ["这", "是", "一个", "意外"], "alt": [], "p": "Zhè shì yí ge yìwài.", "v": "Đây là một sự cố bất ngờ."},
   {"w": ["我们", "达到", "了", "目标"], "alt": [], "p": "Wǒmen dádàole mùbiāo.", "v": "Chúng tôi đã đạt được mục tiêu."}]},
-{"zh":"在最美好的时刻离开","py":"zài zuì měihǎo de shíkè líkāi","vi":"Bài 17 · Rời đi vào thời khắc đẹp nhất","bg":2,
+{"zh":"在最美好的时刻离开","py":"zài zuì měihǎo de shíkè líkāi","vi":"Bài 17 · Rời đi vào thời khắc đẹp nhất","bg":4,
  "W":[
   {"h": "等于", "p": "děngyú", "v": "bằng"},
   {"h": "度过", "p": "dùguò", "v": "trải qua"},
@@ -1782,7 +1782,7 @@ const COURSES=[{"id":"hn1a","hsk":1,"name":"Giáo trình Hán ngữ 1 · Tập 1
   {"w": ["我们", "要", "争取", "早日", "完成"], "alt": [], "p": "Wǒmen yào zhēngqǔ zǎorì wánchéng.", "v": "Chúng ta phải cố gắng sớm hoàn thành."},
   {"w": ["他", "演戏", "非常", "投入"], "alt": [], "p": "Tā yǎn xì fēicháng tóurù.", "v": "Anh ấy diễn xuất rất nhập tâm."},
   {"w": ["健康", "不", "等于", "不", "生病"], "alt": [], "p": "Jiànkāng bù děngyú bù shēng bìng.", "v": "Khỏe mạnh không có nghĩa là không ốm."}]},
-{"zh":"抽象艺术美不美？","py":"chōuxiàng yìshù měi bu měi?","vi":"Bài 18 · Nghệ thuật trừu tượng đẹp hay xấu?","bg":3,
+{"zh":"抽象艺术美不美？","py":"chōuxiàng yìshù měi bu měi?","vi":"Bài 18 · Nghệ thuật trừu tượng đẹp hay xấu?","bg":5,
  "W":[
   {"h": "布", "p": "bù", "v": "vải"},
   {"h": "抽象", "p": "chōuxiàng", "v": "trừu tượng"},
