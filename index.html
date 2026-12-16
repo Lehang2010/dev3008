@@ -769,7 +769,7 @@ function next(){SFX.tap();$('#fb').classList.remove('on');hush()
  hud();renderQ()}
 function result(win){logPlay(win?'win':'lose');const l=LV[G.lv],stars=win?G.hearts:0,box=$('#rbox');
  if(win&&stars>(ST()[G.lv]||0)){ST()[G.lv]=stars;save()}
- $('#res').classList.toggle('lose',!win);setBg(win?2:l.bg);
+ $('#res').classList.toggle('lose',!win);setBg(l.bg);
  const last=G.lv===LV.length-1;
  box.innerHTML=`<div class="duo">${win?(Math.random()<.5?pd(10,'shy'):pd(2,'happy')):(Math.random()<.5?pd(6,'sad'):pd(7,'angry'))}</div>
  <h3><span class="zh">${win?(last?'全部通关！':'过关啦！'):'加油！'}</span> ${win?(last?`${NM()} phá đảo rồi nè!`:`Qua màn rồi, ${NM()} giỏi ghê!`):'Hết tim rồi, thử lại nha~'}</h3><span class="cls">Lớp cô Hằng</span>
