@@ -172,6 +172,16 @@ body[data-scr=map] #inapp,body[data-scr=play] #inapp,body[data-scr=res] #inapp,b
 .lv.crs .bk{font-size:44px;line-height:1}
 .lv.crs .pg{width:100%;height:12px;border-radius:99px;background:#efe2c8;overflow:hidden;margin-top:6px}
 .lv.crs .pg i{display:block;height:100%;background:linear-gradient(90deg,#8fd36a,var(--green));border-radius:99px}
+/* HSK 5: thẻ sách gọn nằm dưới sân, chừa khoảng trên để thấy Tử Cấm Thành */
+#lvls.palace{margin:auto 0 0;width:min(1240px,100%);grid-template-columns:repeat(auto-fit,minmax(min(290px,100%),400px));justify-content:center;gap:12px;padding-bottom:max(18px,env(safe-area-inset-bottom))}
+#lvls.palace .lv.crs{display:grid;grid-template-columns:auto 1fr auto;grid-template-areas:"bk zh zh" "bk vi vi" "bk py go";align-items:center;text-align:left;gap:2px 12px;padding:10px 14px 12px;border-radius:20px;border-width:3px;background:rgba(255,248,236,.95);box-shadow:0 5px 0 var(--wood2),0 10px 20px rgba(40,30,10,.25)}
+#lvls.palace .lv.crs .bk{grid-area:bk;font-size:34px}
+#lvls.palace .lv.crs>.zh{grid-area:zh;font-size:20px;line-height:1.2}
+#lvls.palace .lv.crs .vi{grid-area:vi;font-size:14px;line-height:1.25}
+#lvls.palace .lv.crs .py{grid-area:py;font-size:12.5px}
+#lvls.palace .lv.crs .pg{display:none}
+#lvls.palace .lv.crs .go{grid-area:go;margin:0;padding:5px 12px;font-size:13px;white-space:nowrap;box-shadow:0 3px 0 var(--green2)}
+#lvls.palace .lv.crs .go.wait{box-shadow:0 3px 0 #a8946f}
 .lv.crs .bk img{display:block;height:58px;width:auto;border-radius:12px;box-shadow:0 3px 0 rgba(90,58,34,.25)}.lv.crs .go.wait{background:#c9b79c;box-shadow:0 4px 0 #a8946f}.lv.crs.hsk .bk{font-size:52px}.lv.crs.hsk>.zh{font:800 34px var(--ui)}
 .lv.crs .go{margin-top:8px;padding:6px 18px;border-radius:99px;background:var(--green);color:#fff;font-weight:800;box-shadow:0 4px 0 var(--green2)}
 #lvls.cmode .lv .zh{font-size:clamp(22px,2.4vw,28px);line-height:1.25;margin-top:8px}
@@ -560,14 +570,14 @@ function shelf(){const known=new Set(),G=CATALOG.map(g=>({hsk:g.hsk,ic:g.ic,zh:g
  CRS.forEach((c,i)=>{if(known.has(c.id))return;let g=G.find(x=>x.hsk===(c.hsk||1));if(!g){g={hsk:c.hsk,ic:'📘',zh:'',books:[]};G.push(g)}g.books.push({i,name:c.name,zh:c.zh})});
  return G.sort((a,b)=>a.hsk-b.hsk)}
 let inCourses=false,HSK=null;
-function goCourses(){setBg(themeBg(HSK));warmBg(HSK);inCourses=true;const G=shelf(),lv=$('#lvls');lv.classList.remove('cmode');lv.classList.add('cpick');
+function goCourses(){setBg(themeBg(HSK));warmBg(HSK);inCourses=true;const G=shelf(),lv=$('#lvls');lv.classList.remove('cmode','palace');lv.classList.add('cpick');
  const g=HSK!=null&&G.find(x=>x.hsk===HSK);
  if(!g){HSK=null;$('#mttl').innerHTML='Ôn theo giáo trình · <span class="zh">课本</span>';
   lv.innerHTML=G.map(g=>{const have=g.books.filter(b=>b.i!=null);
-   return `<button class="lv crs hsk${have.length?'':' soon'}" data-h="${g.hsk}" aria-label="HSK ${g.hsk}"><span class="bk">${g.ic}</span><span class="zh">HSK ${g.hsk}</span><div class="vi">${g.zh?g.zh+' · ':''}${g.books.length} giáo trình</div><div class="py">${have.length?`Đã có ${have.length}/${g.books.length} giáo trình`:'Cô đang cập nhật nha'}</div><span class="go${have.length?'':' wait'}">${have.length?'Chọn sách':'Sắp có'}</span></button>`}).join('');
+   return `<button class="lv crs hsk${have.length?'':' soon'}" ${have.length?`data-h="${g.hsk}"`:'data-soon="1"'} aria-label="HSK ${g.hsk}"><span class="bk">${g.ic}</span><span class="zh">HSK ${g.hsk}</span><div class="vi">${g.zh?g.zh+' · ':''}${have.length?have.length+' giáo trình':'sắp có'}</div><div class="py">${have.length?'Chọn giáo trình để ôn':'Cô đang cập nhật nha'}</div><span class="go${have.length?'':' wait'}">${have.length?'Chọn sách':'Sắp có'}</span></button>`}).join('');
   show('map');return}
- $('#mttl').innerHTML=`HSK ${g.hsk} · <span class="zh">选课本</span>`;
- lv.innerHTML=g.books.map(b=>{if(b.i==null)return `<button class="lv crs soon" data-soon="1" aria-label="${esc(b.name)}: cô đang cập nhật"><span class="bk">📘</span><span class="zh">${esc(b.zh)}</span><div class="vi">${esc(b.name)}</div><div class="py">Chưa có bài ôn</div><span class="go wait">Cô đang cập nhật nha</span></button>`;
+ $('#mttl').innerHTML=`HSK ${g.hsk} · <span class="zh">选课本</span>`;lv.classList.toggle('palace',THEME[g.hsk]===5);
+ lv.innerHTML=g.books.filter(b=>b.i!=null).map(b=>{if(b.i==null)return `<button class="lv crs soon" data-soon="1" aria-label="${esc(b.name)}: cô đang cập nhật"><span class="bk">📘</span><span class="zh">${esc(b.zh)}</span><div class="vi">${esc(b.name)}</div><div class="py">Chưa có bài ôn</div><span class="go wait">Cô đang cập nhật nha</span></button>`;
   const c=CRS[b.i],st=(S.cs&&S.cs[c.id])||[],done=c.LV.filter((l,k)=>st[k]>0).length;
   return `<button class="lv crs" data-c="${b.i}" aria-label="${esc(b.name)}"><span class="bk">📘</span><span class="zh">${esc(b.zh||'课本')}</span><div class="vi">${esc(b.name)}</div><div class="py">${c.LV.length} bài · đã qua ${done}/${c.LV.length}</div><div class="pg"><i style="width:${c.LV.length?done/c.LV.length*100:0}%"></i></div><span class="go">${done?'Ôn tiếp':'Bắt đầu ôn'}</span></button>`}).join('');
  show('map')}
@@ -578,12 +588,12 @@ document.addEventListener('click',e=>{if(e.target.closest('.snd')){S.mute=!S.mut
 drawSnd();
 
 /* ---------- level map ---------- */
-function goMap(){setBg(MODE?themeBg(MODE.hsk):2);inCourses=false;const S0=ST();$('#lvls').classList.toggle('cmode',!!MODE);$('#lvls').classList.remove('cpick');
+function goMap(){setBg(MODE?themeBg(MODE.hsk):2);inCourses=false;const S0=ST();$('#lvls').classList.toggle('cmode',!!MODE);$('#lvls').classList.remove('cpick','palace');
  $('#mttl').innerHTML=MODE?`${esc(MODE.name)}`:'Chọn màn · <span class="zh">选关</span>';
  $('#lvls').innerHTML=LV.map((l,i)=>{const lock=!MODE&&!GOD()&&i>0&&!(S0[i-1]>0),st=S0[i]||0;
   return `<button class="lv${lock?' lock':''}" data-i="${i}" ${lock?'aria-disabled="true"':''} aria-label="${MODE?'':'Màn '+(i+1)+': '}${l.vi}"><span class="n">${i+1}</span>${lock?IC.lock:''}<span class="zh">${l.zh}</span><div class="py">${l.py}</div><div class="vi">${l.vi}</div><div class="st">${[1,2,3].map(k=>IC.star(k<=st)).join('')}</div></button>`}).join('')+(MODE?'':`<div class="lv lock soon" aria-label="Màn mới sắp ra mắt"><span class="n">…</span><span class="zh">敬请期待</span><div class="py">jìngqǐng qīdài</div><div class="vi">Màn mới sắp ra mắt</div><div class="st">🐼✨</div></div>`);
  show('map')}
-$('#lvls').onclick=e=>{const b=e.target.closest('.lv');if(!b)return;if(b.dataset.c){SFX.pop();pickCourse(+b.dataset.c);return}if(b.dataset.h){SFX.pop();HSK=+b.dataset.h;goCourses();return}if(b.dataset.soon){SFX.no();toast('Cô đang cập nhật giáo trình này nha!');return}if(b.dataset.i==null)return;if(b.classList.contains('lock')){SFX.no();toast('Hoàn thành màn trước để mở khóa nhé!');return}SFX.pop();start(+b.dataset.i)};
+$('#lvls').onclick=e=>{const b=e.target.closest('.lv');if(!b)return;if(b.dataset.c){SFX.pop();pickCourse(+b.dataset.c);return}if(b.dataset.h){SFX.pop();HSK=+b.dataset.h;goCourses();return}if(b.dataset.soon){SFX.no();toast('Cô đang cập nhật nha!');return}if(b.dataset.i==null)return;if(b.classList.contains('lock')){SFX.no();toast('Hoàn thành màn trước để mở khóa nhé!');return}SFX.pop();start(+b.dataset.i)};
 
 /* ---------- game ---------- */
 let G=null;
