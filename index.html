@@ -204,6 +204,8 @@ body[data-scr=map] #inapp,body[data-scr=play] #inapp,body[data-scr=res] #inapp,b
 .lv .n{position:absolute;left:-8px;top:-10px;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--green);color:#fff;font-weight:800;font-size:20px;box-shadow:0 4px 0 var(--green2)}
 .lv .zh{display:block;font-size:44px;font-weight:700;line-height:1.1}
 .lv .py{color:var(--ink2);font-weight:600}
+/* HSK3 trở lên: ẩn phiên âm */
+body.nopy #lvls .lv:not(.crs) .py,body.nopy #play .py,body.nopy #play .mt small,body.nopy #play .memo small,body.nopy #fb .py{display:none!important}
 .lv .vi{font-weight:800;font-size:18px}
 .lv .st{display:flex;justify-content:center;gap:4px;margin-top:6px}
 .lv .st svg{width:26px;height:26px}
@@ -408,7 +410,8 @@ function setBankData(d){const n=HTQB.normalize(d);FREE=HTQB.compile(n.free);CRS=
 setBankData({free:HTQB.DEFAULT,courses:HTQB.COURSES});
 /* sao đạt được: chế độ Phiêu lưu lưu ở S.stars, mỗi giáo trình lưu riêng ở S.cs[mã giáo trình] */
 const ST=()=>{if(!MODE)return S.stars;S.cs=S.cs||{};return S.cs[MODE.id]||(S.cs[MODE.id]=[])};
-const buildQ=i=>HTQB.buildQ(LV[i]);
+const NOPY=()=>!!(MODE&&MODE.hsk>=3);
+const buildQ=i=>HTQB.buildQ(LV[i],{nopy:NOPY()});
 async function loadBank(){const C=window.HT_CFG||{};if(!C.url||!C.key)return;
  try{const ctl=new AbortController(),to=setTimeout(()=>ctl.abort(),3500);
   const h={apikey:C.key};if(!/^sb_/.test(C.key))h.Authorization='Bearer '+C.key;
@@ -624,7 +627,7 @@ document.addEventListener('click',e=>{if(e.target.closest('.snd')){S.mute=!S.mut
 drawSnd();
 
 /* ---------- level map ---------- */
-function goMap(){setBg(MODE?themeBg(MODE.hsk):2);inCourses=false;const S0=ST();$('#lvls').classList.toggle('cmode',!!MODE);$('#lvls').classList.remove('cpick','palace');
+function goMap(){document.body.classList.toggle('nopy',NOPY());setBg(MODE?themeBg(MODE.hsk):2);inCourses=false;const S0=ST();$('#lvls').classList.toggle('cmode',!!MODE);$('#lvls').classList.remove('cpick','palace');
  $('#mttl').innerHTML=MODE?`${esc(MODE.name)}`:'Chọn màn · <span class="zh">选关</span>';
  $('#lvls').innerHTML=LV.map((l,i)=>{const lock=!MODE&&!GOD()&&i>0&&!(S0[i-1]>0),st=S0[i]||0;
   return `<button class="lv${lock?' lock':''}" data-i="${i}" ${lock?'aria-disabled="true"':''} aria-label="${MODE?'':'Màn '+(i+1)+': '}${l.vi}"><span class="n">${i+1}</span>${lock?IC.lock:''}<span class="zh">${l.zh}</span><div class="py">${l.py}</div><div class="vi">${l.vi}</div><div class="st">${[1,2,3].map(k=>IC.star(k<=st)).join('')}</div></button>`}).join('')+(MODE?'':`<div class="lv lock soon" aria-label="Màn mới sắp ra mắt"><span class="n">…</span><span class="zh">敬请期待</span><div class="py">jìngqǐng qīdài</div><div class="vi">Màn mới sắp ra mắt</div><div class="st">🐼✨</div></div>`);
@@ -633,7 +636,7 @@ $('#lvls').onclick=e=>{const b=e.target.closest('.lv');if(!b)return;if(b.dataset
 
 /* ---------- game ---------- */
 let G=null;
-function start(i){godMark();G={lv:i,qs:buildQ(i),qi:0,hearts:3,score:0,streak:0,best:0,right:0,lock:false,t0:Date.now(),logged:false};setBg(LV[i].bg);G.qs.forEach(q=>{if(q.t==='write')[...q.h].forEach(c=>hzLoad(c).catch(()=>{}))});show('play');hud();renderQ();SFX.open()}
+function start(i){godMark();document.body.classList.toggle('nopy',NOPY());G={lv:i,qs:buildQ(i),qi:0,hearts:3,score:0,streak:0,best:0,right:0,lock:false,t0:Date.now(),logged:false};setBg(LV[i].bg);G.qs.forEach(q=>{if(q.t==='write')[...q.h].forEach(c=>hzLoad(c).catch(()=>{}))});show('play');hud();renderQ();SFX.open()}
 function hud(lost){const l=LV[G.lv],n=G.qs.length;
  $('#hlv').innerHTML=MODE?`Bài ${G.lv+1} · <span class="zh">${l.zh}</span>`:`Màn ${G.lv+1} · <span class="zh">${l.zh}</span> <span class="vi">${l.vi}</span>`;
  $('#hearts').innerHTML=[0,1,2].map(k=>`<span class="${k>=G.hearts?'gone':''}">${IC.heart}</span>`).join('');
@@ -783,11 +786,11 @@ function answer(ok,q){G.lock=true;let gain=0,lostStreak=G.streak;
  const tp=$('#think .pb');if(tp)tp.className='pb '+(ok?'a-happy':'a-sad');
  setTimeout(()=>feedback(ok,q,gain,lostStreak),ok?650:1000)}
 function summary(q){
- if(q.t==='sent')return `<span class="zh">${esc(q.h)}</span><br>${esc(q.p)} – ${esc(q.a)}`;
- if(q.t==='match'||q.t==='memo')return q.pairs.map(p=>`<span class="zh">${p[0]}</span> ${p[1]} – ${esc(p[2])}`).join('<br>');
- if(q.t==='fill')return `<span class="zh">${q.s[0]+q.a+q.s[1]}</span><br>${esc(q.p)} – ${esc(q.v)}`;
- if(q.t==='order')return `<span class="zh">${q.ans[0]}</span><br>${esc(q.p)} – ${esc(q.v)}`;
- return `<span class="zh">${q.h}</span> ${q.p||q.a} – ${esc(q.v||q.a)}`}
+ if(q.t==='sent')return `<span class="zh">${esc(q.h)}</span><br><span class="py">${esc(q.p)} – </span>${esc(q.a)}`;
+ if(q.t==='match'||q.t==='memo')return q.pairs.map(p=>`<span class="zh">${p[0]}</span> <span class="py">${p[1]}</span> – ${esc(p[2])}`).join('<br>');
+ if(q.t==='fill')return `<span class="zh">${q.s[0]+q.a+q.s[1]}</span><br><span class="py">${esc(q.p)} – </span>${esc(q.v)}`;
+ if(q.t==='order')return `<span class="zh">${q.ans[0]}</span><br><span class="py">${esc(q.p)} – </span>${esc(q.v)}`;
+ return `<span class="zh">${q.h}</span> ${q.p?`<span class="py">${q.p}</span>`:esc(q.a)} – ${esc(q.v||q.a)}`}
 const sayText=q=>(q.t==='match'||q.t==='memo')?q.pairs.map(p=>p[0]).join('，'):q.t==='fill'?q.s[0]+q.a+q.s[1]:q.t==='order'?q.ans[0]:q.h;
 function feedback(ok,q,gain,lost){const b=$('#fbb'),angry=!ok&&lost>=3;
  const n=ok?rnd(HAPPY):angry?7:6;

@@ -2310,7 +2310,7 @@ function sentences(l){return[...l.F.map(f=>({h:f.s[0]+f.a+f.s[1],p:f.p,v:f.v})),
 /* mỗi màn 20 câu: mở đầu bằng câu chọn nghĩa, đủ 9 dạng từ vựng, 2 câu viết chữ, 4 câu điền từ, 3 câu xếp câu (câu xếp cuối cùng chốt màn).
    Bài ít câu điền/xếp thì bù bằng dạng từ vựng ngẫu nhiên; hai câu cùng dạng không đứng liền nhau. */
 const NQ=20;
-function buildQ(l){const used=new Set(),V=['listen','rev','tone','tf','match','py','lmean','sent','memo'];
+function buildQ(l,opt){const used=new Set(),V=['listen','rev','tone','tf','match','py','lmean','sent','memo'].filter(t=>!(opt&&opt.nopy&&(t==='py'||t==='tone')));
  const F=shuf(l.F).slice(0,4),O=shuf(l.O).slice(0,3),last=O.pop();
  let mid=['mean',...V,'write','write',...F,...O];
  while(mid.length<NQ-2)mid.push(rnd(V));
