@@ -544,7 +544,7 @@ const show=id=>{$$('.scr').forEach(s=>s.classList.toggle('on',s.id===id));docume
 let vidOK=false;
 function setBg(n){const st=$('#stage');st.dataset.n=n||'';if(!n){const v=$('#vid');if(v&&v.play&&!window.VID_NOTAP)v.play().catch(()=>{});if(vidOK){st.classList.remove('img');return}n=3}const k='bg'+n+(n>=4&&innerWidth<900&&innerHeight>innerWidth?'-m':'');$('#bgi').style.backgroundImage=`url("${URL_[k]||'assets/'+k+'.webp'}")`;st.classList.add('img')}
 /* nền riêng theo cấp HSK: HSK 5 là cung điện (bg4 hành lang, bg5 điện chính); điện thoại dọc dùng bản cắt dọc nhẹ hơn */
-/* HSK 2: Tây Du Ký (bg8 cận cảnh thác nước cho danh sách sách và bài; trong bài xen kẽ bg6 thác Thủy Liêm Động, bg7 Thiên Đình hồ sen) */
+/* HSK 2: Tây Du Ký (bg8 cung điện xa trên mây cho danh sách sách và bài; trong bài xen kẽ bg6 cầu Thiên Đình, bg7 Thiên Đình hồ sen) */
 const THEME={5:5,2:8},THEME_BG={5:[4,5],2:[8,6,7]};const themeBg=h=>THEME[h]||2;
 function warmBg(h){if(!THEME_BG[h])return;const m=innerWidth<900&&innerHeight>innerWidth?'-m':'';THEME_BG[h].forEach(n=>{const i=new Image();i.src=`assets/bg${n}${m}.webp`})}
 addEventListener('resize',()=>{const n=+$('#stage').dataset.n;if(n>=4)setBg(n)})
