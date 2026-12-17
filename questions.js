@@ -1106,7 +1106,7 @@ const COURSES=[{"id":"hn1a","hsk":1,"name":"Giáo trình Hán ngữ 1 · Tập 1
   {"w":["你","看","一下","这","张","照片"],"alt":[],"p":"Nǐ kàn yíxià zhè zhāng zhàopiàn.","v":"Bạn xem bức ảnh này một chút."}]}
 ]},
 {"id":"hn1b","hsk":2,"name":"Giáo trình Hán ngữ Quyển 2","zh":"汉语教程 第一册（下）","levels":[
-{"zh":"你常去图书馆吗","py":"Nǐ cháng qù túshūguǎn ma","vi":"Bài 16 · Bạn có hay đi thư viện không?","bg":6,
+{"zh":"你常去图书馆吗","py":"Nǐ cháng qù túshūguǎn ma","vi":"Bài 16 · Bạn có hay đi thư viện không?","bg":7,
  "W":[
   {"h":"安静","p":"ānjìng","v":"yên tĩnh"},
   {"h":"查","p":"chá","v":"tra, kiểm tra"},
@@ -1217,7 +1217,7 @@ const COURSES=[{"id":"hn1a","hsk":1,"name":"Giáo trình Hán ngữ 1 · Tập 1
   {"w":["这","学期","你","有","几","门","课"],"alt":[],"p":"Zhè xuéqī nǐ yǒu jǐ mén kè?","v":"Học kỳ này bạn có mấy môn?"},
   {"w":["他","没有","在","宿舍"],"alt":[],"p":"Tā méiyǒu zài sùshè.","v":"Anh ấy không ở ký túc xá."},
   {"w":["我","想","买","一","本","词典"],"alt":[],"p":"Wǒ xiǎng mǎi yì běn cídiǎn.","v":"Tôi muốn mua một cuốn từ điển."}]},
-{"zh":"我去邮局寄包裹","py":"Wǒ qù yóujú jì bāoguǒ","vi":"Bài 18 · Tôi ra bưu điện gửi bưu kiện","bg":6,
+{"zh":"我去邮局寄包裹","py":"Wǒ qù yóujú jì bāoguǒ","vi":"Bài 18 · Tôi ra bưu điện gửi bưu kiện","bg":7,
  "W":[
   {"h":"办","p":"bàn","v":"làm, giải quyết"},
   {"h":"帮","p":"bāng","v":"giúp"},
@@ -1313,7 +1313,7 @@ const COURSES=[{"id":"hn1a","hsk":1,"name":"Giáo trình Hán ngữ 1 · Tập 1
   {"w":["这","条","裤子","很","合适"],"alt":[],"p":"Zhè tiáo kùzi hěn héshì.","v":"Chiếc quần này rất vừa."},
   {"w":["你","应该","买","羽绒服"],"alt":[],"p":"Nǐ yīnggāi mǎi yǔróngfú.","v":"Bạn nên mua áo lông vũ."},
   {"w":["这","种","一点儿","也","不","贵"],"alt":[],"p":"Zhè zhǒng yìdiǎnr yě bú guì.","v":"Loại này không đắt chút nào."}]},
-{"zh":"祝你生日快乐","py":"Zhù nǐ shēngrì kuàilè","vi":"Bài 20 · Chúc bạn sinh nhật vui vẻ","bg":6,
+{"zh":"祝你生日快乐","py":"Zhù nǐ shēngrì kuàilè","vi":"Bài 20 · Chúc bạn sinh nhật vui vẻ","bg":7,
  "W":[
   {"h":"毕业","p":"bì yè","v":"tốt nghiệp"},
   {"h":"参加","p":"cānjiā","v":"tham gia"},
@@ -1424,7 +1424,7 @@ const COURSES=[{"id":"hn1a","hsk":1,"name":"Giáo trình Hán ngữ 1 · Tập 1
   {"w":["晚上","我","十一","点","睡觉"],"alt":[],"p":"Wǎnshang wǒ shíyī diǎn shuì jiào.","v":"Buổi tối tôi 11 giờ đi ngủ."},
   {"w":["上午","我们","有","四","节","课"],"alt":[],"p":"Shàngwǔ wǒmen yǒu sì jié kè.","v":"Buổi sáng chúng tôi có bốn tiết."},
   {"w":["请","大家","准时","上车"],"alt":[],"p":"Qǐng dàjiā zhǔnshí shàng chē.","v":"Mời mọi người lên xe đúng giờ."}]},
-{"zh":"我打算请老师教我京剧","py":"Wǒ dǎsuan qǐng lǎoshī jiāo wǒ jīngjù","vi":"Bài 22 · Tôi định nhờ thầy dạy Kinh kịch","bg":6,
+{"zh":"我打算请老师教我京剧","py":"Wǒ dǎsuan qǐng lǎoshī jiāo wǒ jīngjù","vi":"Bài 22 · Tôi định nhờ thầy dạy Kinh kịch","bg":7,
  "W":[
   {"h":"爱好","p":"àihào","v":"sở thích; yêu thích"},
   {"h":"唱","p":"chàng","v":"hát"},
@@ -1542,7 +1542,7 @@ const COURSES=[{"id":"hn1a","hsk":1,"name":"Giáo trình Hán ngữ 1 · Tập 1
   {"w":["银行","在","邮局","东边"],"alt":[],"p":"Yínháng zài yóujú dōngbian.","v":"Ngân hàng ở phía đông bưu điện."},
   {"w":["我","向","你","打听","一下儿"],"alt":[],"p":"Wǒ xiàng nǐ dǎting yíxiàr.","v":"Cho tôi hỏi thăm bạn một chút."},
   {"w":["图书馆","前边","有","一","个","花园"],"alt":[],"p":"Túshūguǎn qiánbian yǒu yí ge huāyuán.","v":"Phía trước thư viện có một vườn hoa."}]},
-{"zh":"我想学太极拳","py":"Wǒ xiǎng xué tàijíquán","vi":"Bài 24 · Tôi muốn học Thái cực quyền","bg":6,
+{"zh":"我想学太极拳","py":"Wǒ xiǎng xué tàijíquán","vi":"Bài 24 · Tôi muốn học Thái cực quyền","bg":7,
  "W":[
   {"h":"报名","p":"bào míng","v":"đăng ký"},
   {"h":"遍","p":"biàn","v":"lần, lượt (từ đầu đến cuối)"},
@@ -1652,7 +1652,7 @@ const COURSES=[{"id":"hn1a","hsk":1,"name":"Giáo trình Hán ngữ 1 · Tập 1
   {"w":["你","为什么","学","汉语"],"alt":[],"p":"Nǐ wèi shénme xué Hànyǔ?","v":"Tại sao bạn học tiếng Hán?"},
   {"w":["我","每天","早上","都","跑步"],"alt":[],"p":"Wǒ měitiān zǎoshang dōu pǎo bù.","v":"Sáng nào tôi cũng chạy bộ."},
   {"w":["他","学习","很","认真"],"alt":[],"p":"Tā xuéxí hěn rènzhēn.","v":"Anh ấy học hành rất nghiêm túc."}]},
-{"zh":"田芳去哪儿了","py":"Tián Fāng qù nǎr le","vi":"Bài 26 · Điền Phương đi đâu rồi?","bg":6,
+{"zh":"田芳去哪儿了","py":"Tián Fāng qù nǎr le","vi":"Bài 26 · Điền Phương đi đâu rồi?","bg":7,
  "W":[
   {"h":"阿姨","p":"āyí","v":"cô, dì"},
   {"h":"哎","p":"āi","v":"ôi, này (thán từ)"},
@@ -1759,7 +1759,7 @@ const COURSES=[{"id":"hn1a","hsk":1,"name":"Giáo trình Hán ngữ 1 · Tập 1
   {"w":["因为","他","病","了","所以","没","来"],"alt":[],"p":"Yīnwèi tā bìng le suǒyǐ méi lái.","v":"Vì anh ấy ốm nên không đến."},
   {"w":["我","先","去","医院","然后","回","宿舍"],"alt":[],"p":"Wǒ xiān qù yīyuàn ránhòu huí sùshè.","v":"Tôi đi bệnh viện trước rồi về ký túc xá."},
   {"w":["今天","晚上","有","舞会"],"alt":[],"p":"Jīntiān wǎnshang yǒu wǔhuì.","v":"Tối nay có vũ hội."}]},
-{"zh":"我吃了早饭就来了","py":"Wǒ chīle zǎofàn jiù lái le","vi":"Bài 28 · Ăn sáng xong tôi đến ngay","bg":6,
+{"zh":"我吃了早饭就来了","py":"Wǒ chīle zǎofàn jiù lái le","vi":"Bài 28 · Ăn sáng xong tôi đến ngay","bg":7,
  "W":[
   {"h":"才","p":"cái","v":"mới (muộn, chậm)"},
   {"h":"层","p":"céng","v":"tầng"},
@@ -1875,7 +1875,7 @@ const COURSES=[{"id":"hn1a","hsk":1,"name":"Giáo trình Hán ngữ 1 · Tập 1
   {"w":["你","有","什么","办法"],"alt":[],"p":"Nǐ yǒu shénme bànfǎ?","v":"Bạn có cách gì không?"},
   {"w":["我","看","见","他","了"],"alt":[],"p":"Wǒ kàn jiàn tā le.","v":"Tôi nhìn thấy anh ấy rồi."},
   {"w":["这","个","故事","很","有","意思"],"alt":[],"p":"Zhège gùshi hěn yǒu yìsi.","v":"Câu chuyện này rất thú vị."}]},
-{"zh":"我来了两个多月了","py":"Wǒ láile liǎng ge duō yuè le","vi":"Bài 30 · Tôi đến được hơn hai tháng rồi","bg":6,
+{"zh":"我来了两个多月了","py":"Wǒ láile liǎng ge duō yuè le","vi":"Bài 30 · Tôi đến được hơn hai tháng rồi","bg":7,
  "W":[
   {"h":"必须","p":"bìxū","v":"nhất định phải"},
   {"h":"不过","p":"búguò","v":"nhưng, có điều"},
@@ -1944,7 +1944,7 @@ const COURSES=[{"id":"hn1a","hsk":1,"name":"Giáo trình Hán ngữ 1 · Tập 1
   {"w":["课间","我","常常","去","散步"],"alt":[],"p":"Kèjiān wǒ chángcháng qù sàn bù.","v":"Giờ ra chơi tôi thường đi dạo."}]}
 ]},
 {"id":"xhsk2","hsk":2,"name":"Giáo trình New HSK 2","zh":"新HSK教程 2","levels":[
-{"zh":"她请我们吃了北京烤鸭","py":"Tā qǐng wǒmen chīle Běijīng kǎoyā","vi":"Bài 1 · Chị ấy mời chúng tôi ăn vịt quay Bắc Kinh","bg":6,
+{"zh":"她请我们吃了北京烤鸭","py":"Tā qǐng wǒmen chīle Běijīng kǎoyā","vi":"Bài 1 · Chị ấy mời chúng tôi ăn vịt quay Bắc Kinh","bg":7,
  "W":[
   {"h":"帮忙","p":"bāngmáng","v":"giúp đỡ"},
   {"h":"不好意思","p":"bù hǎoyìsi","v":"ngại quá, xin lỗi"},
@@ -2044,7 +2044,7 @@ const COURSES=[{"id":"hn1a","hsk":1,"name":"Giáo trình Hán ngữ 1 · Tập 1
   {"w":["我","在","车站","等","你"],"alt":[],"p":"Wǒ zài chēzhàn děng nǐ.","v":"Tôi đợi bạn ở bến xe."},
   {"w":["这","间","教室","很","大"],"alt":[],"p":"Zhè jiān jiàoshì hěn dà.","v":"Phòng học này rất to."},
   {"w":["我们","还是","坐","地铁","吧"],"alt":[],"p":"Wǒmen háishi zuò dìtiě ba.","v":"Chúng ta vẫn nên đi tàu điện ngầm."}]},
-{"zh":"我想去西安旅游","py":"Wǒ xiǎng qù Xī'ān lǚyóu","vi":"Bài 3 · Em muốn đi Tây An du lịch","bg":6,
+{"zh":"我想去西安旅游","py":"Wǒ xiǎng qù Xī'ān lǚyóu","vi":"Bài 3 · Em muốn đi Tây An du lịch","bg":7,
  "W":[
   {"h":"不错","p":"búcuò","v":"khá tốt, không tệ"},
   {"h":"出去","p":"chūqù","v":"đi ra ngoài"},
@@ -2143,7 +2143,7 @@ const COURSES=[{"id":"hn1a","hsk":1,"name":"Giáo trình Hán ngữ 1 · Tập 1
   {"w":["我们","进去","看看","吧"],"alt":[],"p":"Wǒmen jìnqù kànkan ba.","v":"Chúng ta vào trong xem thử nhé."},
   {"w":["你","吃","过","北京","烤鸭","吗"],"alt":[],"p":"Nǐ chī guo Běijīng kǎoyā ma?","v":"Bạn đã từng ăn vịt quay Bắc Kinh chưa?"},
   {"w":["我","没","买","过","绿色","的","衣服"],"alt":[],"p":"Wǒ méi mǎi guo lǜsè de yīfu.","v":"Tôi chưa từng mua quần áo màu xanh lá."}]},
-{"zh":"第一次去中国朋友家","py":"Dì-yī cì qù Zhōngguó péngyou jiā","vi":"Bài 5 · Lần đầu đến nhà bạn người Trung Quốc","bg":6,
+{"zh":"第一次去中国朋友家","py":"Dì-yī cì qù Zhōngguó péngyou jiā","vi":"Bài 5 · Lần đầu đến nhà bạn người Trung Quốc","bg":7,
  "W":[
   {"h":"等","p":"děng","v":"đợi"},
   {"h":"跟","p":"gēn","v":"cùng, với"},
@@ -2243,7 +2243,7 @@ const COURSES=[{"id":"hn1a","hsk":1,"name":"Giáo trình Hán ngữ 1 · Tập 1
   {"w":["我","不","吃","肉"],"alt":[],"p":"Wǒ bù chī ròu.","v":"Tôi không ăn thịt."},
   {"w":["你","的","头发","真","长"],"alt":[],"p":"Nǐ de tóufa zhēn cháng.","v":"Tóc bạn dài thật."},
   {"w":["她","认真","地","画","画儿"],"alt":[],"p":"Tā rènzhēn de huà huàr.","v":"Cô ấy chăm chú vẽ tranh."}]},
-{"zh":"他篮球打得很好","py":"Tā lánqiú dǎ de hěn hǎo","vi":"Bài 7 · Bạn ấy chơi bóng rổ rất hay","bg":6,
+{"zh":"他篮球打得很好","py":"Tā lánqiú dǎ de hěn hǎo","vi":"Bài 7 · Bạn ấy chơi bóng rổ rất hay","bg":7,
  "W":[
   {"h":"爱好","p":"àihào","v":"sở thích; yêu thích"},
   {"h":"从","p":"cóng","v":"từ (giới từ)"},
@@ -2340,7 +2340,7 @@ const COURSES=[{"id":"hn1a","hsk":1,"name":"Giáo trình Hán ngữ 1 · Tập 1
   {"w":["我","妻子","喜欢","看","爱情片"],"alt":[],"p":"Wǒ qīzi xǐhuan kàn àiqíngpiàn.","v":"Vợ tôi thích xem phim tình cảm."},
   {"w":["这","块","手表","比","那","块","贵"],"alt":[],"p":"Zhè kuài shǒubiǎo bǐ nà kuài guì.","v":"Chiếc đồng hồ này đắt hơn chiếc kia."},
   {"w":["她","丈夫","是","老师"],"alt":[],"p":"Tā zhàngfu shì lǎoshī.","v":"Chồng cô ấy là giáo viên."}]},
-{"zh":"我去买杯奶茶","py":"Wǒ qù mǎi bēi nǎichá","vi":"Bài 9 · Em đi mua một cốc trà sữa","bg":6,
+{"zh":"我去买杯奶茶","py":"Wǒ qù mǎi bēi nǎichá","vi":"Bài 9 · Em đi mua một cốc trà sữa","bg":7,
  "W":[
   {"h":"高","p":"gāo","v":"cao"},
   {"h":"个子","p":"gèzi","v":"vóc dáng"},
@@ -2435,7 +2435,7 @@ const COURSES=[{"id":"hn1a","hsk":1,"name":"Giáo trình Hán ngữ 1 · Tập 1
   {"w":["你","坐","在","我","后面"],"alt":[],"p":"Nǐ zuò zài wǒ hòumiàn.","v":"Bạn ngồi phía sau tôi."},
   {"w":["我","考","得","不","太","好"],"alt":[],"p":"Wǒ kǎo de bú tài hǎo.","v":"Tôi thi không tốt lắm."},
   {"w":["飞机","要","起飞","了"],"alt":[],"p":"Fēijī yào qǐfēi le.","v":"Máy bay sắp cất cánh rồi."}]},
-{"zh":"我最喜欢吃中国菜","py":"Wǒ zuì xǐhuan chī Zhōngguó cài","vi":"Bài 11 · Em thích ăn món Trung Quốc nhất","bg":6,
+{"zh":"我最喜欢吃中国菜","py":"Wǒ zuì xǐhuan chī Zhōngguó cài","vi":"Bài 11 · Em thích ăn món Trung Quốc nhất","bg":7,
  "W":[
   {"h":"动","p":"dòng","v":"động, cử động"},
   {"h":"进","p":"jìn","v":"vào"},
@@ -2524,7 +2524,7 @@ const COURSES=[{"id":"hn1a","hsk":1,"name":"Giáo trình Hán ngữ 1 · Tập 1
   {"w":["我","家","住","在","八","楼"],"alt":[],"p":"Wǒ jiā zhù zài bā lóu.","v":"Nhà tôi ở tầng 8."},
   {"w":["这","个","字","很","好","写"],"alt":[],"p":"Zhège zì hěn hǎo xiě.","v":"Chữ này rất dễ viết."},
   {"w":["上海","没有","北京","冷"],"alt":[],"p":"Shànghǎi méiyǒu Běijīng lěng.","v":"Thượng Hải không lạnh bằng Bắc Kinh."}]},
-{"zh":"我们爱上中文课","py":"Wǒmen ài shàng Zhōngwén kè","vi":"Bài 13 · Chúng tôi yêu thích môn tiếng Trung","bg":6,
+{"zh":"我们爱上中文课","py":"Wǒmen ài shàng Zhōngwén kè","vi":"Bài 13 · Chúng tôi yêu thích môn tiếng Trung","bg":7,
  "W":[
   {"h":"班","p":"bān","v":"lớp"},
   {"h":"笔","p":"bǐ","v":"khoản (lượng từ)"},
@@ -2615,7 +2615,7 @@ const COURSES=[{"id":"hn1a","hsk":1,"name":"Giáo trình Hán ngữ 1 · Tập 1
   {"w":["小孩儿","们","在","跳舞"],"alt":[],"p":"Xiǎoháir men zài tiàowǔ.","v":"Bọn trẻ đang nhảy múa."},
   {"w":["我们","家","前面","有","一","个","公园"],"alt":[],"p":"Wǒmen jiā qiánmiàn yǒu yí ge gōngyuán.","v":"Phía trước nhà tôi có một công viên."},
   {"w":["你们","家","怎么","过年"],"alt":[],"p":"Nǐmen jiā zěnme guònián?","v":"Nhà bạn đón Tết thế nào?"}]},
-{"zh":"我想再去一次中国","py":"Wǒ xiǎng zài qù yí cì Zhōngguó","vi":"Bài 15 · Em muốn đi Trung Quốc một lần nữa","bg":6,
+{"zh":"我想再去一次中国","py":"Wǒ xiǎng zài qù yí cì Zhōngguó","vi":"Bài 15 · Em muốn đi Trung Quốc một lần nữa","bg":7,
  "W":[
   {"h":"出国","p":"chūguó","v":"ra nước ngoài"},
   {"h":"出门","p":"chūmén","v":"ra ngoài, ra khỏi nhà"},
@@ -2662,7 +2662,7 @@ const COURSES=[{"id":"hn1a","hsk":1,"name":"Giáo trình Hán ngữ 1 · Tập 1
   {"w":["出门","别","忘","了","带","手机"],"alt":[],"p":"Chūmén bié wàng le dài shǒujī.","v":"Ra ngoài đừng quên mang điện thoại."}]}
 ]},
 {"id":"boya1","hsk":2,"name":"Giáo trình Hán ngữ BOYA Sơ cấp 1","zh":"博雅汉语 初级起步篇 1","levels":[
-{"zh":"你好","py":"Nǐ hǎo","vi":"Bài 1 · Xin chào","bg":6,
+{"zh":"你好","py":"Nǐ hǎo","vi":"Bài 1 · Xin chào","bg":7,
  "W":[
   {"h":"不","p":"bù","v":"không"},
   {"h":"不客气","p":"bú kèqi","v":"đừng khách sáo"},
@@ -2750,7 +2750,7 @@ const COURSES=[{"id":"hn1a","hsk":1,"name":"Giáo trình Hán ngữ 1 · Tập 1
   {"w":["他","是","我","的","同学"],"alt":[],"p":"Tā shì wǒ de tóngxué.","v":"Anh ấy là bạn học của tôi."},
   {"w":["你","姓","什么"],"alt":[],"p":"Nǐ xìng shénme?","v":"Bạn họ gì?"},
   {"w":["我们","都","是","加拿大","人"],"alt":[],"p":"Wǒmen dōu shì Jiānádà rén.","v":"Chúng tôi đều là người Canada."}]},
-{"zh":"那是你的书吗","py":"Nà shì nǐ de shū ma","vi":"Bài 3 · Kia là sách của bạn phải không?","bg":6,
+{"zh":"那是你的书吗","py":"Nà shì nǐ de shū ma","vi":"Bài 3 · Kia là sách của bạn phải không?","bg":7,
  "W":[
   {"h":"词典","p":"cídiǎn","v":"từ điển"},
   {"h":"汉语","p":"Hànyǔ","v":"tiếng Hán"},
@@ -2836,7 +2836,7 @@ const COURSES=[{"id":"hn1a","hsk":1,"name":"Giáo trình Hán ngữ 1 · Tập 1
   {"w":["对不起","我","不","知道"],"alt":[],"p":"Duìbuqǐ, wǒ bù zhīdào.","v":"Xin lỗi, tôi không biết."},
   {"w":["办公楼","在","那儿"],"alt":[],"p":"Bàngōnglóu zài nàr.","v":"Tòa văn phòng ở đó."},
   {"w":["我","的","宿舍","在","这儿"],"alt":[],"p":"Wǒ de sùshè zài zhèr.","v":"Ký túc xá của tôi ở đây."}]},
-{"zh":"我是北京大学的留学生","py":"Wǒ shì Běijīng Dàxué de liúxuéshēng","vi":"Bài 5 · Tôi là du học sinh Đại học Bắc Kinh","bg":6,
+{"zh":"我是北京大学的留学生","py":"Wǒ shì Běijīng Dàxué de liúxuéshēng","vi":"Bài 5 · Tôi là du học sinh Đại học Bắc Kinh","bg":7,
  "W":[
   {"h":"东边","p":"dōngbian","v":"phía đông"},
   {"h":"对","p":"duì","v":"đối với"},
@@ -2935,7 +2935,7 @@ const COURSES=[{"id":"hn1a","hsk":1,"name":"Giáo trình Hán ngữ 1 · Tập 1
   {"w":["现在","七","点","一","刻"],"alt":[],"p":"Xiànzài qī diǎn yí kè.","v":"Bây giờ là bảy giờ mười lăm."},
   {"w":["我们","十二","点","下课"],"alt":[],"p":"Wǒmen shí'èr diǎn xià kè.","v":"Chúng tôi mười hai giờ tan học."},
   {"w":["大部分","同学","都","来","了"],"alt":[],"p":"Dà bùfen tóngxué dōu lái le.","v":"Phần lớn bạn học đều đến rồi."}]},
-{"zh":"明天你有课吗","py":"Míngtiān nǐ yǒu kè ma","vi":"Bài 7 · Ngày mai bạn có tiết học không?","bg":6,
+{"zh":"明天你有课吗","py":"Míngtiān nǐ yǒu kè ma","vi":"Bài 7 · Ngày mai bạn có tiết học không?","bg":7,
  "W":[
   {"h":"吧","p":"ba","v":"nhé, nhỉ (trợ từ)"},
   {"h":"车","p":"chē","v":"xe"},
@@ -3043,7 +3043,7 @@ const COURSES=[{"id":"hn1a","hsk":1,"name":"Giáo trình Hán ngữ 1 · Tập 1
   {"w":["你","给","我","打","电话","吧"],"alt":[],"p":"Nǐ gěi wǒ dǎ diànhuà ba.","v":"Bạn gọi điện cho tôi nhé."},
   {"w":["我们","都","住","在","校园","里"],"alt":[],"p":"Wǒmen dōu zhù zài xiàoyuán li.","v":"Chúng tôi đều ở trong khuôn viên trường."},
   {"w":["骑","自行车","要","十","分钟"],"alt":[],"p":"Qí zìxíngchē yào shí fēnzhōng.","v":"Đi xe đạp mất mười phút."}]},
-{"zh":"多少钱一瓶","py":"Duōshao qián yì píng","vi":"Bài 9 · Bao nhiêu tiền một chai?","bg":6,
+{"zh":"多少钱一瓶","py":"Duōshao qián yì píng","vi":"Bài 9 · Bao nhiêu tiền một chai?","bg":7,
  "W":[
   {"h":"本","p":"běn","v":"quyển (lượng từ)"},
   {"h":"给","p":"gěi","v":"cho, đưa"},
@@ -3139,7 +3139,7 @@ const COURSES=[{"id":"hn1a","hsk":1,"name":"Giáo trình Hán ngữ 1 · Tập 1
   {"w":["我","爸爸","是","老师"],"alt":[],"p":"Wǒ bàba shì lǎoshī.","v":"Bố tôi là giáo viên."},
   {"w":["你","哥哥","有","孩子","吗"],"alt":[],"p":"Nǐ gēge yǒu háizi ma?","v":"Anh trai bạn có con chưa?"},
   {"w":["原来","是","这样"],"alt":[],"p":"Yuánlái shì zhèyàng!","v":"Thì ra là như vậy!"}]},
-{"zh":"北京的冬天比较冷","py":"Běijīng de dōngtiān bǐjiào lěng","vi":"Bài 11 · Mùa đông ở Bắc Kinh tương đối lạnh","bg":6,
+{"zh":"北京的冬天比较冷","py":"Běijīng de dōngtiān bǐjiào lěng","vi":"Bài 11 · Mùa đông ở Bắc Kinh tương đối lạnh","bg":7,
  "W":[
   {"h":"爱好","p":"àihào","v":"sở thích; yêu thích"},
   {"h":"比较","p":"bǐjiào","v":"tương đối, khá"},
@@ -3240,7 +3240,7 @@ const COURSES=[{"id":"hn1a","hsk":1,"name":"Giáo trình Hán ngữ 1 · Tập 1
   {"w":["星期三","下午","有","听写"],"alt":[],"p":"Xīngqīsān xiàwǔ yǒu tīngxiě.","v":"Chiều thứ Tư có chính tả."},
   {"w":["你","喜欢","唱","歌","吗"],"alt":[],"p":"Nǐ xǐhuan chàng gē ma?","v":"Bạn có thích hát không?"},
   {"w":["中午","我","回","宿舍"],"alt":[],"p":"Zhōngwǔ wǒ huí sùshè.","v":"Buổi trưa tôi về ký túc xá."}]},
-{"zh":"我去图书馆还书","py":"Wǒ qù túshūguǎn huán shū","vi":"Bài 13 · Tôi đi thư viện trả sách","bg":6,
+{"zh":"我去图书馆还书","py":"Wǒ qù túshūguǎn huán shū","vi":"Bài 13 · Tôi đi thư viện trả sách","bg":7,
  "W":[
   {"h":"不错","p":"búcuò","v":"khá tốt, không tệ"},
   {"h":"打算","p":"dǎsuàn","v":"dự định"},
@@ -3342,7 +3342,7 @@ const COURSES=[{"id":"hn1a","hsk":1,"name":"Giáo trình Hán ngữ 1 · Tập 1
   {"w":["昨天","我","买","了","一","辆","新","车"],"alt":[],"p":"Zuótiān wǒ mǎi le yí liàng xīn chē.","v":"Hôm qua tôi mua một chiếc xe mới."},
   {"w":["白色","的","衣服","容易","脏"],"alt":[],"p":"Báisè de yīfu róngyì zāng.","v":"Quần áo trắng dễ bẩn."},
   {"w":["有","别的","颜色","吗"],"alt":[],"p":"Yǒu bié de yánsè ma?","v":"Có màu khác không?"}]},
-{"zh":"明天是我朋友的生日","py":"Míngtiān shì wǒ péngyou de shēngrì","vi":"Bài 15 · Ngày mai là sinh nhật bạn tôi","bg":6,
+{"zh":"明天是我朋友的生日","py":"Míngtiān shì wǒ péngyou de shēngrì","vi":"Bài 15 · Ngày mai là sinh nhật bạn tôi","bg":7,
  "W":[
   {"h":"比如","p":"bǐrú","v":"ví dụ"},
   {"h":"蛋糕","p":"dàngāo","v":"bánh ngọt, bánh kem"},
@@ -3443,7 +3443,7 @@ const COURSES=[{"id":"hn1a","hsk":1,"name":"Giáo trình Hán ngữ 1 · Tập 1
   {"w":["我","想","好好儿","睡","一","觉"],"alt":[],"p":"Wǒ xiǎng hǎohāor shuì yí jiào.","v":"Tôi muốn ngủ một giấc thật ngon."},
   {"w":["我们","一起","包","饺子","吧"],"alt":[],"p":"Wǒmen yìqǐ bāo jiǎozi ba.","v":"Chúng ta cùng gói sủi cảo nhé."},
   {"w":["他","又","去","跳舞","了"],"alt":[],"p":"Tā yòu qù tiào wǔ le.","v":"Anh ấy lại đi nhảy rồi."}]},
-{"zh":"做客（一）","py":"Zuò kè (yī)","vi":"Bài 17 · Làm khách (1)","bg":6,
+{"zh":"做客（一）","py":"Zuò kè (yī)","vi":"Bài 17 · Làm khách (1)","bg":7,
  "W":[
   {"h":"哎呀","p":"āiyā","v":"ôi chao"},
   {"h":"茶","p":"chá","v":"trà"},
@@ -3549,7 +3549,7 @@ const COURSES=[{"id":"hn1a","hsk":1,"name":"Giáo trình Hán ngữ 1 · Tập 1
   {"w":["饺子","的","味道","怎么样"],"alt":[],"p":"Jiǎozi de wèidao zěnmeyàng?","v":"Mùi vị sủi cảo thế nào?"},
   {"w":["我","得","回","宿舍","了"],"alt":[],"p":"Wǒ děi huí sùshè le.","v":"Tôi phải về ký túc xá rồi."},
   {"w":["这","种","食品","很","有意思"],"alt":[],"p":"Zhè zhǒng shípǐn hěn yǒu yìsi.","v":"Loại thực phẩm này rất thú vị."}]},
-{"zh":"现在习惯了","py":"Xiànzài xíguàn le","vi":"Bài 19 · Bây giờ đã quen rồi","bg":6,
+{"zh":"现在习惯了","py":"Xiànzài xíguàn le","vi":"Bài 19 · Bây giờ đã quen rồi","bg":7,
  "W":[
   {"h":"不好意思","p":"bù hǎoyìsi","v":"ngại quá, xin lỗi"},
   {"h":"才","p":"cái","v":"mới (muộn, chậm)"},
@@ -3648,7 +3648,7 @@ const COURSES=[{"id":"hn1a","hsk":1,"name":"Giáo trình Hán ngữ 1 · Tập 1
   {"w":["我","累","死","了"],"alt":[],"p":"Wǒ lèi sǐ le.","v":"Tôi mệt chết đi được."},
   {"w":["你","每天","要","背","生词"],"alt":[],"p":"Nǐ měitiān yào bèi shēngcí.","v":"Mỗi ngày bạn phải học thuộc từ mới."},
   {"w":["我们","聊","聊","天儿","吧"],"alt":[],"p":"Wǒmen liáoliao tiānr ba.","v":"Chúng ta nói chuyện chút đi."}]},
-{"zh":"我喝了半斤白酒","py":"Wǒ hēle bàn jīn báijiǔ","vi":"Bài 21 · Tôi đã uống nửa cân rượu trắng","bg":6,
+{"zh":"我喝了半斤白酒","py":"Wǒ hēle bàn jīn báijiǔ","vi":"Bài 21 · Tôi đã uống nửa cân rượu trắng","bg":7,
  "W":[
   {"h":"熬夜","p":"áo yè","v":"thức khuya"},
   {"h":"白酒","p":"báijiǔ","v":"rượu trắng"},
@@ -3749,7 +3749,7 @@ const COURSES=[{"id":"hn1a","hsk":1,"name":"Giáo trình Hán ngữ 1 · Tập 1
   {"w":["你","带","伞","了","吗"],"alt":[],"p":"Nǐ dài sǎn le ma?","v":"Bạn mang ô chưa?"},
   {"w":["我","希望","你","快","点儿","好"],"alt":[],"p":"Wǒ xīwàng nǐ kuài diǎnr hǎo.","v":"Tôi hy vọng bạn mau khỏe."},
   {"w":["老师","批准","了","我","的","请假条"],"alt":[],"p":"Lǎoshī pīzhǔn le wǒ de qǐngjiàtiáo.","v":"Thầy đã duyệt đơn xin nghỉ của tôi."}]},
-{"zh":"你学了多长时间汉语","py":"Nǐ xuéle duō cháng shíjiān Hànyǔ","vi":"Bài 23 · Bạn học tiếng Trung bao lâu rồi?","bg":6,
+{"zh":"你学了多长时间汉语","py":"Nǐ xuéle duō cháng shíjiān Hànyǔ","vi":"Bài 23 · Bạn học tiếng Trung bao lâu rồi?","bg":7,
  "W":[
   {"h":"迟到","p":"chídào","v":"đến muộn"},
   {"h":"初中","p":"chūzhōng","v":"trung học cơ sở"},
@@ -3848,7 +3848,7 @@ const COURSES=[{"id":"hn1a","hsk":1,"name":"Giáo trình Hán ngữ 1 · Tập 1
   {"w":["我们","去","唱","卡拉OK","吧"],"alt":[],"p":"Wǒmen qù chàng kǎlā OK ba.","v":"Chúng ta đi hát karaoke nhé."},
   {"w":["下了课","我们","去","看","展览"],"alt":[],"p":"Xià le kè wǒmen qù kàn zhǎnlǎn.","v":"Tan học chúng ta đi xem triển lãm."},
   {"w":["我","没","意见"],"alt":[],"p":"Wǒ méi yìjiàn.","v":"Tôi không có ý kiến."}]},
-{"zh":"你该多锻炼锻炼了","py":"Nǐ gāi duō duànliàn duànliàn le","vi":"Bài 25 · Bạn nên luyện tập nhiều hơn","bg":6,
+{"zh":"你该多锻炼锻炼了","py":"Nǐ gāi duō duànliàn duànliàn le","vi":"Bài 25 · Bạn nên luyện tập nhiều hơn","bg":7,
  "W":[
   {"h":"班","p":"bān","v":"lớp"},
   {"h":"棒","p":"bàng","v":"giỏi, tuyệt"},
@@ -3952,7 +3952,7 @@ const COURSES=[{"id":"hn1a","hsk":1,"name":"Giáo trình Hán ngữ 1 · Tập 1
   {"w":["我","去","邮局","寄","明信片"],"alt":[],"p":"Wǒ qù yóujú jì míngxìnpiàn.","v":"Tôi ra bưu điện gửi bưu thiếp."},
   {"w":["我","吃","了","饭","再","去"],"alt":[],"p":"Wǒ chī le fàn zài qù.","v":"Tôi ăn cơm xong rồi mới đi."},
   {"w":["他","学习","非常","努力"],"alt":[],"p":"Tā xuéxí fēicháng nǔlì.","v":"Anh ấy học vô cùng chăm chỉ."}]},
-{"zh":"爸爸妈妈让我回家","py":"Bàba māma ràng wǒ huí jiā","vi":"Bài 27 · Bố mẹ bảo tôi về nhà","bg":6,
+{"zh":"爸爸妈妈让我回家","py":"Bàba māma ràng wǒ huí jiā","vi":"Bài 27 · Bố mẹ bảo tôi về nhà","bg":7,
  "W":[
   {"h":"毕业","p":"bì yè","v":"tốt nghiệp"},
   {"h":"待","p":"dāi","v":"ở lại"},
@@ -4058,7 +4058,7 @@ const COURSES=[{"id":"hn1a","hsk":1,"name":"Giáo trình Hán ngữ 1 · Tập 1
   {"w":["汉字","确实","很","难"],"alt":[],"p":"Hànzì quèshí hěn nán.","v":"Chữ Hán quả thật rất khó."},
   {"w":["这","个","方法","效果","很","好"],"alt":[],"p":"Zhège fāngfǎ xiàoguǒ hěn hǎo.","v":"Phương pháp này hiệu quả rất tốt."},
   {"w":["他","说","得","太","快","了"],"alt":[],"p":"Tā shuō de tài kuài le.","v":"Anh ấy nói nhanh quá."}]},
-{"zh":"我们已经买好票了","py":"Wǒmen yǐjīng mǎi hǎo piào le","vi":"Bài 29 · Chúng tôi đã mua được vé rồi","bg":6,
+{"zh":"我们已经买好票了","py":"Wǒmen yǐjīng mǎi hǎo piào le","vi":"Bài 29 · Chúng tôi đã mua được vé rồi","bg":7,
  "W":[
   {"h":"表演","p":"biǎoyǎn","v":"biểu diễn"},
   {"h":"别提","p":"biétí","v":"đừng nhắc nữa"},
