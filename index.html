@@ -673,19 +673,20 @@ function loadImg(src,ms){return new Promise(r=>{const i=new Image();let d=0;cons
 function preHsk(h){return Promise.all([...new Set([themeBg(h),...(THEME_BG[h]||[])])].map(n=>loadImg(bgSrc(n),3000)))}
 let wiping=false;
 async function wipeTo(x,y,work,pre){if(wiping)return;wiping=true;const w=$('#wipe');
- try{const R=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y))+30,rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+ try{const R=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y))+30,rm=false;/* luôn chạy hiệu ứng (kể cả máy bật giảm chuyển động) vì chỉ ~1 giây */
   if(!w.dataset.p&&typeof PANDA!=='undefined'){w.querySelector('.wpd').innerHTML=PANDA[2]||'';w.dataset.p=1}
   const ease=p=>p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2;
   const anim=(ms,fn)=>new Promise(res=>{if(rm){fn(1);return res()}const t0=performance.now();const st=t=>{const p=Math.min(1,(t-t0)/ms);fn(ease(p));p<1?requestAnimationFrame(st):res()};requestAnimationFrame(st)});
-  mask('none');w.style.clipPath=`circle(0px at ${x}px ${y}px)`;w.classList.add('on');
+  mask('none');clip(`circle(0px at ${x}px ${y}px)`);w.classList.add('on');
   let slow=setTimeout(()=>w.classList.add('load'),550);
-  await Promise.all([anim(420,p=>w.style.clipPath=`circle(${p*R}px at ${x}px ${y}px)`),pre]);
+  await Promise.all([anim(420,p=>clip(`circle(${p*R}px at ${x}px ${y}px)`)),pre]);
   clearTimeout(slow);work();
   await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
-  w.classList.remove('load');w.style.clipPath='none';
+  w.classList.remove('load');clip('none');
   await anim(560,p=>{const r=p*R;mask(`radial-gradient(circle at 50% 50%, transparent ${r}px, #000 ${r+1}px)`)});
- }finally{w.classList.remove('on','load');w.style.clipPath='';mask('none');wiping=false}
- function mask(v){w.style.webkitMaskImage=v;w.style.maskImage=v}}
+ }finally{w.classList.remove('on','load');clip('');mask('none');wiping=false}
+ function mask(v){w.style.webkitMaskImage=v;w.style.maskImage=v}
+ function clip(v){w.style.webkitClipPath=v;w.style.clipPath=v}}
 /* máy tính: lăn chuột dọc để cuộn dải bài ngang */
 $('#lvls').addEventListener('wheel',e=>{const L=e.currentTarget;if(!L.classList.contains('strip')||L.scrollWidth<=L.clientWidth||Math.abs(e.deltaX)>Math.abs(e.deltaY))return;L.scrollLeft+=e.deltaY;e.preventDefault()},{passive:false});
 $('#lvls').onclick=e=>{const b=e.target.closest('.lv');if(!b)return;if(b.dataset.c){SFX.pop();pickCourse(+b.dataset.c);return}if(b.dataset.h){SFX.pop();const r=b.getBoundingClientRect(),h=+b.dataset.h;wipeTo(r.left+r.width/2,r.top+r.height/2,()=>{HSK=h;goCourses()},preHsk(h));return}if(b.dataset.soon){SFX.no();toast('Cô đang cập nhật nha!');return}if(b.dataset.i==null)return;if(b.classList.contains('lock')){SFX.no();toast('Hoàn thành màn trước để mở khóa nhé!');return}SFX.pop();start(+b.dataset.i)};
