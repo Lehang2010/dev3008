@@ -649,7 +649,7 @@ document.addEventListener('click',e=>{if(e.target.closest('.snd')){S.mute=!S.mut
 drawSnd();
 
 /* ---------- level map ---------- */
-function goMap(){document.body.classList.toggle('nopy',NOPY());setBg(MODE?themeBg(MODE.hsk):2);inCourses=false;const S0=ST();$('#lvls').classList.toggle('cmode',!!MODE);$('#lvls').classList.toggle('strip',!!MODE);$('#lvls').classList.remove('cpick','palace','hpick');
+function goMap(){document.body.classList.toggle('nopy',NOPY());setBg(MODE?themeBg(MODE.hsk):2);inCourses=false;const S0=ST();$('#lvls').classList.toggle('cmode',!!MODE);$('#lvls').classList.remove('strip');$('#lvls').classList.remove('cpick','palace','hpick');
  $('#mttl').innerHTML=MODE?`${esc(MODE.name)}`:'Chọn màn · <span class="zh">选关</span>';
  $('#lvls').innerHTML=LV.map((l,i)=>{const lock=!MODE&&!GOD()&&i>0&&!(S0[i-1]>0),st=S0[i]||0;
   return `<button class="lv${lock?' lock':''}" data-i="${i}" ${lock?'aria-disabled="true"':''} aria-label="${MODE?'':'Màn '+(i+1)+': '}${l.vi}"><span class="n">${i+1}</span>${lock?IC.lock:''}<span class="zh">${l.zh}</span><div class="py">${l.py}</div><div class="vi">${l.vi}</div><div class="st">${[1,2,3].map(k=>IC.star(k<=st)).join('')}</div></button>`}).join('')+(MODE?'':`<div class="lv lock soon" aria-label="Màn mới sắp ra mắt"><span class="n">…</span><span class="zh">敬请期待</span><div class="py">jìngqǐng qīdài</div><div class="vi">Màn mới sắp ra mắt</div><div class="st">🐼✨</div></div>`);
