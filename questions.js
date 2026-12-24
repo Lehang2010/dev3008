@@ -6614,9 +6614,9 @@ function sentences(l){return[...l.F.map(f=>({h:f.s[0]+f.a+f.s[1],p:f.p,v:f.v})),
 /* mỗi màn 20 câu: mở đầu bằng câu chọn nghĩa, đủ 9 dạng từ vựng, 2 câu viết chữ, 4 câu điền từ, 3 câu xếp câu (câu xếp cuối cùng chốt màn).
    Bài ít câu điền/xếp thì bù bằng dạng từ vựng ngẫu nhiên; hai câu cùng dạng không đứng liền nhau. */
 const NQ=20;
-function buildQ(l,opt){opt=opt||{};const used=new Set(),V=['listen','rev','tone','tf','match','py','lmean','sent','memo'].filter(t=>!(opt.nopy&&(t==='py'||t==='tone')));
- const F=shuf(l.F).slice(0,4),O=shuf(l.O).slice(0,3),last=O.pop();
- let mid=['mean',...V,...(opt.nowrite?[]:['write','write']),...(opt.extra?['pick','half','lsent','flash','flash']:[]),...F,...O];
+function buildQ(l,opt){opt=opt||{};const NQ=opt.n||20,k=NQ/20,rep=(a,m)=>Array.from({length:m},(_,i)=>a[i%a.length]);const used=new Set(),V=['listen','rev','tone','tf','match','py','lmean','sent','memo'].filter(t=>!(opt.nopy&&(t==='py'||t==='tone')));
+ const F=shuf(l.F).slice(0,Math.round(4*k)),O=shuf(l.O).slice(0,Math.round(3*k)),last=O.pop();
+ let mid=['mean',...V,...(opt.nowrite?[]:rep(['write'],Math.round(2*k))),...(opt.extra?rep(['pick','half','lsent','flash','flash'],Math.round(5*k)):[]),...F,...O];
  while(mid.length<NQ-2)mid.push(rnd(V));
  /* quá nhiều dạng thì bớt bớt dạng từ vựng để vẫn giữ câu xếp câu chốt màn */
  while(mid.length>NQ-2){const k=mid.findIndex((t,i)=>i>0&&V.includes(t));if(k<0)break;mid.splice(k,1)}
