@@ -437,6 +437,7 @@ body.god .op[data-ok="1"],body.god .chip.godok,body.god .tfb .godok{outline:3px 
 <script src="outfit.js"></script>
 <script src="wukong.js"></script>
 <script src="qin.js"></script>
+<script src="zhuge.js"></script>
 <script src="questions.js"></script>
 <script>
 {
@@ -464,7 +465,7 @@ const ST=()=>{if(!MODE)return S.stars;S.cs=S.cs||{};return S.cs[MODE.id]||(S.cs[
 const NOPY=()=>!!(MODE&&MODE.hsk>=3);
 /* số câu mỗi màn: HSK3–4: 30 câu, HSK5 trở lên: 40 câu, còn lại 20 câu */
 const NQ_OF=()=>!MODE?20:MODE.hsk>=5?40:MODE.hsk>=3?30:20;
-const buildQ=i=>HTQB.buildQ(LV[i],{n:NQ_OF(),nopy:NOPY(),nowrite:!!(MODE&&MODE.hsk===4),extra:!!(MODE&&MODE.hsk===4)});
+const buildQ=i=>HTQB.buildQ(LV[i],{n:NQ_OF(),nopy:NOPY(),nowrite:!!(MODE&&MODE.hsk===4),extra:!!(MODE&&(MODE.hsk===3||MODE.hsk===4))});
 async function loadBank(){const C=window.HT_CFG||{};if(!C.url||!C.key)return;
  try{const ctl=new AbortController(),to=setTimeout(()=>ctl.abort(),3500);
   const h={apikey:C.key};if(!/^sb_/.test(C.key))h.Authorization='Bearer '+C.key;
@@ -478,8 +479,8 @@ const DECO={6:'<i class="drop d1"></i><i class="drop d2"></i>',7:'<i class="puff
 /* HSK 5: gấu trúc mặc trang phục Tử Cấm Thành (outfit.js) */
 /* trang phục theo cấp: HSK 5 áo Tử Cấm Thành, HSK 2 Tôn Ngộ Không */
 const curHsk=()=>MODE?MODE.hsk:(inCourses?HSK:null);
-const costume=()=>{try{const h=curHsk();return h===5&&window.dressPanda?dressPanda:h===2&&window.dressWukong?dressWukong:h===4&&window.dressQin?dressQin:null}catch(e){return null}};
-const pd=(n,anim,inn=true,delay=0)=>`<div class="pw${inn?' in':''}" style="animation-delay:${delay}s"><div class="pb a-${anim}" style="animation-delay:${delay}s">${(PANDA[n]&&costume()?costume()(PANDA[n],n,costume()!==window.dressWukong&&costume()!==window.dressQin):PANDA[n])||''}${DECO[n]||''}</div></div>`;
+const costume=()=>{try{const h=curHsk();return h===5&&window.dressPanda?dressPanda:h===2&&window.dressWukong?dressWukong:h===4&&window.dressQin?dressQin:h===3&&window.dressZhuge?dressZhuge:null}catch(e){return null}};
+const pd=(n,anim,inn=true,delay=0)=>`<div class="pw${inn?' in':''}" style="animation-delay:${delay}s"><div class="pb a-${anim}" style="animation-delay:${delay}s">${(PANDA[n]&&costume()?costume()(PANDA[n],n,costume()!==window.dressWukong&&costume()!==window.dressQin&&costume()!==window.dressZhuge):PANDA[n])||''}${DECO[n]||''}</div></div>`;
 
 /* ---------- save ---------- */
 let S={stars:[],mute:false};
@@ -603,9 +604,9 @@ let vidOK=false;
 function setBg(n){const st=$('#stage');st.dataset.n=n||'';if(!n){const v=$('#vid');if(v&&v.play&&!window.VID_NOTAP)v.play().catch(()=>{});if(vidOK){st.classList.remove('img');return}n=3}const k='bg'+n+(n>=4&&innerWidth<900&&innerHeight>innerWidth?'-m':'');$('#bgi').style.backgroundImage=`url("${URL_[k]||'assets/'+k+'.webp'+(n>=4?'?v='+BGV:'')}")`;st.classList.add('img')}
 /* nền riêng theo cấp HSK: HSK 5 là cung điện (bg4 hành lang, bg5 điện chính); điện thoại dọc dùng bản cắt dọc nhẹ hơn */
 /* HSK 2: Tây Du Ký (bg8 cả ảnh cầu Thiên Đình cho danh sách sách và bài (máy tính), cận cảnh trên điện thoại; trong bài dùng bg7 Thiên Đình hồ sen) */
-const BGV='20261221a';/* đổi khi thay ảnh nền để trình duyệt tải ảnh mới */
+const BGV='20261224a';/* đổi khi thay ảnh nền để trình duyệt tải ảnh mới */
 /* HSK 4: Tần Thủy Hoàng (bg9 Vạn Lý Trường Thành cho danh sách, bg10 tượng binh mã trong bài) */
-const THEME={5:5,2:8,4:9},THEME_BG={5:[4,5],2:[8,6,7],4:[9,10]};const themeBg=h=>THEME[h]||2;
+const THEME={5:5,2:8,4:9,3:11},THEME_BG={5:[4,5],2:[8,6,7],4:[9,10],3:[11,12]};const themeBg=h=>THEME[h]||2;
 function warmBg(h){if(!THEME_BG[h])return;const m=innerWidth<900&&innerHeight>innerWidth?'-m':'';THEME_BG[h].forEach(n=>{const i=new Image();i.src=`assets/bg${n}${m}.webp`+(n>=4?'?v='+BGV:'')})}
 addEventListener('resize',()=>{const n=+$('#stage').dataset.n;if(n>=4)setBg(n)})
 
@@ -665,7 +666,7 @@ function pickCourse(i){MODE=CRS[i];LV=MODE.LV;goMap()}
 const CATALOG=[
  {hsk:1,ic:'🐼',zh:'一级',books:[['hn1a','Giáo trình Hán ngữ 1 · Tập 1','汉语教程 第一册（上）'],['hsk1','Giáo trình chuẩn HSK 1','HSK标准教程 1'],['mst1','Msutong Sơ cấp 1','MSUTONG 初级 1']]},
  {hsk:2,ic:'<img src="assets/ic-hsk2.webp" alt="" width="121" height="58">',zh:'二级',books:[['hn1b','Giáo trình Hán ngữ Quyển 2','汉语教程 第一册（下）'],['xhsk2','Giáo trình New HSK 2','新HSK教程 2'],['boya1','Giáo trình Hán ngữ BOYA Sơ cấp 1','博雅汉语 初级起步篇 1'],['hsk2','Giáo trình chuẩn HSK 2','HSK标准教程 2'],['mst2','Msutong Sơ cấp 2','MSUTONG 初级 2']]},
- {hsk:3,ic:'🏞️',zh:'三级',books:[['hn2a','Giáo trình Hán ngữ 2 · Tập 1','汉语教程 第二册（上）'],['hn2b','Giáo trình Hán ngữ 2 · Tập 2','汉语教程 第二册（下）'],['hsk3','Giáo trình chuẩn HSK 3','HSK标准教程 3'],['mst3','Msutong Sơ cấp 3','MSUTONG 初级 3'],['mst4','Msutong Sơ cấp 4','MSUTONG 初级 4']]},
+ {hsk:3,ic:'<img src="assets/ic-hsk3.webp" alt="" width="121" height="58">',zh:'三级',books:[['hsk3a','Giáo trình chuẩn HSK 3','新HSK教程 3'],['hn2a','Giáo trình Hán ngữ 2 · Tập 1','汉语教程 第二册（上）'],['hn2b','Giáo trình Hán ngữ 2 · Tập 2','汉语教程 第二册（下）'],['mst3','Msutong Sơ cấp 3','MSUTONG 初级 3'],['mst4','Msutong Sơ cấp 4','MSUTONG 初级 4']]},
  {hsk:4,ic:'<img src="assets/ic-hsk4.webp" alt="" width="121" height="58">',zh:'四级',books:[['hsk4a','Giáo trình chuẩn HSK 4 · Thượng','新HSK教程 4（上）'],['hsk4b','Giáo trình chuẩn HSK 4 · Hạ','新HSK教程 4（下）'],['hn3a','Giáo trình Hán ngữ 3 · Tập 1','汉语教程 第三册（上）'],['hn3b','Giáo trình Hán ngữ 3 · Tập 2','汉语教程 第三册（下）'],['msti1','Msutong Trung cấp 1','MSUTONG 中级 1'],['msti2','Msutong Trung cấp 2','MSUTONG 中级 2']]},
  {hsk:5,ic:'<img src="assets/ic-hsk5.webp" alt="" width="121" height="58">',zh:'五级',books:[['hsk5a','Giáo trình chuẩn HSK 5 · Thượng','HSK标准教程 5（上）'],['hsk5b','Giáo trình chuẩn HSK 5 · Hạ','HSK标准教程 5（下）'],['msti3','Msutong Trung cấp 3','MSUTONG 中级 3'],['msti4','Msutong Trung cấp 4','MSUTONG 中级 4']]}];
 /* ghép danh mục với các giáo trình đang có; giáo trình cô tự thêm ở trang quản trị thì xếp theo cấp HSK cô chọn */
@@ -912,7 +913,7 @@ function next(){SFX.tap();$('#fb').classList.remove('on');hush()
  let gift=false;if(G.qs.length>20&&G.qi%10===0&&G.hearts<HMAX){G.hearts++;G.bonusK=G.hearts-1;gift=true}
  hud();renderQ();if(gift)heartGift()}
 const HMAX=5;
-function heartGift(){SFX.ok();toast(`🎁 Qua ${G.qi} câu rồi, tặng ${NM()} 1 tim! Giờ có ${G.hearts} tim ❤️`);
+function heartGift(){SFX.ok();toast(`${MODE&&MODE.hsk===3?'🪶 Khổng Minh':'🎁 Qua '+G.qi+' câu rồi,'} tặng ${NM()} 1 tim! Giờ có ${G.hearts} tim ❤️`);
  const h=$('#hearts');h.classList.remove('gift');void h.offsetWidth;h.classList.add('gift')}
 function result(win){logPlay(win?'win':'lose');const l=LV[G.lv],stars=win?Math.min(3,G.hearts):0,box=$('#rbox');
  if(win&&stars>(ST()[G.lv]||0)){ST()[G.lv]=stars;save()}
