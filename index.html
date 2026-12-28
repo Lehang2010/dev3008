@@ -166,6 +166,7 @@ body[data-scr=map] #inapp,body[data-scr=play] #inapp,body[data-scr=res] #inapp,b
 .say{position:absolute;top:-6%;left:56%;background:#fff;border:3px solid var(--ink);border-radius:20px;padding:6px 14px;font-weight:700;white-space:nowrap;animation:bob 2s ease-in-out infinite;z-index:2}
 .say::after{content:"";position:absolute;left:12px;bottom:-12px;border:8px solid transparent;border-top-color:var(--ink)}
 @keyframes bob{50%{transform:translateY(-6px)}}
+#bsurv{background:#3d93d8;box-shadow:0 6px 0 #26679e,0 10px 20px rgba(40,30,10,.25)}
 #home .row{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;align-items:center;margin-top:8px}
 .lv.crs .zh{font-size:30px}
 #lvls.cpick{grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),320px));justify-content:center}
@@ -192,7 +193,7 @@ body[data-scr=map] #inapp,body[data-scr=play] #inapp,body[data-scr=res] #inapp,b
 <section id="home" class="scr" aria-label="Màn hình chính">
   <div class="ttl sign"><h1 class="gt">Học Tiếng Trung cùng cô Hằng</h1><p>Tiếng Trung HSK1</p></div>
   <div class="crew"><div style="position:relative"><div class="say" id="hsay"></div><div id="hp1"></div></div></div>
-  <div class="row"><button class="btn o" id="bplay">冒险 · Phiêu lưu</button><button class="btn" id="bcourse">课本 · Ôn theo giáo trình</button><button class="rbtn snd" aria-label="Bật/tắt âm thanh"></button></div>
+  <div class="row"><button class="btn o" id="bplay">冒险 · Phiêu lưu</button><button class="btn" id="bcourse">课本 · Ôn theo giáo trình</button><button class="btn" id="bsurv">生存 · Tiếng Trung sinh tồn</button><button class="rbtn snd" aria-label="Bật/tắt âm thanh"></button></div>
 </section>
 
 <style>
@@ -658,7 +659,7 @@ $('#whof').onsubmit=e=>{e.preventDefault();const v=$('#nm').value.trim().replace
  S.name=v;save();track('sessions',Object.assign({player_id:S.pid,id:SID,name:v},envInfo()));SFX.ok();say('欢迎！',.9);goHome()};
 function goHome(){setBg(0);const n=rnd([13,5]);$('#hp1').innerHTML=pd(n,n===13?'wave':'hop');
  $('#hsay').innerHTML=`<span class="zh">你好！</span> Chào ${NM()}!`;show('home')}
-$('#bplay').onclick=()=>{SFX.tap();MODE=null;LV=FREE;goMap()};
+$('#bplay').onclick=()=>{SFX.tap();inSurv=false;MODE=null;LV=FREE;goMap()};
 $('#bcourse').onclick=()=>{SFX.tap();MODE=null;HSK=null;goCourses()};
 function pickCourse(i){MODE=CRS[i];LV=MODE.LV;goMap()}
 /* ---------- chọn giáo trình: HSK → sách → bài ---------- */
@@ -674,7 +675,21 @@ function shelf(){const known=new Set(),G=CATALOG.map(g=>({hsk:g.hsk,ic:g.ic,zh:g
  CRS.forEach((c,i)=>{if(known.has(c.id))return;let g=G.find(x=>x.hsk===(c.hsk||1));if(!g){g={hsk:c.hsk,ic:'📘',zh:'',books:[]};G.push(g)}g.books.push({i,name:c.name,zh:c.zh})});
  return G.sort((a,b)=>a.hsk-b.hsk)}
 let inCourses=false,HSK=null;
-function goCourses(){setBg(themeBg(HSK));warmBg(HSK);inCourses=true;const G=shelf(),lv=$('#lvls');lv.classList.remove('cmode','palace','strip','hpick');lv.classList.add('cpick');
+/* Tiếng Trung sinh tồn: tình huống thực tế (mới có danh mục, nội dung đang soạn) */
+const SURV=[
+ {ic:'☕',zh:'咖啡馆',vi:'Quán cà phê',d:'Gọi đồ uống, chọn cỡ, nóng/đá, thanh toán'},
+ {ic:'🍜',zh:'饭馆',vi:'Nhà hàng',d:'Đặt bàn, gọi món, nhờ phục vụ, tính tiền'},
+ {ic:'🛒',zh:'超市',vi:'Siêu thị · Chợ',d:'Hỏi giá, mặc cả, cân hàng, trả tiền'},
+ {ic:'🏨',zh:'酒店',vi:'Khách sạn',d:'Nhận phòng, hỏi tiện nghi, báo sự cố, trả phòng'},
+ {ic:'🧭',zh:'问路',vi:'Hỏi đường',d:'Hỏi chỗ, nghe chỉ đường: rẽ trái, đi thẳng, ngã tư'},
+ {ic:'🚆',zh:'坐车',vi:'Mua vé · Tàu, xe buýt',d:'Mua vé, tìm ga, đổi tuyến, quét mã lên xe'}];
+let inSurv=false;
+function goSurv(){inSurv=true;inCourses=false;MODE=null;setBg(1);const lv=$('#lvls');lv.classList.remove('cmode','palace','strip','hpick','cpick');lv.classList.add('cpick');
+ $('#mttl').innerHTML='Tiếng Trung sinh tồn · <span class="zh">生存汉语</span>';
+ lv.innerHTML=SURV.map(x=>`<button class="lv crs soon" data-soon="1" aria-label="${x.vi}: sắp ra mắt"><span class="bk">${x.ic}</span><span class="zh">${x.zh}</span><div class="vi">${x.vi}</div><div class="py">${x.d}</div><span class="go wait">Sắp có</span></button>`).join('');
+ show('map')}
+$('#bsurv').onclick=()=>{SFX.tap();goSurv()};
+function goCourses(){inSurv=false;setBg(themeBg(HSK));warmBg(HSK);inCourses=true;const G=shelf(),lv=$('#lvls');lv.classList.remove('cmode','palace','strip','hpick');lv.classList.add('cpick');
  const g=HSK!=null&&G.find(x=>x.hsk===HSK);
  if(!g){HSK=null;lv.classList.add('hpick');$('#mttl').innerHTML='Ôn theo giáo trình · <span class="zh">课本</span>';
   lv.innerHTML=G.map(g=>{const have=g.books.filter(b=>b.i!=null);
@@ -686,13 +701,13 @@ function goCourses(){setBg(themeBg(HSK));warmBg(HSK);inCourses=true;const G=shel
   return `<button class="lv crs" data-c="${b.i}" aria-label="${esc(b.name)}"><span class="bk">📘</span><span class="zh">${esc(b.zh||'课本')}</span><div class="vi">${esc(b.name)}</div><div class="py">${c.LV.length} bài · đã qua ${done}/${c.LV.length}</div><div class="pg"><i style="width:${c.LV.length?done/c.LV.length*100:0}%"></i></div><span class="go">${done?'Ôn tiếp':'Bắt đầu ôn'}</span></button>`}).join('');
  show('map')}
 $('#mback').innerHTML=IC.back;$('#pback').innerHTML=IC.back;
-$('#mback').onclick=()=>{SFX.tap();if(MODE&&!inCourses){MODE=null;goCourses()}else if(inCourses&&HSK!=null){HSK=null;goCourses()}else{MODE=null;HSK=null;LV=FREE;goHome()}};
+$('#mback').onclick=()=>{SFX.tap();if(inSurv){inSurv=false;goHome();return}if(MODE&&!inCourses){MODE=null;goCourses()}else if(inCourses&&HSK!=null){HSK=null;goCourses()}else{MODE=null;HSK=null;LV=FREE;goHome()}};
 $('#pback').onclick=()=>{SFX.tap();if(PV){parent.postMessage({type:'pvclose'},location.origin);return}if(G&&!G.logged)logPlay('quit');hush();goMap()};
 document.addEventListener('click',e=>{if(e.target.closest('.snd')){S.mute=!S.mute;save();drawSnd();if(S.mute)hush();else SFX.pop()}});
 drawSnd();
 
 /* ---------- level map ---------- */
-function goMap(){document.body.classList.toggle('nopy',NOPY());setBg(MODE?themeBg(MODE.hsk):2);inCourses=false;const S0=ST();$('#lvls').classList.toggle('cmode',!!MODE);$('#lvls').classList.remove('strip');$('#lvls').classList.remove('cpick','palace','hpick');
+function goMap(){inSurv=false;document.body.classList.toggle('nopy',NOPY());setBg(MODE?themeBg(MODE.hsk):2);inCourses=false;const S0=ST();$('#lvls').classList.toggle('cmode',!!MODE);$('#lvls').classList.remove('strip');$('#lvls').classList.remove('cpick','palace','hpick');
  $('#mttl').innerHTML=MODE?`${esc(MODE.name)}`:'Chọn màn · <span class="zh">选关</span>';
  $('#lvls').innerHTML=LV.map((l,i)=>{const lock=!MODE&&!GOD()&&i>0&&!(S0[i-1]>0),st=S0[i]||0;
   return `<button class="lv${lock?' lock':''}" data-i="${i}" ${lock?'aria-disabled="true"':''} aria-label="${MODE?'':'Màn '+(i+1)+': '}${l.vi}"><span class="n">${i+1}</span>${lock?IC.lock:''}<span class="zh">${l.zh}</span><div class="py">${l.py}</div><div class="vi">${l.vi}</div><div class="st">${[1,2,3].map(k=>IC.star(k<=st)).join('')}</div></button>`}).join('')+(MODE?'':`<div class="lv lock soon" aria-label="Màn mới sắp ra mắt"><span class="n">…</span><span class="zh">敬请期待</span><div class="py">jìngqǐng qīdài</div><div class="vi">Màn mới sắp ra mắt</div><div class="st">🐼✨</div></div>`);
