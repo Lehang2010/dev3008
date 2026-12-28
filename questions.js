@@ -8757,7 +8757,10 @@ function checkLevels(levels,prefix){const err=[];
  return err}
 
 function others(W,x,n){return shuf(W.filter(y=>y!==x&&y.v!==x.v&&y.p.toLowerCase()!==x.p.toLowerCase()&&y.h!==x.h)).slice(0,n)}
-function makeQ(l,t,used){if(t==='pick'||t==='half'||t==='lsent'){const r=(t==='pick'?makePick:t==='half'?makeHalf:makeLsent)(l);return r||makeQ(l,'mean',used)}
+/* bộ phận cơ thể cho câu kéo từ vào hình người (HSK1) */
+const BODY=[['头','tóu','đầu'],['头发','tóufa','tóc'],['眼睛','yǎnjing','mắt'],['耳朵','ěrduo','tai'],['鼻子','bízi','mũi'],['嘴','zuǐ','miệng'],['手','shǒu','tay'],['肚子','dùzi','bụng'],['腿','tuǐ','chân (đùi, cẳng)'],['脚','jiǎo','bàn chân']];
+function makeBody(){let ps=shuf(BODY).slice(0,5);if(ps.some(p=>p[0]==='头')&&ps.some(p=>p[0]==='头发'))ps=ps.filter(p=>p[0]!=='头').concat([shuf(BODY).find(p=>!ps.some(q=>q[0]===p[0])&&p[0]!=='头')]);return{t:'body',parts:ps.slice(0,5)}}
+function makeQ(l,t,used){if(t==='body')return makeBody();if(t==='pick'||t==='half'||t==='lsent'){const r=(t==='pick'?makePick:t==='half'?makeHalf:makeLsent)(l);return r||makeQ(l,'mean',used)}
  /* tia chớp: chọn nghĩa trong 8 giây, đúng được gấp đôi điểm */
  if(t==='flash'){const r=makeQ(l,'mean',used);r.t='flash';return r}
  const W=l.W,fresh=shuf(W.filter(w=>!used.has(w.h))),x=fresh[0]||rnd(W);used.add(x.h);
@@ -8793,7 +8796,7 @@ function sentences(l){return[...l.F.map(f=>({h:f.s[0]+f.a+f.s[1],p:f.p,v:f.v})),
 const NQ=20;
 function buildQ(l,opt){opt=opt||{};const NQ=opt.n||20,k=NQ/20,rep=(a,m)=>Array.from({length:m},(_,i)=>a[i%a.length]);const used=new Set(),V=['listen','rev','tone','tf','match','py','lmean','sent','memo'].filter(t=>!(opt.nopy&&(t==='py'||t==='tone')));
  const F=shuf(l.F).slice(0,Math.round(4*k)),O=shuf(l.O).slice(0,Math.round(3*k)),last=O.pop();
- let mid=['mean',...V,...(opt.nowrite?[]:rep(['write'],Math.round(2*k))),...(opt.extra?rep(['pick','half','lsent','flash','flash'],Math.round(5*k)):[]),...F,...O];
+ let mid=['mean',...V,...(opt.body?['body']:[]),...(opt.nowrite?[]:rep(['write'],Math.round(2*k))),...(opt.extra?rep(['pick','half','lsent','flash','flash'],Math.round(5*k)):[]),...F,...O];
  while(mid.length<NQ-2)mid.push(rnd(V));
  /* quá nhiều dạng thì bớt bớt dạng từ vựng để vẫn giữ câu xếp câu chốt màn */
  while(mid.length>NQ-2){const k=mid.findIndex((t,i)=>i>0&&V.includes(t));if(k<0)break;mid.splice(k,1)}

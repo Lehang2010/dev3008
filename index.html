@@ -46,6 +46,14 @@ body[data-scr=map] #inapp,body[data-scr=play] #inapp,body[data-scr=res] #inapp,b
 #inapp .btn{min-height:40px;padding:4px 16px;font-size:15px;text-decoration:none}
 #inapp .ia-x{margin-left:auto;width:40px;height:40px;border-radius:12px;font-size:24px;color:#8a6a4c}
 @media(max-width:760px){#hsay{white-space:normal;width:max-content;max-width:46vw;left:50%;padding:4px 12px;font-size:14px;line-height:1.25;top:auto;bottom:82%}}
+
+.bd{display:flex;justify-content:center}.bsvg{width:min(100%,400px);height:auto;max-height:42vh;touch-action:none}
+.bsvg .bl{stroke:#b88a5a;stroke-width:2.5;stroke-dasharray:5 4}.bsvg .ba{fill:#e2574c;stroke:#fff;stroke-width:2}
+.bsvg .bt rect{fill:#fff;stroke:var(--wood,#e0a240);stroke-width:3;stroke-dasharray:6 4}.bsvg .bt text{font:800 20px var(--zh,sans-serif);fill:#b88a5a}
+.bsvg .bt.over rect{fill:#fff6d6;stroke:#6bb64a;stroke-dasharray:none}.bsvg .bt.hit rect{fill:#dff3d4;stroke:#6bb64a;stroke-dasharray:none}.bsvg .bt.hit text{fill:#2d6b16}
+.bsvg .bt.bad{animation:shake .4s}.bsvg .bt{cursor:pointer}
+.bdc{justify-content:center}.chips .bchip{display:inline-flex;align-items:center;flex-direction:column;line-height:1.05;touch-action:none;user-select:none;-webkit-user-select:none}.bchip small{font-size:12px;font-weight:700;opacity:.75}
+.bchip.sel{outline:4px solid #6bb64a;outline-offset:2px}.bchip.used{opacity:.25;transform:scale(.9)}.bchip.lift{opacity:.35}.chip.ghost{box-shadow:0 12px 24px rgba(0,0,0,.25)}
 </style>
 <meta name="robots" content="noindex"></head>
 <body>
@@ -335,6 +343,8 @@ html,body,.card{overscroll-behavior:none}
 .wpad,.wpad canvas{-webkit-touch-callout:none;-webkit-user-drag:none}
 @media (max-width:760px),(max-aspect-ratio:1/1){
   body.wq .thinker{display:none}
+  body.bq .thinker{display:none}body.bq .pm{grid-template-rows:minmax(0,1fr)}body.bq .card{padding:12px;gap:8px}body.bq .card .q{font-size:16px}
+  body.bq .card{height:100%}body.bq .bd{flex:1 1 0;min-height:0}body.bq .bsvg{height:100%;width:100%;max-height:none}body.bq .bchip .zh{font-size:20px}body.bq .bchip{padding:4px 10px;min-height:0}
   body.wq .pm{grid-template-rows:minmax(0,1fr)}
   body.wq .card{padding:12px;gap:8px}
   body.wq .card .q{font-size:16px}
@@ -466,15 +476,15 @@ const ST=()=>{if(!MODE)return S.stars;S.cs=S.cs||{};return S.cs[MODE.id]||(S.cs[
 const NOPY=()=>!!(MODE&&MODE.hsk>=3);
 /* số câu mỗi màn: HSK3–4: 30 câu, HSK5 trở lên: 40 câu, còn lại 20 câu */
 const NQ_OF=()=>!MODE?20:MODE.hsk>=5?40:MODE.hsk>=3?30:20;
-const buildQ=i=>HTQB.buildQ(LV[i],{n:NQ_OF(),nopy:NOPY(),nowrite:!!(MODE&&MODE.hsk===4),extra:!!(MODE&&(MODE.hsk===3||MODE.hsk===4))});
+const buildQ=i=>HTQB.buildQ(LV[i],{body:!MODE||MODE.hsk===1,n:NQ_OF(),nopy:NOPY(),nowrite:!!(MODE&&MODE.hsk===4),extra:!!(MODE&&(MODE.hsk===3||MODE.hsk===4))});
 async function loadBank(){const C=window.HT_CFG||{};if(!C.url||!C.key)return;
  try{const ctl=new AbortController(),to=setTimeout(()=>ctl.abort(),3500);
   const h={apikey:C.key};if(!/^sb_/.test(C.key))h.Authorization='Bearer '+C.key;
   const r=await fetch(`${C.url.replace(/\/$/,'')}/rest/v1/question_bank?id=eq.${encodeURIComponent((C.env||'main')+':published')}&select=data`,{headers:h,signal:ctl.signal});clearTimeout(to);
   if(!r.ok)return;const j=await r.json(),bank=j[0]&&j[0].data;
   if(bank&&!HTQB.validate(bank).length)setBankData(bank)}catch(e){}}
-const TAG={mean:'看字选义 · Chọn nghĩa',listen:'听一听 · Nghe và chọn',tone:'拼音 · Chọn pinyin',match:'连一连 · Nối cặp',fill:'填空 · Điền từ',tf:'对不对 · Đúng hay sai',rev:'选汉字 · Chọn chữ Hán',order:'排句子 · Xếp câu',py:'看拼音 · Nhìn pinyin',lmean:'听意思 · Nghe hiểu',sent:'读句子 · Hiểu câu',memo:'翻翻乐 · Lật thẻ',write:'写一写 · Viết chữ',pick:'找正确的句子 · Chọn câu đúng',half:'连句子 · Ghép nửa câu',lsent:'听句子 · Nghe câu',flash:'⚡ 闪电 · Tia chớp'};
-const ASK={mean:'Chữ này nghĩa là gì nhỉ?',listen:'Dỏng tai lên nghe nè, là chữ nào?',tone:'Pinyin nào mới đúng ta?',match:'Nối chữ Hán với nghĩa cho đúng cặp nha',fill:'Chọn từ nhét vào chỗ trống nè',tf:'Gấu trúc nói vậy đúng hông?',rev:'Chữ Hán nào mang nghĩa này nè?',order:'Chạm từng từ để xếp thành câu nha',py:'Pinyin này là chữ Hán nào nè?',lmean:'Nghe gấu trúc đọc rồi chọn nghĩa nha',sent:'Câu này nghĩa là gì ta?',memo:'Lật 2 thẻ: chữ Hán và nghĩa của nó. Tìm hết các cặp nha!',write:'Cầm bút lông viết từng nét theo đúng thứ tự nha!',pick:'Câu nào viết đúng nè? Chỉ một câu thôi đó!',half:'Chọn nửa sau để ghép thành câu hoàn chỉnh nha',lsent:'Nghe cả câu rồi chọn nghĩa đúng nha',flash:'Nhanh tay lên! 8 giây thôi, đúng được gấp đôi điểm!'};
+const TAG={body:'贴一贴 · Gắn từ vào hình',mean:'看字选义 · Chọn nghĩa',listen:'听一听 · Nghe và chọn',tone:'拼音 · Chọn pinyin',match:'连一连 · Nối cặp',fill:'填空 · Điền từ',tf:'对不对 · Đúng hay sai',rev:'选汉字 · Chọn chữ Hán',order:'排句子 · Xếp câu',py:'看拼音 · Nhìn pinyin',lmean:'听意思 · Nghe hiểu',sent:'读句子 · Hiểu câu',memo:'翻翻乐 · Lật thẻ',write:'写一写 · Viết chữ',pick:'找正确的句子 · Chọn câu đúng',half:'连句子 · Ghép nửa câu',lsent:'听句子 · Nghe câu',flash:'⚡ 闪电 · Tia chớp'};
+const ASK={body:'Kéo từng từ vào đúng bộ phận trên người bạn nhỏ nha!',mean:'Chữ này nghĩa là gì nhỉ?',listen:'Dỏng tai lên nghe nè, là chữ nào?',tone:'Pinyin nào mới đúng ta?',match:'Nối chữ Hán với nghĩa cho đúng cặp nha',fill:'Chọn từ nhét vào chỗ trống nè',tf:'Gấu trúc nói vậy đúng hông?',rev:'Chữ Hán nào mang nghĩa này nè?',order:'Chạm từng từ để xếp thành câu nha',py:'Pinyin này là chữ Hán nào nè?',lmean:'Nghe gấu trúc đọc rồi chọn nghĩa nha',sent:'Câu này nghĩa là gì ta?',memo:'Lật 2 thẻ: chữ Hán và nghĩa của nó. Tìm hết các cặp nha!',write:'Cầm bút lông viết từng nét theo đúng thứ tự nha!',pick:'Câu nào viết đúng nè? Chỉ một câu thôi đó!',half:'Chọn nửa sau để ghép thành câu hoàn chỉnh nha',lsent:'Nghe cả câu rồi chọn nghĩa đúng nha',flash:'Nhanh tay lên! 8 giây thôi, đúng được gấp đôi điểm!'};
 const THINK=[11,4,8,9,5], HAPPY=[2,3,12];
 const DECO={6:'<i class="drop d1"></i><i class="drop d2"></i>',7:'<i class="puff f1"></i><i class="puff f2"></i><i class="puff f3"></i>',2:'<i class="spk s1"></i><i class="spk s2"></i><i class="spk s3"></i>',12:'<i class="spk s1"></i><i class="spk s2"></i>',3:'<i class="spk s2"></i><i class="spk s3"></i>'};
 /* HSK 5: gấu trúc mặc trang phục Tử Cấm Thành (outfit.js) */
@@ -756,7 +766,7 @@ function hud(lost){const l=LV[G.lv],n=G.qs.length;
  $('#hscore').textContent=G.score;
  $('#pbar').style.width=(G.qi/n*100)+'%';$('#pnum').textContent=`${Math.min(G.qi+1,n)}/${n}`}
 const BUB=['？','嗯…','想一想','是什么？'];
-function renderQ(){const q=G.qs[G.qi];G.lock=false;document.body.classList.toggle('wq',q.t==='write');
+function renderQ(){const q=G.qs[G.qi];G.lock=false;document.body.classList.toggle('wq',q.t==='write');document.body.classList.toggle('bq',q.t==='body');
  $('#think').innerHTML=`${pd(THINK[G.qi%THINK.length],'think')}<div class="tb">${rnd(BUB)}</div>`;
  let h=`<span class="tag zh">${TAG[q.t]}</span><p class="q">${ASK[q.t]}</p>`;
  const card=$('#card');
@@ -778,6 +788,7 @@ function renderQ(){const q=G.qs[G.qi];G.lock=false;document.body.classList.toggl
  if(q.t==='tone'){h+=`<div class="big"><div class="zh">${q.h}</div><div class="py" style="font-size:20px">${q.v}</div><button class="spkbtn" data-say="${q.h}" aria-label="Nghe">${IC.spk}</button></div>`+opts(q.a,q.o,x=>esc(x))}
  if(q.t==='fill'){h+=`<div class="sent"><span>${q.s[0]}</span><span class="blank" id="blank">&nbsp;</span><span>${q.s[1]}</span></div><div class="sub">${esc(q.v)}</div><div class="chips" id="chips">${shuf([q.a,...q.o]).map(x=>`<button class="chip" data-v="${x}">${x}</button>`).join('')}</div>`}
  if(q.t==='tf'){h+=`<div class="tf"><div class="zh">${q.h}</div><div class="py" style="color:var(--ink2);font-weight:700">${q.p}</div><div class="eq">= ${esc(q.c)} ?</div><button class="spkbtn" data-say="${q.h}" aria-label="Nghe">${IC.spk}</button></div><div class="tfb" id="tfb"><button class="y" data-v="1">${IC.yes}<span class="zh">对</span> Đúng</button><button class="n" data-v="0">${IC.no}<span class="zh">错</span> Sai</button></div>`}
+ if(q.t==='body'){G.b={done:0,miss:0,sel:null};h+=`<div class="bd">${bodySVG(q)}</div><div class="chips bdc" id="bdc">${shuf(q.parts.map((p,i)=>[i,p])).map(([i,p])=>`<button class="chip bchip" data-b="${i}"><span class="zh">${p[0]}</span><small class="py">${p[1]}</small></button>`).join('')}</div>`}
  if(q.t==='match'){const L=shuf(q.pairs.map((p,i)=>[i,p])),R=shuf(q.pairs.map((p,i)=>[i,p]));G.m={sel:null,done:0,miss:0};
   h+=`<div class="mt" id="mt"><div>${L.map(([i,p])=>`<button data-s="L" data-i="${i}"><span class="zh">${p[0]}</span><small>${p[1]}</small></button>`).join('')}</div><div>${R.map(([i,p])=>`<button data-s="R" data-i="${i}">${esc(p[2])}</button>`).join('')}</div></div>`}
  if(q.t==='order'){G.o=[];h+=`<div class="line" id="line" aria-label="Câu của bạn"></div><div class="sub">${esc(q.v)}</div><div class="chips" id="bank">${shuf(q.w.map((w,i)=>[i,w])).map(([i,w])=>`<button class="chip" data-i="${i}">${w}</button>`).join('')}</div><div class="act"><button class="btn" id="chk" disabled>检查 · Kiểm tra</button></div>`}
@@ -899,6 +910,45 @@ function memo(b,q){const m=G.mm;if(m.busy||b.classList.contains('open')||b.class
  if(a.dataset.i===c.dataset.i){a.classList.add('hit');c.classList.add('hit');SFX.pop();m.done++;if(m.done===q.pairs.length){const ok=m.miss<=3;(ok?SFX.ok:SFX.no)();answer(ok,q)}return}
  m.miss++;SFX.no();m.busy=true;[a,c].forEach(x=>x.classList.add('bad'));$('#mmsub').textContent=m.miss>3?'Sai hơi nhiều rồi, lật tiếp cho hết nha':`Sai ${m.miss}/3 lần`;
  setTimeout(()=>{[a,c].forEach(x=>x.classList.remove('bad','open'));m.busy=false},800)}
+/* ---------- gắn từ vào hình người: kéo thả hoặc chạm từ rồi chạm ô ---------- */
+const BODYPOS={头:[150,58,'L',20],头发:[205,40,'R',20],耳朵:[122,102,'L',78],眼睛:[200,96,'R',78],鼻子:[180,114,'L',136],嘴:[181,134,'R',136],手:[100,232,'L',200],肚子:[188,205,'R',200],腿:[164,262,'L',262],脚:[200,301,'R',262]};
+function bodySVG(q){const boxes=q.parts.map((p,i)=>{const [ax,ay,side,y]=BODYPOS[p[0]],x=side==='L'?4:274,lx=side==='L'?86:274;
+  return `<line x1="${lx}" y1="${y+17}" x2="${ax}" y2="${ay}" class="bl"/><circle cx="${ax}" cy="${ay}" r="5" class="ba"/><g class="bt" data-k="${i}"><rect x="${x}" y="${y}" width="82" height="36" rx="12"/><text x="${x+41}" y="${y+24}" text-anchor="middle">?</text></g>`}).join('');
+ return `<svg viewBox="0 0 360 330" class="bsvg" role="img" aria-label="Hình bạn nhỏ">
+ <g stroke="#5b3a29" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+  <rect x="152" y="230" width="26" height="62" rx="10" fill="#4a78c2"/><rect x="183" y="230" width="26" height="62" rx="10" fill="#4a78c2"/>
+  <ellipse cx="163" cy="300" rx="20" ry="10" fill="#e2574c"/><ellipse cx="200" cy="300" rx="20" ry="10" fill="#e2574c"/>
+  <path d="M145 170 Q118 196 104 226" fill="none" stroke-width="20" stroke="#5b3a29"/><path d="M145 170 Q118 196 104 226" fill="none" stroke-width="13" stroke="#ffb347"/>
+  <path d="M216 170 Q243 196 257 226" fill="none" stroke-width="20" stroke="#5b3a29"/><path d="M216 170 Q243 196 257 226" fill="none" stroke-width="13" stroke="#ffb347"/>
+  <circle cx="100" cy="233" r="12" fill="#ffe0c2"/><circle cx="261" cy="233" r="12" fill="#ffe0c2"/>
+  <rect x="140" y="156" width="81" height="84" rx="22" fill="#ffb347"/><circle cx="188" cy="205" r="4" fill="#5b3a29" stroke="none"/>
+  <circle cx="122" cy="102" r="13" fill="#ffd2ad"/><circle cx="238" cy="102" r="13" fill="#ffd2ad"/>
+  <circle cx="180" cy="98" r="58" fill="#ffe0c2"/>
+  <path d="M123 92 C120 40 160 30 180 32 C210 30 242 44 237 92 C228 72 210 62 196 60 C190 70 170 74 150 70 C140 78 130 84 123 92Z" fill="#4a2e20"/>
+  <ellipse cx="160" cy="98" rx="6" ry="8" fill="#3a2418" stroke="none"/><ellipse cx="200" cy="98" rx="6" ry="8" fill="#3a2418" stroke="none"/>
+  <circle cx="162" cy="95" r="2" fill="#fff" stroke="none"/><circle cx="202" cy="95" r="2" fill="#fff" stroke="none"/>
+  <path d="M176 112 Q180 118 184 112" fill="none" stroke-width="3"/>
+  <path d="M168 130 Q180 142 192 130" fill="#e2574c" stroke-width="3"/>
+  <circle cx="146" cy="118" r="8" fill="#ffb3b3" stroke="none" opacity=".7"/><circle cx="214" cy="118" r="8" fill="#ffb3b3" stroke="none" opacity=".7"/>
+ </g>${boxes}</svg>`}
+function bodyDrop(k,i,q){const m=G.b,box=$(`#card .bt[data-k="${k}"]`),chip=$(`#card .bchip[data-b="${i}"]`);if(!box||!chip||box.classList.contains('hit'))return;
+ if(+k===+i){box.classList.add('hit');box.querySelector('text').textContent=q.parts[i][0];chip.classList.add('used');chip.disabled=true;SFX.pop();say(q.parts[i][0]);m.done++;
+  if(m.done===q.parts.length){const ok=m.miss===0;(ok?SFX.ok:SFX.no)();answer(ok,q)}}
+ else{m.miss++;SFX.no();[box,chip].forEach(x=>{x.classList.remove('bad');void x.getBoundingClientRect();x.classList.add('bad')});setTimeout(()=>[box,chip].forEach(x=>x.classList.remove('bad')),500)}}
+/* kéo thả bằng ngón tay/chuột; chạm nhẹ = chọn rồi chạm ô */
+document.addEventListener('pointerdown',e=>{const c=e.target.closest&&e.target.closest('#card .bchip');if(!c||c.disabled||G.lock)return;const q=G.qs[G.qi];if(q.t!=='body')return;
+ e.preventDefault();const r=c.getBoundingClientRect(),sx=e.clientX,sy=e.clientY;let ghost=null,moved=false;
+ const mv=ev=>{const dx=ev.clientX-sx,dy=ev.clientY-sy;if(!moved&&Math.hypot(dx,dy)<8)return;
+  if(!moved){moved=true;ghost=c.cloneNode(true);ghost.classList.add('ghost');Object.assign(ghost.style,{position:'fixed',left:r.left+'px',top:r.top+'px',width:r.width+'px',zIndex:60,pointerEvents:'none',margin:0});document.body.appendChild(ghost);c.classList.add('lift')}
+  ghost.style.transform=`translate(${dx}px,${dy}px) scale(1.08)`;
+  document.querySelectorAll('#card .bt.over').forEach(x=>x.classList.remove('over'));const t=document.elementFromPoint(ev.clientX,ev.clientY),bt=t&&t.closest&&t.closest('.bt');if(bt)bt.classList.add('over')};
+ const up=ev=>{removeEventListener('pointermove',mv);removeEventListener('pointerup',up);removeEventListener('pointercancel',up);document.querySelectorAll('#card .bt.over').forEach(x=>x.classList.remove('over'));
+  if(moved){ghost.remove();c.classList.remove('lift');const t=document.elementFromPoint(ev.clientX,ev.clientY),bt=t&&t.closest&&t.closest('.bt');if(bt)bodyDrop(bt.dataset.k,c.dataset.b,q)}
+  else{const m=G.b;document.querySelectorAll('#card .bchip.sel').forEach(x=>x.classList.remove('sel'));if(m.sel===c.dataset.b){m.sel=null}else{m.sel=c.dataset.b;c.classList.add('sel');say(q.parts[c.dataset.b][0]);SFX.tap()}}};
+ addEventListener('pointermove',mv);addEventListener('pointerup',up);addEventListener('pointercancel',up)});
+document.addEventListener('click',e=>{const bt=e.target.closest&&e.target.closest('#card .bt');if(!bt||G.lock)return;const q=G.qs[G.qi];if(!q||q.t!=='body')return;const m=G.b;
+ if(m.sel==null){bt.classList.remove('bad');void bt.getBoundingClientRect();bt.classList.add('bad');toast('Chọn một từ ở dưới trước, rồi chạm vào ô nha');return}
+ const i=m.sel;m.sel=null;document.querySelectorAll('#card .bchip.sel').forEach(x=>x.classList.remove('sel'));bodyDrop(bt.dataset.k,i,q)});
 function match(b,q){const m=G.m;if(b.classList.contains('hit'))return;
  if(!m.sel||m.sel.dataset.s===b.dataset.s){if(m.sel)m.sel.classList.remove('sel');m.sel=b;b.classList.add('sel');SFX.tap();if(b.dataset.s==='L')say(q.pairs[b.dataset.i][0]);return}
  const a=m.sel;a.classList.remove('sel');m.sel=null;
@@ -915,11 +965,12 @@ function answer(ok,q){G.lock=true;clearTimeout(G.ft);const fb=$('#fbar');if(fb){
 function summary(q){
  if(q.t==='sent'||q.t==='lsent'||q.t==='pick')return `<span class="zh">${esc(q.h)}</span><br>${q.p?`<span class="py">${esc(q.p)} – </span>`:''}${esc(q.v||q.a)}`;
  if(q.t==='half')return `<span class="zh">${esc(q.full)}</span><br>${esc(q.v)}`;
+ if(q.t==='body')return q.parts.map(p=>`<span class="zh">${p[0]}</span> <span class="py">${p[1]}</span> – ${esc(p[2])}`).join('<br>');
  if(q.t==='match'||q.t==='memo')return q.pairs.map(p=>`<span class="zh">${p[0]}</span> <span class="py">${p[1]}</span> – ${esc(p[2])}`).join('<br>');
  if(q.t==='fill')return `<span class="zh">${q.s[0]+q.a+q.s[1]}</span><br><span class="py">${esc(q.p)} – </span>${esc(q.v)}`;
  if(q.t==='order')return `<span class="zh">${q.ans[0]}</span><br><span class="py">${esc(q.p)} – </span>${esc(q.v)}`;
  return `<span class="zh">${q.h}</span> ${q.p?`<span class="py">${q.p}</span>`:esc(q.a)} – ${esc(q.v||q.a)}`}
-const sayText=q=>q.t==='half'?q.full:(q.t==='match'||q.t==='memo')?q.pairs.map(p=>p[0]).join('，'):q.t==='fill'?q.s[0]+q.a+q.s[1]:q.t==='order'?q.ans[0]:q.h;
+const sayText=q=>q.t==='body'?q.parts.map(p=>p[0]).join('，'):q.t==='half'?q.full:(q.t==='match'||q.t==='memo')?q.pairs.map(p=>p[0]).join('，'):q.t==='fill'?q.s[0]+q.a+q.s[1]:q.t==='order'?q.ans[0]:q.h;
 function feedback(ok,q,gain,lost){const b=$('#fbb'),angry=!ok&&lost>=3;
  const n=ok?rnd(HAPPY):angry?7:6;
  const C=[['答对了！',`Đúng rồi nè ${NM()} ơi!`],['太棒了！','Giỏi xỉu luôn á!'],['真棒！','Gấu trúc vỗ tay bộp bộp!'],['厉害！','Đỉnh của chóp luôn!'],['好极了！',`${NM()} học bài kỹ ghê!`]];
